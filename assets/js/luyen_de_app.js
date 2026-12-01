@@ -1470,6 +1470,9 @@ function showMainView(viewName, syncReflexFromBank = false) {
     if (viewName !== 'reflex' && typeof stopReflexSession === 'function') {
         stopReflexSession();
     }
+    if (typeof closeLookupModal === 'function' && typeof isLookupModalOpen === 'function' && isLookupModalOpen()) {
+        closeLookupModal();
+    }
 
     document.getElementById('view-lobby').style.display = viewName === 'lobby' ? 'block' : 'none';
     document.getElementById('view-exam').style.display = viewName === 'exam' ? 'block' : 'none';
@@ -3873,6 +3876,14 @@ function renderPairsTable() {
     const q = (document.getElementById('pairs-search-input').value || '').trim().toLowerCase();
     const cat = document.getElementById('pairs-cat-select').value;
     const isMaskedInit = pairsMaskMode !== 'none';
+    const clickableCls = !isMaskedInit ? ' lookup-clickable' : '';
+
+    const buildLookupPill = (bId, entry, isTrap = false) => {
+        if (typeof getLookupMatchCount !== 'function') return '';
+        const cnt = getLookupMatchCount(bId, entry, isTrap);
+        const cls = cnt > 0 ? 'lookup-exam-pill' : 'lookup-exam-pill is-zero';
+        return `<button type="button" class="btn-pill ${cls}" onclick="event.stopPropagation(); openLookupModalByStt('${bId}', ${entry.stt}, { isM2Trap: ${isTrap} })" title="Xem ${cnt} câu đề chứa mục này trong kho 2.693 câu (phím ← → lướt câu)"><i class="fa-solid fa-scroll"></i> ${cnt} câu đề</button>`;
+    };
 
     const renderEmpty = () => {
         container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 28px; color: var(--hub-text-sub); background: var(--hub-surface-2); border-radius: 12px;">Không tìm thấy mục nào khớp bộ lọc / từ khóa này.</div>`;
@@ -3904,18 +3915,23 @@ function renderPairsTable() {
         const sheetLbl = activeBank === 'gp_m1'
             ? 'thẻ công thức & bẫy Ngữ Pháp M1 (Taisaku Ch2)'
             : (activeBank === 'gp_star' ? 'công thức ghép xương câu Dấu Sao ★ (Taisaku Ch3)' : 'thẻ Liên từ & Quy tắc Chỉ thị từ こ・そ・あ (Taisaku Ch4)');
-        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${totalSrc} ${sheetLbl} — Bấm thẻ bị che để tự dò bài!`;
+        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${totalSrc} ${sheetLbl} — Bấm thẻ hoặc nút 📜 để xem ngay câu đề thật (phím ← → lướt câu)!`;
         if (list.length === 0) { renderEmpty(); return; }
 
+        const gpBankId = activeBank;
         container.innerHTML = '';
         list.forEach(p => {
             const safeTts = (p.tts || p.example_jp || '').replace(/'/g, "\\'");
             const card = document.createElement('div');
-            card.className = 'pair-card';
+            card.className = 'pair-card' + clickableCls;
+            card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, gpBankId, p.stt, false); };
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <span class="q-tag">#${p.stt} • ${p.category}</span>
-                    ${safeTts ? `<button class="btn-pill" style="padding: 4px 9px; font-size: 11.5px;" onclick="speakJapanese('${safeTts}')" title="Nghe câu ví dụ tiếng Nhật"><i class="fa-solid fa-volume-high"></i> Nghe ví dụ</button>` : ''}
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                        ${buildLookupPill(gpBankId, p, false)}
+                        ${safeTts ? `<button class="btn-pill" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); speakJapanese('${safeTts}')" title="Nghe câu ví dụ tiếng Nhật"><i class="fa-solid fa-volume-high"></i> Nghe ví dụ</button>` : ''}
+                    </div>
                 </div>
                 <div class="pair-eq-row">
                     <div class="pair-side pair-side-left ${pairsMaskMode === 'left' ? 'masked' : ''}" onclick="togglePairCardMask(this)" style="text-align: left;">
@@ -3958,7 +3974,7 @@ function renderPairsTable() {
             return catOk && qOk;
         });
 
-        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${MONDAI3_191_LIST.length} từ Mondai 3 (⭐ Trọng tâm: 97 • 🛡️ Phủ kín: 94 — Phát âm chuẩn bằng Hiragana)`;
+        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${MONDAI3_191_LIST.length} từ Mondai 3 — Bấm thẻ hoặc nút 📜 để xem câu đề thực chiến trong kho 2.693 câu!`;
         if (list.length === 0) { renderEmpty(); return; }
 
         container.innerHTML = '';
@@ -3970,21 +3986,23 @@ function renderPairsTable() {
             const isHot = (p.freq_badge || '').startsWith('🔥');
 
             const card = document.createElement('div');
-            card.className = 'pair-card';
+            card.className = 'pair-card' + clickableCls;
+            card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'm3_191', p.stt, false); };
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
                         <span class="q-tag">#${p.stt} • B${p.part}</span>
                         <span class="tier-pill ${tierCls}">${p.tier_label}</span>
                     </div>
-                    <div style="display: flex; gap: 6px;">
-                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="speakJapanese('${safeRead}')" title="Nghe phát âm từ">
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                        ${buildLookupPill('m3_191', p, false)}
+                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="event.stopPropagation(); speakJapanese('${safeRead}')" title="Nghe phát âm từ">
                             <i class="fa-solid fa-volume-low"></i>
                         </button>
-                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="speakJapanese('${safeSent}')" title="Nghe câu ví dụ">
+                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="event.stopPropagation(); speakJapanese('${safeSent}')" title="Nghe câu ví dụ">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
-                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="pushPairToRevenge(${p.stt})" title="Đẩy câu này vào Kho Phục Thù [2/2]">
+                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); pushPairToRevenge(${p.stt})" title="Đẩy câu này vào Kho Phục Thù [2/2]">
                             <i class="fa-solid fa-fire"></i> ${inRevenge ? 'Trong kho' : 'Ôn lại'}
                         </button>
                     </div>
@@ -4037,7 +4055,7 @@ function renderPairsTable() {
         const coreCnt = MONDAI5_107_LIST.filter(x => x.tier === 'core').length;
         const fullCnt = MONDAI5_107_LIST.filter(x => x.tier === 'full').length;
         const predCnt = MONDAI5_107_LIST.filter(x => x.tier === 'pred').length;
-        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${MONDAI5_107_LIST.length} từ Mondai 5 (⭐ Trọng tâm: ${coreCnt} • 🛡️ Phủ kín: ${fullCnt} • 🔮 Dự đoán: ${predCnt} — Phát âm Hiragana chuẩn)`;
+        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${MONDAI5_107_LIST.length} từ Mondai 5 (⭐ ${coreCnt} • 🛡️ ${fullCnt} • 🔮 ${predCnt}) — Bấm thẻ hoặc nút 📜 để xem câu đề thực chiến!`;
         if (list.length === 0) { renderEmpty(); return; }
 
         container.innerHTML = '';
@@ -4049,21 +4067,23 @@ function renderPairsTable() {
             const isHot = (p.freq_badge || '').startsWith('🔥');
 
             const card = document.createElement('div');
-            card.className = 'pair-card';
+            card.className = 'pair-card' + clickableCls;
+            card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'm5_107', p.stt, false); };
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
                         <span class="q-tag">#${p.stt} • B${p.part}</span>
                         <span class="tier-pill ${tierCls}">${p.tier_label}</span>
                     </div>
-                    <div style="display: flex; gap: 6px;">
-                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="speakJapanese('${safeRead}')" title="Nghe phát âm từ">
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                        ${buildLookupPill('m5_107', p, false)}
+                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="event.stopPropagation(); speakJapanese('${safeRead}')" title="Nghe phát âm từ">
                             <i class="fa-solid fa-volume-low"></i>
                         </button>
-                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="speakJapanese('${safeSent}')" title="Nghe câu ví dụ chuẩn">
+                        <button class="btn-pill" style="padding: 4px 8px; font-size: 11.5px;" onclick="event.stopPropagation(); speakJapanese('${safeSent}')" title="Nghe câu ví dụ chuẩn">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
-                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="pushPairToRevenge(${p.stt})" title="Đẩy câu này vào Kho Phục Thù [2/2]">
+                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); pushPairToRevenge(${p.stt})" title="Đẩy câu này vào Kho Phục Thù [2/2]">
                             <i class="fa-solid fa-fire"></i> ${inRevenge ? 'Trong kho' : 'Ôn lại'}
                         </button>
                     </div>
@@ -4116,7 +4136,7 @@ function renderPairsTable() {
             const typeTitle = wantType === 'on'
                 ? 'Âm On giống nhau (音読みが似ている)'
                 : (wantType === 'shape' ? 'Hình dạng giống nhau (形が似ている)' : (wantType === 'kun' ? 'Âm Kun dễ nhớ nhầm (訓読みが覚え違いやすい)' : 'Cả 3 Bảng Bẫy Kanji M2 (Taisaku Ch3)'));
-            if (countBar) countBar.textContent = `Đang hiển thị ${tList.length} nhóm bẫy — ${typeTitle} (Bấm loa nghe phát âm thuần Hiragana • Bấm ô bị che để tự dò)`;
+            if (countBar) countBar.textContent = `Đang hiển thị ${tList.length} nhóm bẫy — ${typeTitle} (Bấm từng chữ Kanji hoặc nút 📜 để xem ngay câu đề thật!)`;
             if (tList.length === 0) { renderEmpty(); return; }
 
             container.innerHTML = '';
@@ -4125,8 +4145,9 @@ function renderPairsTable() {
                 const pillCls = t.trap_type === 'on' ? 'core' : (t.trap_type === 'shape' ? 'pred' : 'full');
                 const subCardsHtml = (t.items || []).map(it => {
                     const safeItemRead = (it.word_read || it.read || '').replace(/'/g, "\\'");
+                    const safeKanji = (it.kanji || '').replace(/'/g, "\\'");
                     return `
-                        <div class="m2-trap-subcard" onclick="toggleM2TrapSubMask(this)">
+                        <div class="m2-trap-subcard${clickableCls}" onclick="handleM2TrapSubClick(event, this, ${t.stt}, '${safeKanji}')" title="${!isMaskedInit ? `Bấm để xem các câu đề có chứa chữ ${safeKanji}` : 'Bấm để lật che'}">
                             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 4px;">
                                 <div class="m2-trap-mask-box m2-trap-left ${pairsMaskMode === 'left' ? 'masked' : ''}" style="min-height: 40px;">
                                     <div class="m2-trap-kanji">${it.kanji}</div>
@@ -4145,7 +4166,8 @@ function renderPairsTable() {
                 }).join('');
 
                 const card = document.createElement('div');
-                card.className = 'pair-card';
+                card.className = 'pair-card' + clickableCls;
+                card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'kanji240', t.stt, true); };
                 card.innerHTML = `
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                         <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
@@ -4153,7 +4175,10 @@ function renderPairsTable() {
                             <span class="tier-pill ${pillCls}">${t.trap_label}</span>
                             <strong style="font-size: 13.5px; color: var(--hub-text);">${t.group_title}</strong>
                         </div>
-                        ${safeTts ? `<button class="btn-pill" style="padding: 4px 9px; font-size: 11.5px;" onclick="speakJapanese('${safeTts}')" title="Nghe cả nhóm bằng Hiragana chuẩn"><i class="fa-solid fa-volume-high"></i> Nghe nhóm</button>` : ''}
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                            ${buildLookupPill('kanji240', t, true)}
+                            ${safeTts ? `<button class="btn-pill" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); speakJapanese('${safeTts}')" title="Nghe cả nhóm bằng Hiragana chuẩn"><i class="fa-solid fa-volume-high"></i> Nghe nhóm</button>` : ''}
+                        </div>
                     </div>
                     <div class="m2-trap-items-grid">${subCardsHtml}</div>
                     <div class="pair-meaning ${isMaskedInit ? 'masked' : ''}" data-mask-label="🙈 Đã ẩn Mẹo phân biệt bộ thủ (Bấm để mở)" onclick="togglePairCardMask(this)" style="text-align: left; font-weight: 500; font-size: 12.2px; line-height: 1.48; color: var(--hub-text-body);">
@@ -4186,7 +4211,7 @@ function renderPairsTable() {
             return catOk && qOk;
         });
 
-        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${KANJI_MASTER_LIST.length} từ Kanji N3 độc nhất (Bấm loa nghe phát âm tiếng Nhật bằng Hiragana chuẩn)`;
+        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${KANJI_MASTER_LIST.length} từ Kanji N3 độc nhất — Bấm thẻ hoặc nút 📜 để mở ngay câu đề thật!`;
         if (list.length === 0) { renderEmpty(); return; }
 
         container.innerHTML = '';
@@ -4197,15 +4222,17 @@ function renderPairsTable() {
             const isHot = (p.badge || '').startsWith('🔥');
 
             const card = document.createElement('div');
-            card.className = 'pair-card';
+            card.className = 'pair-card' + clickableCls;
+            card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'kanji240', p.stt, false); };
             card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <span class="q-tag">#${p.stt} • B${p.session}${p.is_new ? ' 🆕' : ''} • ${p.dir_lbl}</span>
-                    <div style="display: flex; gap: 6px;">
-                        <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="speakJapanese('${safeRead}')" title="Nghe phát âm chuẩn tiếng Nhật">
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                        ${buildLookupPill('kanji240', p, false)}
+                        <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="event.stopPropagation(); speakJapanese('${safeRead}')" title="Nghe phát âm chuẩn tiếng Nhật">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
-                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="pushPairToRevenge(${p.stt})" title="Đẩy câu này vào Kho Phục Thù [2/2]">
+                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); pushPairToRevenge(${p.stt})" title="Đẩy câu này vào Kho Phục Thù [2/2]">
                             <i class="fa-solid fa-fire"></i> ${inRevenge ? 'Trong kho' : 'Ôn lại'}
                         </button>
                     </div>
@@ -4247,7 +4274,7 @@ function renderPairsTable() {
             return catOk && qOk;
         });
 
-        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${HIRAGANA_35_LIST.length} từ Hiragana, phó từ & từ láy tủ N3 (2010–2026)`;
+        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${HIRAGANA_35_LIST.length} từ Hiragana & từ láy tủ N3 — Bấm thẻ hoặc nút 📜 để xem câu đề thực chiến!`;
         if (list.length === 0) { renderEmpty(); return; }
 
         container.innerHTML = '';
@@ -4256,15 +4283,17 @@ function renderPairsTable() {
             const inRevenge = !!mistakesMap[p.quiz_id];
 
             const card = document.createElement('div');
-            card.className = 'pair-card';
+            card.className = 'pair-card' + clickableCls;
+            card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'hira35', p.stt, false); };
             card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <span class="q-tag">#${p.stt} • ${p.category}</span>
-                    <div style="display: flex; gap: 6px;">
-                        <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="speakJapanese('${safeWord}')" title="Nghe phát âm chuẩn Nhật">
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                        ${buildLookupPill('hira35', p, false)}
+                        <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="event.stopPropagation(); speakJapanese('${safeWord}')" title="Nghe phát âm chuẩn Nhật">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
-                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="pushPairToRevenge(${p.stt})" title="Đẩy vào Kho Phục Thù [2/2]">
+                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); pushPairToRevenge(${p.stt})" title="Đẩy vào Kho Phục Thù [2/2]">
                             <i class="fa-solid fa-fire"></i> ${inRevenge ? 'Trong kho' : 'Ôn lại'}
                         </button>
                     </div>
@@ -4305,7 +4334,7 @@ function renderPairsTable() {
             return catOk && qOk;
         });
 
-        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${KATAKANA_78_LIST.length} từ Katakana N3 (78 gốc + 12 bổ sung đề thật)`;
+        if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${KATAKANA_78_LIST.length} từ Katakana N3 — Bấm thẻ hoặc nút 📜 để xem câu đề thực chiến!`;
         if (list.length === 0) { renderEmpty(); return; }
 
         container.innerHTML = '';
@@ -4317,15 +4346,17 @@ function renderPairsTable() {
                 : '';
 
             const card = document.createElement('div');
-            card.className = 'pair-card';
+            card.className = 'pair-card' + clickableCls;
+            card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'kata78', p.stt, false); };
             card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <span class="q-tag">#${p.stt}${p.is_extra ? ' 🆕' : ''} • ${p.category}</span>
-                    <div style="display: flex; gap: 6px;">
-                        <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="speakJapanese('${safeWord}')" title="Nghe phát âm Katakana chuẩn Nhật">
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                        ${buildLookupPill('kata78', p, false)}
+                        <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="event.stopPropagation(); speakJapanese('${safeWord}')" title="Nghe phát âm Katakana chuẩn Nhật">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
-                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="pushPairToRevenge(${p.stt})" title="Đẩy vào Kho Phục Thù [2/2]">
+                        <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); pushPairToRevenge(${p.stt})" title="Đẩy vào Kho Phục Thù [2/2]">
                             <i class="fa-solid fa-fire"></i> ${inRevenge ? 'Trong kho' : 'Ôn lại'}
                         </button>
                     </div>
@@ -4369,7 +4400,7 @@ function renderPairsTable() {
         return catOk && qOk;
     });
 
-    if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${SYNONYM_80_PAIRS.length} cặp từ đồng nghĩa N3 (80 Gốc + 34 Đề thật + 141 Dự đoán Taisaku)`;
+    if (countBar) countBar.textContent = `Đang hiển thị ${list.length} / ${SYNONYM_80_PAIRS.length} cặp đồng nghĩa N3 — Bấm thẻ hoặc nút 📜 để xem ngay câu đề thật (phím ← → lướt câu)!`;
     if (list.length === 0) { renderEmpty(); return; }
 
     container.innerHTML = '';
@@ -4386,18 +4417,20 @@ function renderPairsTable() {
             : '';
 
         const card = document.createElement('div');
-        card.className = 'pair-card';
+        card.className = 'pair-card' + clickableCls;
+        card.onclick = (e) => { if (typeof handleLookupCardClick === 'function') handleLookupCardClick(e, 'syn80', p.stt, false); };
         card.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
                     <span class="q-tag">#${p.stt} • ${p.category}</span>
                     ${srcPill}
                 </div>
-                <div style="display: flex; gap: 6px;">
-                    <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="speakPairAudio(this, '${safeKanaTts}', '${safeReadA}', '${safeReadB}')" title="Nghe phát âm chuẩn tiếng Nhật">
+                <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
+                    ${buildLookupPill('syn80', p, false)}
+                    <button class="btn-pill" style="padding: 4px 9px; font-size: 12px;" onclick="event.stopPropagation(); speakPairAudio(this, '${safeKanaTts}', '${safeReadA}', '${safeReadB}')" title="Nghe phát âm chuẩn tiếng Nhật">
                         <i class="fa-solid fa-volume-high"></i>
                     </button>
-                    <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="pushPairToRevenge(${p.stt})" title="Đẩy vào Kho Phục Thù [2/2]">
+                    <button class="btn-pill ${inRevenge ? 'warn' : 'danger'}" style="padding: 4px 9px; font-size: 11.5px;" onclick="event.stopPropagation(); pushPairToRevenge(${p.stt})" title="Đẩy vào Kho Phục Thù [2/2]">
                         <i class="fa-solid fa-fire"></i> ${inRevenge ? 'Trong kho' : 'Ôn lại'}
                     </button>
                 </div>
