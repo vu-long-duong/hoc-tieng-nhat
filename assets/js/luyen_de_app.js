@@ -218,6 +218,7 @@ const ALL_BACKUP_KEYS = [
     'n3_gp_m3_mistakes', 'n3_gp_m3_history', 'n3_gp_m3_touched', 'n3_gp_m3_inprogress',
     'n3_pastN3_mistakes', 'n3_pastN3_history', 'n3_pastN3_touched', 'n3_pastN3_inprogress',
     LS_HUB_SRS_KEY, LS_HUB_STATS_KEY,
+    'n3_reflex_stats',
     'n3_grammar_progress', 'kanji_progress', 'vocab_progress'
 ];
 
@@ -417,6 +418,8 @@ function applyBankUI() {
 
     document.getElementById('nav-view-pairs-btn').style.display = hasTable ? 'inline-flex' : 'none';
     document.getElementById('open-pairs-quick-btn').style.display = hasTable ? 'inline-flex' : 'none';
+    const openReflexBtn = document.getElementById('open-reflex-quick-btn');
+    if (openReflexBtn) openReflexBtn.style.display = (!isPast && !isGp) ? 'inline-flex' : 'none';
     const pastBanner = document.getElementById('past-mode-banner');
     if (pastBanner) {
         pastBanner.style.display = isPast ? 'block' : 'none';
@@ -1459,10 +1462,13 @@ function buildPreparedQuestion(qObj, antiRote, bankId = activeBank) {
 // ==========================================
 // 3. VIEW SWITCHING & LOBBY RENDERING
 // ==========================================
-function showMainView(viewName) {
+function showMainView(viewName, syncReflexFromBank = false) {
     if (activeSession && activeSession.timerInterval) {
         clearInterval(activeSession.timerInterval);
         activeSession.timerInterval = null;
+    }
+    if (viewName !== 'reflex' && typeof stopReflexSession === 'function') {
+        stopReflexSession();
     }
 
     document.getElementById('view-lobby').style.display = viewName === 'lobby' ? 'block' : 'none';
@@ -1470,14 +1476,19 @@ function showMainView(viewName) {
     document.getElementById('view-result').style.display = viewName === 'result' ? 'block' : 'none';
     document.getElementById('view-mistakes').style.display = viewName === 'mistakes' ? 'block' : 'none';
     document.getElementById('view-pairs').style.display = viewName === 'pairs' ? 'block' : 'none';
+    const reflexView = document.getElementById('view-reflex');
+    if (reflexView) reflexView.style.display = viewName === 'reflex' ? 'block' : 'none';
 
     document.getElementById('nav-view-lobby-btn').classList.toggle('active', viewName === 'lobby');
     document.getElementById('nav-view-mistakes-btn').classList.toggle('active', viewName === 'mistakes');
     document.getElementById('nav-view-pairs-btn').classList.toggle('active', viewName === 'pairs');
+    const reflexBtn = document.getElementById('nav-view-reflex-btn');
+    if (reflexBtn) reflexBtn.classList.toggle('active', viewName === 'reflex');
 
     if (viewName === 'lobby') renderLobby();
     if (viewName === 'mistakes') renderMistakesView();
     if (viewName === 'pairs') renderPairsTable();
+    if (viewName === 'reflex' && typeof initReflexLobbyUI === 'function') initReflexLobbyUI(syncReflexFromBank);
 }
 
 function renderLobby() {

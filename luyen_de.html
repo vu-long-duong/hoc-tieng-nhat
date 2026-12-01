@@ -1363,6 +1363,302 @@
             font-weight: 700;
             line-height: 1.6;
         }
+
+        /* ==========================================
+           REFLEX ARENA (⚡ PHẢN XẠ TỐC ĐỘ)
+           ========================================== */
+        .rx-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 680px) {
+            .rx-mode-grid { grid-template-columns: 1fr; }
+        }
+        .rx-mode-card {
+            padding: 15px 17px;
+            border-radius: 14px;
+            border: 2px solid var(--hub-border-strong);
+            background: var(--hub-surface-2);
+            color: var(--hub-text);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .rx-mode-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+        .rx-mode-card.active {
+            border-color: var(--primary);
+            background: var(--hub-banner-bg);
+            box-shadow: var(--shadow-glow);
+        }
+        .rx-pools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .rx-pool-chip {
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1.5px solid var(--hub-border-strong);
+            background: var(--hub-surface-2);
+            color: var(--hub-text);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            transition: all 0.16s;
+        }
+        .rx-pool-chip:hover { border-color: var(--primary); }
+        .rx-pool-chip.active {
+            border-color: var(--primary);
+            background: var(--hub-banner-bg);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.22);
+        }
+        .rx-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .rx-ctrl-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--hub-text-sub);
+        }
+        .rx-hud-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border);
+            margin-bottom: 12px;
+        }
+        .rx-combo-pill {
+            padding: 4px 11px;
+            border-radius: 99px;
+            background: var(--hub-warn-bg);
+            color: var(--hub-warn-text);
+            border: 1px solid var(--hub-warn-border);
+            font-weight: 800;
+            font-size: 13.5px;
+            transition: transform 0.15s;
+        }
+        .rx-combo-pill.hot {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            color: #ffffff;
+            border-color: transparent;
+            transform: scale(1.06);
+        }
+        .rx-timer-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .rx-timer-track {
+            flex: 1;
+            height: 12px;
+            border-radius: 99px;
+            background: var(--hub-surface-2);
+            border: 1px solid var(--hub-border-strong);
+            overflow: hidden;
+        }
+        .rx-timer-bar-fill {
+            height: 100%;
+            width: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 55ms linear, background 0.2s;
+        }
+        .rx-timer-bar-fill.rx-bar-warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .rx-timer-bar-fill.rx-bar-danger { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .rx-stage-card {
+            position: relative;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border);
+            border-radius: 18px;
+            padding: 24px 22px;
+            box-shadow: var(--shadow-soft);
+        }
+        .rx-pause-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(4px);
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+        .rx-prompt-box {
+            text-align: center;
+            padding: 24px 16px;
+            margin: 10px 0 18px 0;
+            border-radius: 14px;
+            background: var(--hub-surface-2);
+            border: 1.5px solid var(--hub-border-strong);
+        }
+        .rx-prompt-big {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--hub-text);
+            line-height: 1.25;
+            letter-spacing: 0.5px;
+        }
+        .rx-prompt-big.long-prompt {
+            font-size: 24px;
+        }
+        @media (max-width: 600px) {
+            .rx-prompt-big { font-size: 28px; }
+            .rx-prompt-big.long-prompt { font-size: 19px; }
+        }
+        .rx-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 11px;
+        }
+        @media (max-width: 640px) {
+            .rx-options-grid { grid-template-columns: 1fr; }
+        }
+        .rx-opt-btn {
+            padding: 15px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--hub-border-strong);
+            background: var(--hub-surface-2);
+            color: var(--hub-text);
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-align: left;
+            transition: all 0.14s;
+        }
+        .rx-opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+            background: var(--hub-banner-bg);
+        }
+        .rx-opt-btn.correct {
+            background: var(--hub-ok-bg) !important;
+            border-color: var(--hub-ok-text) !important;
+            color: var(--hub-ok-text) !important;
+        }
+        .rx-opt-btn.wrong {
+            background: var(--hub-danger-bg) !important;
+            border-color: var(--hub-danger-text) !important;
+            color: var(--hub-danger-text) !important;
+        }
+        .rx-feedback-strip {
+            margin-top: 14px;
+            padding: 12px 15px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            display: none;
+        }
+        .rx-feedback-strip.is-ok {
+            background: var(--hub-ok-bg);
+            border: 1px solid var(--hub-ok-border);
+            color: var(--hub-text);
+        }
+        .rx-feedback-strip.is-bad {
+            background: var(--hub-danger-bg);
+            border: 1px solid var(--hub-danger-border);
+            color: var(--hub-text);
+        }
+        .rx-match-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 10px;
+        }
+        @media (max-width: 620px) {
+            .rx-match-grid { gap: 8px; }
+        }
+        .rx-match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .rx-match-tile {
+            padding: 13px 14px;
+            min-height: 58px;
+            border-radius: 12px;
+            border: 2px solid var(--hub-border-strong);
+            background: var(--hub-surface-2);
+            color: var(--hub-text);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-align: left;
+            transition: all 0.14s;
+        }
+        .rx-match-tile.right-tile { font-size: 14.5px; }
+        @media (max-width: 620px) {
+            .rx-match-tile { padding: 10px 9px; font-size: 13.5px; min-height: 52px; }
+            .rx-match-tile.right-tile { font-size: 12.5px; }
+        }
+        .rx-match-tile:hover:not(:disabled) { border-color: var(--primary); }
+        .rx-match-tile.selected {
+            border-color: var(--primary);
+            background: var(--hub-banner-bg);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.28);
+        }
+        .rx-match-tile.matched {
+            background: var(--hub-ok-bg);
+            border-color: var(--hub-ok-border);
+            color: var(--hub-ok-text);
+            opacity: 0.42;
+            cursor: default;
+        }
+        .rx-match-tile.shake-bad {
+            background: var(--hub-danger-bg) !important;
+            border-color: var(--hub-danger-text) !important;
+            color: var(--hub-danger-text) !important;
+            animation: rxShake 0.32s ease-in-out;
+        }
+        @keyframes rxShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .rx-res-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 11px;
+            background: var(--hub-surface-2);
+            border: 1px solid var(--hub-border);
+        }
+        .rx-res-row.is-bad { border-left: 4px solid var(--hub-danger-text); }
+        .rx-res-row.is-slow { border-left: 4px solid var(--hub-warn-text); }
     </style>
 </head>
 <body>
@@ -1442,6 +1738,9 @@
                 <div class="tab-selectors">
                     <button class="tab-btn active" id="nav-view-lobby-btn" onclick="showMainView('lobby')">
                         <i class="fa-solid fa-layer-group"></i> <span id="nav-lobby-lbl">Sảnh Bộ Đề</span>
+                    </button>
+                    <button class="tab-btn" id="nav-view-reflex-btn" onclick="showMainView('reflex', true)">
+                        <i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Phản Xạ Tốc Độ
                     </button>
                     <button class="tab-btn" id="nav-view-pairs-btn" style="display: none;" onclick="showMainView('pairs')">
                         <i class="fa-solid fa-table-list" style="color: var(--primary);"></i> <span id="nav-pairs-lbl">Bảng 80 Cặp A = B</span>
@@ -1647,6 +1946,9 @@
                         <h3>
                             <span id="sessions-panel-title"><i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Lộ Trình 6 Ca Siêu Tốc — 352 Câu Kanji N3</span>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                                <button class="btn-pill warn" id="open-reflex-quick-btn" style="display: none;" onclick="showMainView('reflex', true)" title="Luyện phản xạ tự động chạy tốc độ cao cho kho từ này">
+                                    <i class="fa-solid fa-bolt"></i> Phản Xạ Tốc Độ
+                                </button>
                                 <button class="btn-pill primary" id="open-pairs-quick-btn" style="display: none;" onclick="showMainView('pairs')">
                                     <i class="fa-solid fa-table-list"></i> <span id="open-pairs-quick-lbl">Mở Bảng Dò 80 Cặp A = B</span>
                                 </button>
@@ -1926,6 +2228,309 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- ==========================================
+                     VIEW 6: PHÒNG PHẢN XẠ TỐC ĐỘ (AUTO-RUN FLASHCARD & PAIR MATCH)
+                     ========================================== -->
+                <div id="view-reflex" style="display: none;">
+                    <!-- 6A: SETUP LOBBY -->
+                    <div id="reflex-setup">
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: var(--bg-btn-active); color: var(--primary);"><i class="fa-solid fa-bolt"></i></div>
+                                <div>
+                                    <div class="kpi-val" id="rx-kpi-total">0 thẻ</div>
+                                    <div class="kpi-lbl">Tổng thẻ đã bắn</div>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: var(--hub-warn-bg); color: var(--hub-warn-text);"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                                <div>
+                                    <div class="kpi-val" id="rx-kpi-combo">🔥 x0</div>
+                                    <div class="kpi-lbl">Kỷ lục chuỗi Combo</div>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: var(--hub-ok-bg); color: var(--hub-ok-text);"><i class="fa-solid fa-bullseye"></i></div>
+                                <div>
+                                    <div class="kpi-val" id="rx-kpi-acc">--%</div>
+                                    <div class="kpi-lbl">Độ chính xác tích lũy</div>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: var(--hub-danger-bg); color: var(--hub-danger-text);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div>
+                                    <div class="kpi-val" id="rx-kpi-weak">0 từ</div>
+                                    <div class="kpi-lbl">Từ từng sai / phản xạ chậm</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>
+                                <span><i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> 1. Chọn Chế Độ Phản Xạ Tự Động Chạy</span>
+                                <span style="font-size: 12px; color: var(--hub-text-sub); font-weight: 500;">Trị bệnh nhớ vẹt câu cũ & nhầm từ na ná nhau</span>
+                            </h3>
+                            <div class="rx-mode-grid">
+                                <button type="button" id="rx-mode-speed-btn" class="rx-mode-card active" onclick="selectReflexMode('speed')">
+                                    <strong style="font-size: 15.5px; color: var(--primary);">⚡ Bắn Tốc Độ (1 Thẻ + 4 Đáp Án Na Ná)</strong>
+                                    <span style="font-size: 12.5px; color: var(--hub-text-body);">Hiện trần 1 từ + thanh đếm ngược 3s–7s • Bấm <code>1–4</code> tự vọt sang thẻ kế • Sai/Hết giờ tự chèn lại sau 3–4 thẻ!</span>
+                                </button>
+                                <button type="button" id="rx-mode-match-btn" class="rx-mode-card" onclick="selectReflexMode('match')">
+                                    <strong style="font-size: 15.5px; color: var(--hub-ok-text);">🔗 Nối Cặp Siêu Tốc (5 Cặp / Bảng Liên Hoàn)</strong>
+                                    <span style="font-size: 12.5px; color: var(--hub-text-body);">Gom 5 từ na ná nhau lên cùng 1 bảng • Ghép bằng chạm hoặc <code>1–5</code> + <code>Q–T</code> • Xong 5 cặp tự sang bảng mới!</span>
+                                </button>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px 0;">
+                                <strong style="font-size: 14.5px; color: var(--hub-text);"><i class="fa-solid fa-layer-group" style="color: var(--primary);"></i> 2. Chọn 1 hoặc Trộn Nhiều Nguồn Từ (1.121 từ + 131 nhóm bẫy M2)</strong>
+                                <button type="button" class="btn-pill" style="padding: 5px 11px; font-size: 12px;" onclick="selectAllReflexPools()">
+                                    <i class="fa-solid fa-fire"></i> Trộn Tất Cả 7 Nguồn
+                                </button>
+                            </div>
+                            <div class="rx-pools-grid" id="rx-pools-grid"></div>
+
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+                                <div id="rx-kanji-sub-wrap" style="display: none; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: var(--hub-surface-2); border: 1px solid var(--hub-border);">
+                                    <span style="font-size: 12px; font-weight: 700; color: var(--hub-text-sub);">🈴 Chế độ Kanji:</span>
+                                    <select id="rx-kanji-target-select" class="hub-select" style="padding: 5px 9px; font-size: 12.5px;" onchange="updateReflexConfigFromUI()">
+                                        <option value="reading">Kanji ⇄ Cách đọc Hiragana</option>
+                                        <option value="meaning">Kanji ⇄ Nghĩa tiếng Việt</option>
+                                    </select>
+                                </div>
+                                <div id="rx-hira-sub-wrap" style="display: none; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: var(--hub-surface-2); border: 1px solid var(--hub-border);">
+                                    <span style="font-size: 12px; font-weight: 700; color: var(--hub-text-sub);">✨ Lọc Hiragana:</span>
+                                    <select id="rx-hira-filter-select" class="hub-select" style="padding: 5px 9px; font-size: 12.5px;" onchange="updateReflexConfigFromUI()">
+                                        <option value="all">Tất cả 205 từ Hiragana & Từ láy</option>
+                                        <option value="onoma">🎭 Chỉ nhóm Từ Láy / Phó từ na ná</option>
+                                        <option value="top35">🔥 Chỉ Top 35 Hiragana Siêu Tủ (≥2x)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="rx-controls-grid">
+                                <label class="rx-ctrl-box">
+                                    ⏱️ Áp lực tốc độ
+                                    <select id="rx-speed-select" class="hub-select" onchange="updateReflexConfigFromUI()">
+                                        <option value="relaxed">🟢 Thư thả (7s/thẻ • 25s/bảng)</option>
+                                        <option value="normal" selected>🟡 Chuẩn áp lực (4.5s/thẻ • 18s/bảng)</option>
+                                        <option value="turbo">🔴 Siêu tốc JLPT (3s/thẻ • 12s/bảng)</option>
+                                    </select>
+                                </label>
+                                <label class="rx-ctrl-box" id="rx-dir-wrap">
+                                    🔄 Chiều kiểm tra (Bắn Tốc Độ)
+                                    <select id="rx-dir-select" class="hub-select" onchange="updateReflexConfigFromUI()">
+                                        <option value="forward" selected>Xuôi (Nhật → Việt / A → B)</option>
+                                        <option value="reverse">Ngược (Việt → Nhật / B → A)</option>
+                                        <option value="mixed">🔀 Trộn ngẫu nhiên 2 chiều</option>
+                                    </select>
+                                </label>
+                                <label class="rx-ctrl-box">
+                                    📏 Độ dài hiệp
+                                    <select id="rx-length-select" class="hub-select" onchange="updateReflexConfigFromUI()">
+                                        <option value="20">20 thẻ (Nhanh ~1.5 phút)</option>
+                                        <option value="40" selected>40 thẻ (Chuẩn ~3 phút)</option>
+                                        <option value="60">60 thẻ (Chuyên sâu ~4.5 phút)</option>
+                                        <option value="time3m">⏱️ Chạy liên tục 3 phút (Time-Attack)</option>
+                                    </select>
+                                </label>
+                                <label class="rx-ctrl-box">
+                                    🔊 Âm thanh tiếng Nhật (Auto-TTS)
+                                    <select id="rx-tts-select" class="hub-select" onchange="updateReflexConfigFromUI()">
+                                        <option value="after" selected>Đọc ngay khi chốt đáp án (Khuyên dùng)</option>
+                                        <option value="on_show">Đọc ngay khi thẻ vừa xuất hiện</option>
+                                        <option value="off">Tắt âm thanh tự động (Bấm A để nghe)</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <div class="toggle-grid" style="margin-bottom: 16px;">
+                                <label class="toggle-chip">
+                                    <input type="checkbox" id="rx-opt-confusable" checked onchange="updateReflexConfigFromUI()">
+                                    <div>
+                                        🧠 Bẫy Na Ná Nhau (Confusable Pool)
+                                        <span class="toggle-sub">Ưu tiên ghép từ cùng âm/hình/khuôn từ láy làm nhiễu</span>
+                                    </div>
+                                </label>
+                                <label class="toggle-chip">
+                                    <input type="checkbox" id="rx-opt-priority" checked onchange="updateReflexConfigFromUI()">
+                                    <div>
+                                        🎯 Ưu tiên từ hay sai & chưa quét
+                                        <span class="toggle-sub">Đẩy từ yếu trong Kho Phục Thù lên xuất hiện trước</span>
+                                    </div>
+                                </label>
+                                <label class="toggle-chip">
+                                    <input type="checkbox" id="rx-opt-revenge-only" onchange="updateReflexConfigFromUI()">
+                                    <div>
+                                        🔥 Chỉ Phục Thù từ sai/chậm
+                                        <span class="toggle-sub">Chỉ chạy đúng những từ đang nợ trong các nguồn đã chọn</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px solid var(--hub-border);">
+                                <div id="rx-selected-summary" style="font-size: 13.5px; color: var(--hub-text-body);"></div>
+                                <button type="button" class="btn-pill primary" style="padding: 12px 26px; font-size: 15.5px;" onclick="startReflexArena()">
+                                    <i class="fa-solid fa-play"></i> Bắt Đầu Phản Xạ Ngay!
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>
+                                <span><i class="fa-solid fa-ranking-star" style="color: var(--hub-warn-text);"></i> Lịch Sử Kỷ Lục Phản Xạ Gần Đây</span>
+                            </h3>
+                            <div id="rx-recent-runs" style="display: flex; flex-direction: column; gap: 7px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 6B: ACTIVE ARENA STAGE -->
+                    <div id="reflex-stage" style="display: none;">
+                        <div class="rx-hud-bar">
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <strong id="rx-stage-title" style="font-size: 15px; color: var(--hub-text);">⚡ Bắn Tốc Độ</strong>
+                                <span class="q-tag" id="rx-hud-progress">Thẻ 1 / 40</span>
+                                <span class="rx-combo-pill" id="rx-hud-combo">🔥 x0</span>
+                                <span style="font-size: 13px; font-weight: 700;" id="rx-hud-score">✅ 0 • ❌ 0</span>
+                                <span style="font-size: 12.5px; color: var(--primary); font-weight: 700;" id="rx-hud-avg">⚡ 0.0s/từ</span>
+                            </div>
+                            <div style="display: flex; gap: 7px; flex-wrap: wrap;">
+                                <button type="button" class="btn-pill" id="rx-pause-btn" onclick="toggleReflexPause()" style="padding: 6px 12px; font-size: 12.5px;">
+                                    <i class="fa-solid fa-pause"></i> Tạm dừng (Space)
+                                </button>
+                                <button type="button" class="btn-pill danger" onclick="finishReflexSession()" style="padding: 6px 12px; font-size: 12.5px;">
+                                    <i class="fa-solid fa-stop"></i> Dừng & Tổng kết
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="rx-timer-wrap">
+                            <div class="rx-timer-track">
+                                <div class="rx-timer-bar-fill" id="rx-timer-bar-fill"></div>
+                            </div>
+                            <strong id="rx-timer-sec-txt" style="min-width: 44px; text-align: right; font-size: 14px; color: var(--hub-text);">4.5s</strong>
+                        </div>
+
+                        <div class="rx-stage-card">
+                            <div class="rx-pause-overlay" id="rx-pause-banner">
+                                <i class="fa-solid fa-pause-circle" style="font-size: 46px; color: #fbbf24;"></i>
+                                <h3 style="margin: 0; color: #ffffff;">Đã Tạm Dừng Đồng Hồ</h3>
+                                <p style="margin: 0; font-size: 13.5px; opacity: 0.9;">Bấm <code>Space</code> hoặc nút bên dưới để tiếp tục bắn tốc độ!</p>
+                                <button type="button" class="btn-pill primary" onclick="toggleReflexPause()">
+                                    <i class="fa-solid fa-play"></i> Tiếp tục ngay
+                                </button>
+                            </div>
+
+                            <!-- MODE A: SPEED 1-OF-4 -->
+                            <div id="rx-speed-arena">
+                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                    <div style="display: flex; gap: 7px; align-items: center; flex-wrap: wrap;">
+                                        <span class="q-tag" id="rx-card-pool-badge">🔁 Đồng nghĩa M4</span>
+                                        <span class="streak-pill" id="rx-card-requeue-badge" style="display: none;">🔁 Nhắc lại ép nhớ</span>
+                                    </div>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="btn-pill" style="padding: 5px 10px; font-size: 12px;" onclick="speakCurrentSpeedCard()" title="Nghe phát âm (Phím A)">
+                                            <i class="fa-solid fa-volume-high"></i> Nghe (A)
+                                        </button>
+                                        <button type="button" class="btn-pill" id="rx-flag-speed-btn" style="padding: 5px 10px; font-size: 12px;" onclick="flagCurrentSpeedCard()" title="Ép đưa vào Kho Phục Thù ngay cả khi đúng (Phím F)">
+                                            <i class="fa-regular fa-flag"></i> Cờ (F)
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="rx-prompt-box">
+                                    <div class="rx-prompt-big" id="rx-speed-prompt">...</div>
+                                </div>
+
+                                <div class="rx-options-grid" id="rx-speed-options"></div>
+                                <div class="rx-feedback-strip" id="rx-speed-feedback"></div>
+
+                                <div class="kbd-hint" style="margin-top: 14px;">
+                                    <span><kbd>1</kbd>–<kbd>4</kbd> Chọn nhanh</span>
+                                    <span><kbd>Space</kbd> Tạm dừng</span>
+                                    <span><kbd>A</kbd> Nghe phát âm</span>
+                                    <span><kbd>F</kbd> Gắn cờ phục thù</span>
+                                    <span><kbd>Esc</kbd> Dừng</span>
+                                </div>
+                            </div>
+
+                            <!-- MODE B: SPEED PAIR MATCH (5 PAIRS) -->
+                            <div id="rx-match-arena" style="display: none;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                                    <span style="font-size: 13px; color: var(--hub-text-sub); font-weight: 600;">Chọn 1 thẻ bên TRÁI rồi ghép đúng cặp tương ứng bên PHẢI (hết 5 cặp tự sang bảng mới!):</span>
+                                    <span class="tier-pill pred">🧠 Bảng 5 Cặp Liên Hoàn</span>
+                                </div>
+                                <div class="rx-match-grid">
+                                    <div class="rx-match-col" id="rx-match-left-col"></div>
+                                    <div class="rx-match-col" id="rx-match-right-col"></div>
+                                </div>
+                                <div class="rx-feedback-strip" id="rx-match-feedback"></div>
+                                <div class="kbd-hint" style="margin-top: 14px;">
+                                    <span><kbd>1</kbd>–<kbd>5</kbd> Cột trái</span>
+                                    <span><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> Cột phải</span>
+                                    <span><kbd>Space</kbd> Tạm dừng</span>
+                                    <span><kbd>Esc</kbd> Dừng</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6C: SPRINT RESULT SUMMARY -->
+                    <div id="reflex-result" style="display: none;">
+                        <div class="panel-card" style="background: var(--hub-banner-bg); border-color: var(--primary);">
+                            <h2 id="rx-res-headline" style="font-size: 23px; color: var(--hub-text); margin: 0 0 6px 0;">Hoàn thành hiệp Phản Xạ!</h2>
+                            <p id="rx-res-sub" style="font-size: 13.5px; color: var(--hub-text-body); margin-bottom: 14px;"></p>
+                            <div class="kpi-grid" style="margin-bottom: 16px;">
+                                <div class="kpi-card">
+                                    <div>
+                                        <div class="kpi-val" id="rx-res-score" style="color: var(--primary);">0 / 0</div>
+                                        <div class="kpi-lbl">Chính xác</div>
+                                    </div>
+                                </div>
+                                <div class="kpi-card">
+                                    <div>
+                                        <div class="kpi-val" id="rx-res-speed">0.0s / từ</div>
+                                        <div class="kpi-lbl">Tốc độ phản xạ trung bình</div>
+                                    </div>
+                                </div>
+                                <div class="kpi-card">
+                                    <div>
+                                        <div class="kpi-val" id="rx-res-combo" style="color: var(--hub-warn-text);">🔥 x0</div>
+                                        <div class="kpi-lbl">Chuỗi Combo dài nhất</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 9px; flex-wrap: wrap;">
+                                <button type="button" class="btn-pill danger" id="rx-retry-weak-btn" onclick="retryWeakReflexCards()">
+                                    <i class="fa-solid fa-fire"></i> Bắn Lại Ngay Nhóm Sai & Chậm
+                                </button>
+                                <button type="button" class="btn-pill primary" onclick="startReflexArena()">
+                                    <i class="fa-solid fa-bolt"></i> Chạy Hiệp Mới (Xáo Mới)
+                                </button>
+                                <button type="button" class="btn-pill" onclick="initReflexLobbyUI(false)">
+                                    <i class="fa-solid fa-sliders"></i> Đổi Nguồn / Chế Độ
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>
+                                <span><i class="fa-solid fa-circle-xmark" style="color: var(--hub-danger-text);"></i> Từ Sai / Hết Giờ (Đã Tự Động Đẩy Vào Kho Phục Thù [0/2])</span>
+                            </h3>
+                            <div id="rx-res-missed-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                        </div>
+
+                        <div class="panel-card" id="rx-res-slow-wrap" style="display: none;">
+                            <h3>
+                                <span><i class="fa-solid fa-hourglass-end" style="color: var(--hub-warn-text);"></i> Từ Đúng Nhưng Phản Xạ Chậm (&gt;75% thời gian)</span>
+                                <button type="button" class="btn-pill warn" id="rx-push-slow-btn" onclick="pushAllSlowCardsToRevenge()">
+                                    <i class="fa-solid fa-fire"></i> Đẩy tất cả từ chậm vào Kho Phục Thù
+                                </button>
+                            </h3>
+                            <div id="rx-res-slow-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
@@ -1953,5 +2558,6 @@
     <script src="data/jlpt_n3_2023_07.js"></script>
     <script src="data/jlpt_n3_taisaku_mock.js"></script>
     <script src="assets/js/luyen_de_app.js"></script>
+    <script src="assets/js/reflex_arena.js"></script>
 </body>
 </html>
