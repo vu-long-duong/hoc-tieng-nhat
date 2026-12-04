@@ -24,7 +24,7 @@ const CRAM_M1_RULES = [
     // --- CỤM A: PHÓ TỪ HÔ ỨNG ---
     {
         id: 'm1_1', num: 1, group: 'A',
-        cue: '決して / 少しも / ちっとも / めったに / まったく',
+        cue: '決して（けっして） / 少しも（すこしも） / ちっとも / めったに / 全く（まったく）',
         formula: 'Bắt buộc đi với đuôi PHỦ ĐỊNH 「〜ない」',
         meaning: 'Tuyệt đối không • Chút nào cũng không • Hiếm khi • Hoàn toàn không.',
         examTag: '🔥 Ra 7/2022 (ちっとも), 7/2023 (少しも)',
@@ -41,16 +41,16 @@ const CRAM_M1_RULES = [
     },
     {
         id: 'm1_3', num: 3, group: 'A',
-        cue: 'もしかしたら / おそらく / 今にも',
+        cue: 'もしかしたら / 恐らく（おそらく） / 今にも（いまにも）',
         formula: '「〜かもしれない」 • 「〜だろう」 • 「Vます+そうだ」',
-        meaning: 'Có lẽ là (もしかしたら) • Chắc là (おそらく) • Sắp sửa ngay trước mắt (今にも + 降りそうだ).',
+        meaning: 'Có lẽ là (もしかしたら) • Chắc là (恐らく/おそらく) • Sắp sửa ngay trước mắt (今にも（いまにも） + 降りそうだ（ふりそうだ）).',
         examTag: '⭐ Hô ứng phỏng đoán',
         sourceBank: 'gp_m1', cheatStts: [44],
         matchRe: /もしかしたら|おそらく|今にも|いまにも|かもしれない|だろう|そうに|そうだ/
     },
     {
         id: 'm1_4', num: 4, group: 'A',
-        cue: 'せっかく (Mất công / Khó khăn lắm mới)',
+        cue: '折角（せっかく） (Mất công / Khó khăn lắm mới)',
         formula: 'Hay đi với 「〜のに」 (uổng phí) hoặc 「〜から」 (nhân dịp)',
         meaning: 'Mất công làm/đến mà lại... (tiếc nuối) hoặc Nhân công... nên hãy...',
         examTag: '⭐ Cực hay bẫy N3',
@@ -66,9 +66,9 @@ const CRAM_M1_RULES = [
     },
     {
         id: 'm1_6', num: 6, group: 'A',
-        cue: 'ついに / ようやく / 次第に / いつの間にか',
+        cue: '遂に（ついに） / ようやく / 次第に（しだいに） / いつの間にか（いつのまにか）',
         formula: 'Đi với đuôi QUÁ KHỨ hoặc BIẾN ĐỔI (〜た / 〜なった)',
-        meaning: 'ついに cuối cùng cũng • 次第に dần dần • いつの間にか lúc nào không hay.',
+        meaning: '遂に（ついに） cuối cùng cũng • 次第に（しだいに） dần dần • いつの間にか（いつのまにか） lúc nào không hay.',
         examTag: '🔥 Ra 12/2021 #2 (ついに)',
         sourceBank: 'gp_m1', cheatStts: [45]
     },
@@ -78,23 +78,23 @@ const CRAM_M1_RULES = [
         id: 'm1_7', num: 7, group: 'B',
         cue: 'Chủ ngữ là BỀ TRÊN (Thầy/Sếp/Khách) đi • đến • ở • đang...',
         formula: 'いらっしゃる / おいでになる / 〜ていらっしゃる / Nでいらっしゃる',
-        meaning: 'Tôn kính của 行く・来る・いる・だ. CẤM tuyệt đối dùng cho bản thân!',
+        meaning: 'Tôn kính của 行く（いく）・来る（くる）・いる・だ. CẤM tuyệt đối dùng cho bản thân!',
         examTag: '🔥 Ra 7/2023 ★ (Nでいらっしゃる)',
         sourceBank: 'gp_m1', cheatStts: [1]
     },
     {
         id: 'm1_8', num: 8, group: 'B',
         cue: 'BỀ TRÊN nói • biết • xem • ăn/uống • làm',
-        formula: 'おっしゃる • ご存じだ • ご覧になる • 召し上がる • なさる / おVますになる',
-        meaning: 'Mẹo: thấy 先生/社長/お客様 làm hành động → loại ngay Khiêm nhường, chọn Tôn kính! (どちらになさいますか = chọn món nào?)',
+        formula: 'おっしゃる • ご存じだ（ごぞんじだ） • ご覧になる（ごらんになる） • 召し上がる（めしあがる） • なさる / おVますになる',
+        meaning: 'Mẹo: thấy 先生（せんせい）/社長（しゃちょう）/お客様（おきゃくさま） làm hành động → loại ngay Khiêm nhường, chọn Tôn kính! (どちらになさいますか = chọn món nào?)',
         examTag: '🔥 Hay ra hội thoại Ca 2',
         sourceBank: 'gp_m1', cheatStts: [2, 3, 4]
     },
     {
         id: 'm1_9', num: 9, group: 'B',
         cue: 'BẢN THÂN (tôi / nhân viên) hỏi-thăm • xem • gặp • đi • nói • làm cho khách',
-        formula: '伺う • 拝見する • お目にかかる • 参る • 申す • いたす • おVますする / ごNする',
-        meaning: 'Khiêm nhường hạ mình nâng đối phương (お持ちします / ご案内します).',
+        formula: '伺う（うかがう） • 拝見する（はいけんする） • お目にかかる（おめにかかる） • 参る（まいる） • 申す（もうす） • いたす • おVますする / ごNする',
+        meaning: 'Khiêm nhường hạ mình nâng đối phương (お持ちします（おもちします） / ご案内します（ごあんないします）).',
         examTag: '🔥 Tủ Kính ngữ hội thoại',
         sourceBank: 'gp_m1', cheatStts: [5, 6, 7]
     },
@@ -108,9 +108,9 @@ const CRAM_M1_RULES = [
     },
     {
         id: 'm1_11', num: 11, group: 'B',
-        cue: 'Phân biệt Bị động (受身) • Sai khiến (使役) • Bị bắt làm (使役受身)',
+        cue: 'Phân biệt Bị động (受身（うけみ）) • Sai khiến (使役（しえき）) • Bị bắt làm (使役受身（しえきうけみ）)',
         formula: 'Vられる (được/bị) • Vさせる (bắt/cho phép) • Vさせられる / V(a)される (BỊ BẮT làm)',
-        meaning: 'Nhìn chủ ngữ: Tên ĐƯỢC gọi (名前が呼ばれる) → bị động; Aは Bに Vさせられる (bị B bắt làm).',
+        meaning: 'Nhìn chủ ngữ: Tên ĐƯỢC gọi (名前が呼ばれる（なまえがよばれる）) → bị động; Aは Bに Vさせられる (bị B bắt làm).',
         examTag: '🔥 Ra 7/2023 #6 (呼ばれる)',
         sourceBank: 'gp_m1', cheatStts: [9, 10, 11]
     },
@@ -118,7 +118,7 @@ const CRAM_M1_RULES = [
         id: 'm1_12', num: 12, group: 'B',
         cue: 'Hướng Cho Nhận: あげる vs もらう vs くれる',
         formula: 'Người ngoài làm cho TÔI → てくれる/てくださる • TÔI nhận/nhờ ai → てもらう/ていただく',
-        meaning: 'CẤM dùng 「Xさんは私にあげた」 → phải đổi thành 「私にくれた」 hoặc 「私はXさんにもらった」!',
+        meaning: 'CẤM dùng 「Xさんは私（わたし）にあげた」 → phải đổi thành 「私にくれた」 hoặc 「私はXさんにもらった」!',
         examTag: '🔥 Ra 7/2023 #13 (してもらえますか)',
         sourceBank: 'gp_m1', cheatStts: [12, 13]
     },
@@ -135,7 +135,7 @@ const CRAM_M1_RULES = [
     {
         id: 'm1_14', num: 14, group: 'C',
         cue: 'Thấy động từ/cụm đi với trợ từ 「を」 cố định',
-        formula: 'を中心に (lấy làm trung tâm) • をはじめ (tiêu biểu là) • をきっかけに (nhân dịp) • を通じて (thông qua/suốt)',
+        formula: 'を中心に（をちゅうしんに） (lấy làm trung tâm) • を始め（をはじめ） (tiêu biểu là) • をきっかけに (nhân dịp) • を通じて（をつうじて） (thông qua/suốt)',
         meaning: 'Cả 4 mẫu BẮT BUỘC đi trợ từ 「を」 — đừng nhầm thành に hay で!',
         examTag: '🔥 を中心に ra 7/2022 & 7/2023 #1!',
         sourceBank: 'gp_m1', cheatStts: [31]
@@ -143,23 +143,23 @@ const CRAM_M1_RULES = [
     {
         id: 'm1_15', num: 15, group: 'C',
         cue: 'Bộ 3 siêu dễ nhầm: Nói về vs Thái độ đối với vs Đánh giá lập trường ai',
-        formula: 'について (về chủ đề) • に対して (đối với / trái với) • にとって (đối với lập trường ai)',
-        meaning: 'Mẹo 1 giây: Sau chỗ trống có 「大切だ / 難しい / 必要だ / いい経験だ」 → chốt ngay 「にとって」!',
+        formula: 'について (về chủ đề) • に対して（にたいして） (đối với / trái với) • にとって (đối với lập trường ai)',
+        meaning: 'Mẹo 1 giây: Sau chỗ trống có 「大切だ（たいせつだ） / 難しい（むずかしい） / 必要だ（ひつようだ） / いい経験だ（けいけんだ）」 → chốt ngay 「にとって」!',
         examTag: '⭐ Ra gần như mọi năm',
         sourceBank: 'gp_m1', cheatStts: [25]
     },
     {
         id: 'm1_16', num: 16, group: 'C',
-        cue: 'Tùy theo (違う/変わる) • Do/Bởi (nguyên nhân/tác giả) • Bằng cách',
+        cue: 'Tùy theo (違う（ちがう）/変わる（かわる）) • Do/Bởi (nguyên nhân/tác giả) • Bằng cách',
         formula: 'によって / により / による + Danh từ',
-        meaning: 'Thấy cuối câu 「違う / 変わる / さまざまだ」 hoặc bị động 「〜によって書かれた」 → chốt 「によって」!',
+        meaning: 'Thấy cuối câu 「違う（ちがう） / 変わる（かわる） / さまざまだ」 hoặc bị động 「〜によって書かれた（かかれた）」 → chốt 「によって」!',
         examTag: '🔥 Ra 7/2023 ★ (による + N)',
         sourceBank: 'gp_m1', cheatStts: [26]
     },
     {
         id: 'm1_17', num: 17, group: 'C',
         cue: 'Biến đổi cùng chiều (tuổi tác, lên lớp, thời gian trôi, phát triển)',
-        formula: 'にしたがって / につれて / にともなって',
+        formula: 'に従って（にしたがって） / につれて / に伴って（にともなって）',
         meaning: 'Càng A thì càng B (càng lên lớp cao, thời gian học càng tăng).',
         examTag: '🔥 Ra 7/2023 #2 (にしたがって)',
         sourceBank: 'gp_m1', cheatStts: [28]
@@ -167,24 +167,24 @@ const CRAM_M1_RULES = [
     {
         id: 'm1_18', num: 18, group: 'C',
         cue: 'Với tư cách là (thật) vs Giả sử đi nữa (nhượng bộ)',
-        formula: 'として (tư cách: 留学生として) • としても / にしても (giả sử... cũng vẫn)',
-        meaning: 'Cũng nhớ thêm: にかわって (thay cho), にもとづいて (dựa trên), にわたって (kéo dài suốt).',
+        formula: 'として (tư cách: 留学生（りゅうがくせい）として) • としても / にしても (giả sử... cũng vẫn)',
+        meaning: 'Cũng nhớ thêm: に代わって（にかわって） (thay cho), に基づいて（にもとづいて） (dựa trên), に渡って（にわたって） (kéo dài suốt).',
         examTag: '⭐ Tủ Trợ từ + X',
         sourceBank: 'gp_m1', cheatStts: [27, 30]
     },
     {
         id: 'm1_19', num: 19, group: 'C',
         cue: 'Phân biệt Liên tục cho tới mốc vs Hạn chót nộp xong trước mốc',
-        formula: 'まで (kéo dài: 待つ・働く・寝る) • までに (hạn chót: 出す・返す・連絡する)',
-        meaning: 'Tên được gọi thì chờ liên tục → 「呼ばれるまで待つ」; nộp báo cáo trước thứ 6 → 「金曜日までに出す」.',
+        formula: 'まで (kéo dài: 待つ（まつ）・働く（はたらく）・寝る（ねる）) • までに (hạn chót: 出す（だす）・返す（かえす）・連絡（れんらく）する)',
+        meaning: 'Tên được gọi thì chờ liên tục → 「呼ばれるまで待つ（よばれるまでまつ）」; nộp báo cáo trước thứ 6 → 「金曜日（きんようび）までに出す（だす）」.',
         examTag: '🔥 Ra 7/2023 #6 (呼ばれるまで)',
         sourceBank: 'gp_m1', cheatStts: [17]
     },
     {
         id: 'm1_20', num: 20, group: 'C',
         cue: 'Giới hạn & So sánh: しか〜ない • ぐらい vs ごろ • より • ほど',
-        formula: 'しか + PHỦ ĐỊNH (chỉ) • 思っていたほど〜ない (không như nghĩ) • より (= từ, trang trọng)',
-        meaning: 'ぐらい = khoảng thời lượng (1か月ぐらい); ごろ = mốc giờ (3時ごろ). Thấy 「としか / ぐらいしか」 → đuôi phải có ない!',
+        formula: 'しか + PHỦ ĐỊNH (chỉ) • 思っていた（おもっていた）ほど〜ない (không như nghĩ) • より (= từ, trang trọng)',
+        meaning: 'ぐらい = khoảng thời lượng (1か月（いっかげつ）ぐらい); ごろ = mốc giờ (3時（さんじ）ごろ). Thấy 「としか / ぐらいしか」 → đuôi phải có ない!',
         examTag: '🔥 Ra 7/2022 & 7/2023 (しか)!',
         sourceBank: 'gp_m1', cheatStts: [20, 21, 23]
     },
@@ -201,7 +201,7 @@ const CRAM_M1_RULES = [
     {
         id: 'm1_22', num: 22, group: 'D',
         cue: 'Họ こと (Thỉnh thoảng vs Tự quyết vs Quy định vs Định nghĩa)',
-        formula: 'Vる+ことがある (đôi khi) • ことにする (tự quyết) • ことになる (được quy định) • 私の夢は〜ことだ',
+        formula: 'Vる+ことがある (đôi khi) • ことにする (tự quyết) • ことになる (được quy định) • 私（わたし）の夢（ゆめ）は〜ことだ',
         meaning: 'Nhớ thêm: ことはない (không cần thiết phải), ないことはない (không phải là không).',
         examTag: '🔥 Ra 7/2022 #8 & 7/2023 #10!',
         sourceBank: 'gp_m1', cheatStts: [34, 35]
@@ -210,7 +210,7 @@ const CRAM_M1_RULES = [
         id: 'm1_23', num: 23, group: 'D',
         cue: 'Họ ばかり (Chỉ toàn vs Vừa mới xong vs Không chỉ... mà còn)',
         formula: 'Nばかり / Vてばかりいる (chỉ toàn) • Vたばかりだ (vừa mới) • ばかりでなく〜も (không chỉ mà còn)',
-        meaning: 'Cũng để ý: Vるばかりだ = càng ngày càng (chiều xấu: 増えるばかりだ).',
+        meaning: 'Cũng để ý: Vるばかりだ = càng ngày càng (chiều xấu: 増える（ふえる）ばかりだ).',
         examTag: '🔥 Ra 12/2021 ★ (楽しいことばかり)',
         sourceBank: 'gp_m1', cheatStts: [36]
     },
@@ -218,23 +218,23 @@ const CRAM_M1_RULES = [
         id: 'm1_24', num: 24, group: 'D',
         cue: 'Họ ところ (Sắp • Đang • Vừa xong • Suýt chút nữa)',
         formula: 'Vるところ (sắp) • Vているところ (đang) • Vたところ (vừa xong) • ところだった (suýt thì)',
-        meaning: 'Thấy 「今ちょうど」(đúng lúc) hoặc 「もう少しで〜ところだった」(suýt chút nữa bị...).',
+        meaning: 'Thấy 「今（いま）ちょうど」(đúng lúc) hoặc 「もう少しで〜ところだった」(suýt chút nữa bị...).',
         examTag: '⭐ 4 Group kinh điển',
         sourceBank: 'gp_m1', cheatStts: [37]
     },
     {
         id: 'm1_25', num: 25, group: 'D',
-        cue: 'Ngay sau chỗ trống có: 続ける / だす / すぎる / そうにない / 直す / かけ',
+        cue: 'Ngay sau chỗ trống có: 続ける（つづける） / だす / すぎる / そうにない / 直す（なおす） / かけ',
         formula: 'Trước nó BẮT BUỘC chia 「Vます (bỏ ます)」!',
-        meaning: 'だす (đột nhiên: 降りだす) • 続ける (tiếp tục) • そうにない (không có vẻ sắp) • すぎる (quá mức) • きれない (không xuể).',
+        meaning: 'だす (đột nhiên: 降りだす（ふりだす）) • 続ける（つづける） (tiếp tục) • そうにない (không có vẻ sắp) • すぎる (quá mức) • きれない (không xuể).',
         examTag: '🔥 Ra 12/2021 #6,#12 & 7/2023 #5,#11!',
         sourceBank: 'gp_m1', cheatStts: [38, 39]
     },
     {
         id: 'm1_26', num: 26, group: 'D',
         cue: 'Chỉ nguyên nhân: Kết quả XẤU vs Kết quả TỐT',
-        formula: 'せいで (Tại vì → kết quả XẤU) • おかげで (Nhờ có → kết quả TỐT)',
-        meaning: 'Đọc đúng vế kết quả cuối câu: đi muộn/hỏng/mệt → せいで; đỗ/khỏe/thành công → おかげで!',
+        formula: 'せいで (Tại vì → kết quả XẤU) • お陰で（おかげで） (Nhờ có → kết quả TỐT)',
+        meaning: 'Đọc đúng vế kết quả cuối câu: đi muộn/hỏng/mệt → せいで; đỗ/khỏe/thành công → お陰で（おかげで）!',
         examTag: '🔥 Ra 7/2023 #7 (せいで)',
         sourceBank: 'gp_m1', cheatStts: [41],
         matchRe: /せいで|せいか|おかげで/
@@ -242,17 +242,17 @@ const CRAM_M1_RULES = [
     {
         id: 'm1_27', num: 27, group: 'D',
         cue: 'Mỗi lần lặp lại vs Tranh thủ lúc chưa thay đổi',
-        formula: 'たびに (Mỗi lần Vる là lại...) • うちに (Tranh thủ lúc: 冷めないうちに / 若いうちに)',
-        meaning: 'たびに nhấn mạnh hành động lặp đi lặp lại; うちに nhấn mạnh tranh thủ trước khi muộn.',
+        formula: '度に（たびに） (Mỗi lần Vる là lại...) • うちに (Tranh thủ lúc: 冷めない（さめない）うちに / 若い（わかい）うちに)',
+        meaning: '度に（たびに） nhấn mạnh hành động lặp đi lặp lại; うちに nhấn mạnh tranh thủ trước khi muộn.',
         examTag: '🔥 Ra 12/2021 #5 (たびに)',
         sourceBank: 'gp_m1', cheatStts: [41],
         matchRe: /たびに|うちに/
     },
     {
         id: 'm1_28', num: 28, group: 'D',
-        cue: 'Nghe kể lại (〜に聞いた / ニュースによると) vs Suy đoán chắc nịch',
+        cue: 'Nghe kể lại (〜に聞いた（きいた） / ニュースによると) vs Suy đoán chắc nịch',
         formula: 'らしい (nghe nói / đúng chất) • みたいだ (có vẻ / nghe đâu) • はずがない (chắc chắn KHÔNG)',
-        meaning: 'Thấy 「先輩に聞いたんだけど」 hoặc người B đáp 「本当ですか」 → chốt 「らしい / みたいだ」!',
+        meaning: 'Thấy 「先輩（せんぱい）に聞いた（きいた）んだけど」 hoặc người B đáp 「本当（ほんとう）ですか」 → chốt 「らしい / みたいだ」!',
         examTag: '🔥 Ra 12/2021 #11 & 7/2023 #12!',
         sourceBank: 'gp_m1', cheatStts: [40]
     },
@@ -260,7 +260,7 @@ const CRAM_M1_RULES = [
         id: 'm1_29', num: 29, group: 'D',
         cue: 'Chuẩn bị sẵn cho tương lai vs Trạng thái đã làm sẵn (cửa mở/tên ghi)',
         formula: 'Vておく (chuẩn bị sẵn trước) • Nが + Tha động từ てある (trạng thái ai làm sẵn)',
-        meaning: 'Thấy 「あしたの授業のために / 旅行の前に」 → chốt 「Vておく」 (VD: 読んでおかなければならない).',
+        meaning: 'Thấy 「あしたの授業（じゅぎょう）のために / 旅行（りょこう）の前（まえ）に」 → chốt 「Vておく」 (VD: 読んで（よんで）おかなければならない).',
         examTag: '🔥 Ra 7/2023 #8 (読んでおく)',
         sourceBank: 'gp_m1', cheatStts: [4],
         matchRe: /ておく|ておいて|ておき|ておか|てある|てあった/,
@@ -268,9 +268,9 @@ const CRAM_M1_RULES = [
     },
     {
         id: 'm1_30', num: 30, group: 'D',
-        cue: 'Thấy 「どちらが / だれが / いつ」 đầu câu • So sánh 2 mặt • Suy đoán 99%',
-        formula: '〜てもおかしくない (cũng không lạ) • に違いない (chắc chắn là) • 一方で (một mặt... mặt khác)',
-        meaning: 'Từ nghi vấn (どちらが) bắt buộc hô ứng với 「〜ても」; 2 hoạt động song song/đối chiếu dùng 「一方で」.',
+        cue: 'Thấy 「どちらが / 誰（だれ）が / いつ」 đầu câu • So sánh 2 mặt • Suy đoán 99%',
+        formula: '〜てもおかしくない (cũng không lạ) • に違いない（にちがいない） (chắc chắn là) • 一方で（いっぽうで） (một mặt... mặt khác)',
+        meaning: 'Từ nghi vấn (どちらが) bắt buộc hô ứng với 「〜ても」; 2 hoạt động song song/đối chiếu dùng 「一方で（いっぽうで）」.',
         examTag: '🔥 Ra 7/2022 #5 (一方で)',
         sourceBank: 'gp_m1', cheatStts: [29, 40],
         matchRe: /おかしくない|に違いない|にちがいない|に決まって|一方で/,
@@ -282,36 +282,36 @@ const CRAM_STAR_RULES = [
     {
         id: 'star_1', num: 1,
         cue: 'Trước một Danh từ (N)',
-        formula: 'CHỈ đặt Thể ngắn (Vる / Vた / Vない / Vている / Aい / Aな / Nの) + N',
+        formula: 'CHỈ đặt Thể ngắn / 普通形（ふつうけい） (Vる / Vた / Vない / Vている / Aい / Aな / Nの) + N',
         meaning: 'CẤM TUYỆT ĐỐI đặt Vて / Vます / Vば / Vたら đứng ngay trước Danh từ! Luôn nhìn chữ trước ô 1 & sau ô 4 trước.',
         sourceBank: 'gp_star', cheatStts: [1, 2]
     },
     {
         id: 'star_2', num: 2,
         cue: 'Biến [Trợ từ + X] đứng trước Danh từ',
-        formula: 'Gắn の (にとってのN / についてのN / ばかりのN) • Hoặc đổi て→る (に対するN / によるN / におけるN)',
-        meaning: 'Tử huyệt ra thi nhiều nhất của Dấu Sao ★! (Ra đề 7/2023 ★: 見すぎによる目の疲れ).',
+        formula: 'Gắn の (にとってのN / についてのN / ばかりのN) • Hoặc đổi て→る (に対する（にたいする）N / によるN / におけるN)',
+        meaning: 'Tử huyệt ra thi nhiều nhất của Dấu Sao ★! (Ra đề 7/2023 ★: 見すぎ（みすぎ）による目（め）の疲れ（つかれ）).',
         sourceBank: 'gp_star', cheatStts: [3, 4, 5]
     },
     {
         id: 'star_3', num: 3,
         cue: 'Trợ từ cách + の + Danh từ',
-        formula: 'への • での • からの • までの • との + Danh từ (VD: 母への手紙)',
+        formula: 'への • での • からの • までの • との + Danh từ (VD: 母（はは）への手紙（てがみ）)',
         meaning: 'CẤM ghép 「にの」 và 「をの」! Hễ thấy 「に」 cần nối 「の+N」 phải đổi thành 「への」.',
         sourceBank: 'gp_star', cheatStts: [9]
     },
     {
         id: 'star_4', num: 4,
         cue: 'Khóa cụm 「〜という + N」 và 「のは / のが / のを」',
-        formula: '普通形 + という + N (〜という点で) • 〜のは 〜からだ / 〜ことだ / 〜おかげだ',
+        formula: '普通形（ふつうけい） + という + N (〜という点（てん）で) • 〜のは 〜からだ / 〜ことだ / 〜お陰（おかげ）だ',
         meaning: 'Thấy 「という」 là khóa ngay trước Danh từ; thấy 「のは」 kiểm tra cuối câu có からだ / ことだ không!',
         sourceBank: 'gp_star', cheatStts: [6, 10, 15]
     },
     {
         id: 'star_5', num: 5,
         cue: 'Khóa cặp hô ứng 2 đầu câu trong ★',
-        formula: '思っていた ↔ ほど〜ない • 何回〜ても ↔ なかなか〜ない • Vば ↔ Vほど',
-        meaning: 'Ra liên tiếp 3 năm: 12/2021 (思っていたほど), 12/2022 (弾けば弾くほど), 7/2023 (何回練習してもなかなか)!',
+        formula: '思っていた（おもっていた） ↔ ほど〜ない • 何回（なんかい）〜ても ↔ なかなか〜ない • Vば ↔ Vほど',
+        meaning: 'Ra liên tiếp 3 năm: 12/2021 (思っていたほど), 12/2022 (弾けば弾く（ひけばひく）ほど), 7/2023 (何回練習（れんしゅう）してもなかなか)!',
         sourceBank: 'gp_star', cheatStts: [13, 14]
     }
 ];
@@ -320,7 +320,7 @@ const CRAM_M3_RULES = [
     {
         id: 'm3_1', num: 1,
         cue: '8 Liên từ trùm đề thật (Chỉ đọc 1 câu TRƯỚC + 1 câu SAU chỗ trống!)',
-        formula: 'Ngược: ところが / しかし / でも / 一方 • KQ: そこで / だから / すると • Lý do: なぜなら • Thêm/Tóm: それに / つまり',
+        formula: 'Ngược: ところが / しかし / でも / 一方（いっぽう） • KQ: そこで / だから / すると • Lý do: なぜなら • Thêm/Tóm: それに / つまり',
         meaning: 'Đọc câu trước & sau xem CÙNG CHIỀU hay NGƯỢC CHIỀU là gạch ngay được 2–3 đáp án! (でも ra cả 12/2021 & 7/2023).',
         sourceBank: 'gp_m3', cheatStts: [1, 2, 4, 6, 8, 9, 10, 12]
     },
@@ -328,7 +328,7 @@ const CRAM_M3_RULES = [
         id: 'm3_2', num: 2,
         cue: '🔥 BẪY KINH ĐIỂN RA 3/4 ĐỀ THẬT (2021–2023): [Danh từ trơn] vs [その / こういう / そこ]',
         formula: 'Nếu danh từ CHƯA từng nhắc trước đó (hoặc đã nhắc tít đoạn 1 cách xa) → KHOANH DANH TỪ TRƠN!',
-        meaning: 'Lặp y hệt ở 12/2021 (友達), 12/2022 (温泉), 7/2023 (大学) — bấm nút Xem đề để kiểm chứng ngay 3 câu thật này!',
+        meaning: 'Lặp y hệt ở 12/2021 (友達（ともだち）), 12/2022 (温泉（おんせん）), 7/2023 (大学（だいがく）) — bấm nút Xem đề để kiểm chứng ngay 3 câu thật này!',
         sourceBank: 'gp_m3', cheatStts: [17],
         extraPastIds: ['2021_12_bd_20', '2022_12_bd_19', '2023_07_bd_21']
     },
@@ -336,13 +336,13 @@ const CRAM_M3_RULES = [
         id: 'm3_3', num: 3,
         cue: 'Phân biệt Chỉ thị từ こ vs そ trong đoạn văn',
         formula: 'そ (それ/その/そこ) = điều VỪA NHẮC câu trước • こ (これ/この/こんな/このように) = điều SẮP KỂ hoặc TÓM TẮT cuối bài',
-        meaning: 'Thấy 「先日、こんなことがあった」 (sắp kể chuyện) hay đoạn cuối 「このように」 (tóm lại) → chọn hệ こ!',
+        meaning: 'Thấy 「先日（せんじつ）、こんなことがあった」 (sắp kể chuyện) hay đoạn cuối 「このように」 (tóm lại) → chọn hệ こ!',
         sourceBank: 'gp_m3', cheatStts: [15, 19, 21]
     },
     {
         id: 'm3_4', num: 4,
         cue: 'Câu cuối cùng của bài M3 (thường là câu #22)',
-        formula: 'Ưu tiên đuôi giải thích / cảm ngộ / kết quả tác giả: 〜のです / 〜のだ • 〜と思います/感じました • 〜そうです',
+        formula: 'Ưu tiên đuôi giải thích / cảm ngộ / kết quả tác giả: 〜のです / 〜のだ • 〜と思います（おもいます）/感じました（かんじました） • 〜そうです',
         meaning: 'Luôn kiểm tra thì (hiện tại hay quá khứ) và xem đó là lời giải thích (のです) hay nghe người khác kể lại (そうです).',
         sourceBank: 'gp_m3', cheatStts: [21],
         extraPastIds: ['2021_12_bd_21', '2021_12_bd_22', '2022_12_bd_21', '2022_12_bd_22', '2023_07_bd_22']
