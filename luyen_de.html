@@ -1927,6 +1927,222 @@
             .lk-nav-arrow-btn { min-width: 102px; padding: 8px 10px !important; font-size: 12.5px !important; }
             .lk-footer-kbd { display: none !important; }
         }
+
+        /* ==========================================
+           GRAMMAR 1-DAY CRAM SHEET (#view-cram)
+           ========================================== */
+        .cram-hero-card {
+            background: var(--hub-banner-bg);
+            border-color: var(--primary);
+        }
+        .cram-progress-box {
+            min-width: 205px;
+            padding: 12px 15px;
+            border-radius: 14px;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border-strong);
+        }
+        .cram-prog-track {
+            height: 8px;
+            border-radius: 99px;
+            background: var(--hub-surface-2);
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .cram-prog-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--primary), #10b981);
+            transition: width 0.25s ease;
+        }
+        .cram-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 12px;
+        }
+        .cram-step-card {
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: var(--hub-surface-2);
+            border: 1.5px solid var(--hub-border-strong);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .cram-step-card.done {
+            border-color: var(--hub-ok-border);
+            background: var(--hub-ok-bg);
+        }
+        .cram-step-head {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14.5px;
+            color: var(--hub-text);
+            cursor: pointer;
+            user-select: none;
+        }
+        .cram-step-head input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--hub-ok-text);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cram-step-desc {
+            margin: 0;
+            font-size: 12.6px;
+            color: var(--hub-text-sub);
+            line-height: 1.5;
+        }
+        .cram-step-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+        .cram-step-actions .btn-pill {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+        .cram-mini-score {
+            padding: 1px 6px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.22);
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .cram-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .cram-cluster-block {
+            margin-top: 16px;
+        }
+        .cram-cluster-head {
+            padding: 9px 13px;
+            border-radius: 11px;
+            background: var(--hub-surface-2);
+            border-left: 4px solid var(--primary);
+            margin-bottom: 10px;
+        }
+        .cram-cluster-head h4 {
+            margin: 0 0 2px 0;
+            font-size: 14.5px;
+            color: var(--hub-text);
+        }
+        .cram-cluster-head span {
+            font-size: 12px;
+            color: var(--hub-text-sub);
+        }
+        .cram-rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .cram-rule-card {
+            padding: 13px 15px;
+            border-radius: 13px;
+            background: var(--hub-surface-2);
+            border: 1.5px solid var(--hub-border-strong);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            transition: border-color 0.16s, transform 0.14s;
+        }
+        .cram-rule-card.is-mastered {
+            border-left: 4px solid var(--hub-ok-text);
+            opacity: 0.86;
+        }
+        .cram-rule-card.lookup-clickable {
+            cursor: pointer;
+        }
+        .cram-rule-card.lookup-clickable:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .cram-rule-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cram-rule-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
+            gap: 10px;
+            align-items: stretch;
+        }
+        .cram-arrow-mid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .cram-cue-box, .cram-answer-box {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border);
+        }
+        .cram-box-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--hub-text-sub);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .cram-cue-text {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--hub-text);
+            line-height: 1.45;
+        }
+        .cram-formula-text {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.45;
+        }
+        .cram-meaning-text {
+            font-size: 12.5px;
+            color: var(--hub-text-body);
+            margin-top: 4px;
+            line-height: 1.48;
+        }
+        .cram-answer-box.cram-masked {
+            background: var(--bg-btn-active);
+            border: 1.5px dashed var(--primary);
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+        .cram-answer-box.cram-masked > * {
+            visibility: hidden;
+        }
+        .cram-answer-box.cram-masked::after {
+            content: "🙈 Bấm để lật kiểm tra công thức & mẹo";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: 8px;
+        }
+        @media (max-width: 720px) {
+            .cram-rule-body { grid-template-columns: 1fr; gap: 6px; }
+            .cram-arrow-mid { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -2006,6 +2222,9 @@
                 <div class="tab-selectors">
                     <button class="tab-btn active" id="nav-view-lobby-btn" onclick="showMainView('lobby')">
                         <i class="fa-solid fa-layer-group"></i> <span id="nav-lobby-lbl">Sảnh Bộ Đề</span>
+                    </button>
+                    <button class="tab-btn" id="nav-view-cram-btn" onclick="showMainView('cram')">
+                        <i class="fa-solid fa-fire-flame-curved" style="color: #f97316;"></i> Phao Cấp Tốc NP
                     </button>
                     <button class="tab-btn" id="nav-view-reflex-btn" onclick="showMainView('reflex', true)">
                         <i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Phản Xạ Tốc Độ
@@ -2799,6 +3018,13 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- ==========================================
+                     VIEW 7: PHAO CẤP TỐC NGỮ PHÁP N3 (1 NGÀY)
+                     ========================================== -->
+                <div id="view-cram" style="display: none;">
+                    <div id="cram-view-root"></div>
+                </div>
             </div>
         </main>
     </div>
@@ -2876,6 +3102,7 @@
     <script src="data/jlpt_n3_taisaku_mock.js"></script>
     <script src="assets/js/luyen_de_app.js"></script>
     <script src="assets/js/lookup_modal.js"></script>
+    <script src="assets/js/grammar_cram.js"></script>
     <script src="assets/js/reflex_arena.js"></script>
 </body>
 </html>

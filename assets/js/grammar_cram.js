@@ -1,0 +1,846 @@
+// ==========================================
+// GRAMMAR 1-DAY CRAM SHEET & LAUNCHER ENGINE
+// Interactive "Tờ Phao Cấp Tốc 30 Công Thức Ngữ Pháp JLPT N3"
+// Integrates directly with #lookup-exam-modal (real exam popups),
+// 1-click real-exam Ca launchers, Rote-Mask drill mode, and saved progress.
+// ==========================================
+
+const LS_GP_CRAM_KEY = 'n3_gp_cram_progress';
+
+let cramMaskMode = false;      // true = Hide formula/answer side for active rote-memorization
+let cramGroupFilter = 'all';   // 'all' | 'unmastered' | 'A' | 'B' | 'C' | 'D'
+
+// ==========================================
+// 1. 30 MONDAI 1 FORMULAS (4 CLUSTERS) + 5 STAR RULES + 4 M3 RULES
+// ==========================================
+const CRAM_M1_GROUPS = [
+    { id: 'A', icon: '⚡', title: 'Cụm A: Phó Từ Hô Ứng (6 công thức — Dễ ăn điểm nhất!)', desc: 'Thấy đầu câu là chốt thẳng đuôi câu trong 3 giây.' },
+    { id: 'B', icon: '👑', title: 'Cụm B: Kính Ngữ • Cho Nhận • Sai Khiến / Bị Động (6 chốt)', desc: 'Chắc chắn ra Câu #13 & 2–3 câu hội thoại — chỉ cần nhìn CHỦ NGỮ LÀ AI!' },
+    { id: 'C', icon: '🔗', title: 'Cụm C: Trợ Từ & Trợ Từ + X (8 mẫu trùm đề thật 2021–2023)', desc: 'Học vẹt đúng 1 từ khóa tiếng Việt cho mỗi cụm là ăn ngay 4–5 câu.' },
+    { id: 'D', icon: '🧩', title: 'Cụm D: 4 Họ Dễ Nhầm (よう・こと・ばかり・ところ) & 6 Đuôi N3 Tủ (10 mẫu)', desc: 'Nhìn đuôi câu & chữ ngay trước chỗ trống để loại nhanh 2–3 bẫy.' }
+];
+
+const CRAM_M1_RULES = [
+    // --- CỤM A: PHÓ TỪ HÔ ỨNG ---
+    {
+        id: 'm1_1', num: 1, group: 'A',
+        cue: '決して / 少しも / ちっとも / めったに / まったく',
+        formula: 'Bắt buộc đi với đuôi PHỦ ĐỊNH 「〜ない」',
+        meaning: 'Tuyệt đối không • Chút nào cũng không • Hiếm khi • Hoàn toàn không.',
+        examTag: '🔥 Ra 7/2022 (ちっとも), 7/2023 (少しも)',
+        sourceBank: 'gp_m1', cheatStts: [43]
+    },
+    {
+        id: 'm1_2', num: 2, group: 'A',
+        cue: 'まるで (Ví von cứ như thể)',
+        formula: 'Đi cặp với 「〜ようだ / 〜みたいだ」',
+        meaning: 'Cứ y như thể là... (mùa đông mà ấm cứ như mùa xuân).',
+        examTag: '⭐ Tủ phó từ hô ứng',
+        sourceBank: 'gp_m1', cheatStts: [44]
+    },
+    {
+        id: 'm1_3', num: 3, group: 'A',
+        cue: 'もしかしたら / おそらく / 今にも',
+        formula: '「〜かもしれない」 • 「〜だろう」 • 「Vます+そうだ」',
+        meaning: 'Có lẽ là (もしかしたら) • Chắc là (おそらく) • Sắp sửa ngay trước mắt (今にも + 降りそうだ).',
+        examTag: '⭐ Hô ứng phỏng đoán',
+        sourceBank: 'gp_m1', cheatStts: [44]
+    },
+    {
+        id: 'm1_4', num: 4, group: 'A',
+        cue: 'せっかく (Mất công / Khó khăn lắm mới)',
+        formula: 'Hay đi với 「〜のに」 (uổng phí) hoặc 「〜から」 (nhân dịp)',
+        meaning: 'Mất công làm/đến mà lại... (tiếc nuối) hoặc Nhân công... nên hãy...',
+        examTag: '⭐ Cực hay bẫy N3',
+        sourceBank: 'gp_m1', cheatStts: [47]
+    },
+    {
+        id: 'm1_5', num: 5, group: 'A',
+        cue: 'どうしても / なかなか / わざわざ vs わざと',
+        formula: 'どうしても + 〜ない / 〜たい • なかなか + 〜ない',
+        meaning: 'どうしても (dù thế nào cũng không / cực muốn) • わざわざ (cất công tốt bụng) ≠ わざと (cố tình xấu).',
+        examTag: '🔥 Ra 7/2023 ★ (なかなか〜ない)',
+        sourceBank: 'gp_m1', cheatStts: [46]
+    },
+    {
+        id: 'm1_6', num: 6, group: 'A',
+        cue: 'ついに / ようやく / 次第に / いつの間にか',
+        formula: 'Đi với đuôi QUÁ KHỨ hoặc BIẾN ĐỔI (〜た / 〜なった)',
+        meaning: 'ついに cuối cùng cũng • 次第に dần dần • いつの間にか lúc nào không hay.',
+        examTag: '🔥 Ra 12/2021 #2 (ついに)',
+        sourceBank: 'gp_m1', cheatStts: [45]
+    },
+
+    // --- CỤM B: KÍNH NGỮ • CHO NHẬN • SAI KHIẾN / BỊ ĐỘNG ---
+    {
+        id: 'm1_7', num: 7, group: 'B',
+        cue: 'Chủ ngữ là BỀ TRÊN (Thầy/Sếp/Khách) đi • đến • ở • đang...',
+        formula: 'いらっしゃる / おいでになる / 〜ていらっしゃる / Nでいらっしゃる',
+        meaning: 'Tôn kính của 行く・来る・いる・だ. CẤM tuyệt đối dùng cho bản thân!',
+        examTag: '🔥 Ra 7/2023 ★ (Nでいらっしゃる)',
+        sourceBank: 'gp_m1', cheatStts: [1]
+    },
+    {
+        id: 'm1_8', num: 8, group: 'B',
+        cue: 'BỀ TRÊN nói • biết • xem • ăn/uống • làm',
+        formula: 'おっしゃる • ご存じだ • ご覧になる • 召し上がる • なさる / おVますになる',
+        meaning: 'Mẹo: thấy 先生/社長/お客様 làm hành động → loại ngay Khiêm nhường, chọn Tôn kính! (どちらになさいますか = chọn món nào?)',
+        examTag: '🔥 Hay ra hội thoại Ca 2',
+        sourceBank: 'gp_m1', cheatStts: [2, 3, 4]
+    },
+    {
+        id: 'm1_9', num: 9, group: 'B',
+        cue: 'BẢN THÂN (tôi / nhân viên) hỏi-thăm • xem • gặp • đi • nói • làm cho khách',
+        formula: '伺う • 拝見する • お目にかかる • 参る • 申す • いたす • おVますする / ごNする',
+        meaning: 'Khiêm nhường hạ mình nâng đối phương (お持ちします / ご案内します).',
+        examTag: '🔥 Tủ Kính ngữ hội thoại',
+        sourceBank: 'gp_m1', cheatStts: [5, 6, 7]
+    },
+    {
+        id: 'm1_10', num: 10, group: 'B',
+        cue: 'CÂU #13 HỘI THOẠI: Nhờ vả / Xin phép lịch sự',
+        formula: '〜ていただけないでしょうか / 〜ていただけませんか / 〜(さ)せていただけますか',
+        meaning: 'Thấy khách nhờ nhân viên hoặc cấp dưới xin phép sếp → 90% chốt 1 trong 3 mẫu này!',
+        examTag: '🔥 Ra 12/2021 #13 & 7/2023 #13!',
+        sourceBank: 'gp_m1', cheatStts: [14]
+    },
+    {
+        id: 'm1_11', num: 11, group: 'B',
+        cue: 'Phân biệt Bị động (受身) • Sai khiến (使役) • Bị bắt làm (使役受身)',
+        formula: 'Vられる (được/bị) • Vさせる (bắt/cho phép) • Vさせられる / V(a)される (BỊ BẮT làm)',
+        meaning: 'Nhìn chủ ngữ: Tên ĐƯỢC gọi (名前が呼ばれる) → bị động; Aは Bに Vさせられる (bị B bắt làm).',
+        examTag: '🔥 Ra 7/2023 #6 (呼ばれる)',
+        sourceBank: 'gp_m1', cheatStts: [9, 10, 11]
+    },
+    {
+        id: 'm1_12', num: 12, group: 'B',
+        cue: 'Hướng Cho Nhận: あげる vs もらう vs くれる',
+        formula: 'Người ngoài làm cho TÔI → てくれる/てくださる • TÔI nhận/nhờ ai → てもらう/ていただく',
+        meaning: 'CẤM dùng 「Xさんは私にあげた」 → phải đổi thành 「私にくれた」 hoặc 「私はXさんにもらった」!',
+        examTag: '🔥 Ra 7/2023 #13 (してもらえますか)',
+        sourceBank: 'gp_m1', cheatStts: [12, 13]
+    },
+
+    // --- CỤM C: TRỢ TỪ & TRỢ TỪ + X ---
+    {
+        id: 'm1_13', num: 13, group: 'C',
+        cue: 'Tại địa điểm / thời điểm / lĩnh vực (văn trang trọng = で)',
+        formula: 'Nにおいて / Nにおける + Danh từ',
+        meaning: 'Tại (hội trường, đại hội, xã hội hiện đại, lĩnh vực kinh tế...).',
+        examTag: '🔥 Ra liên tiếp 12/2021 & 12/2022!',
+        sourceBank: 'gp_m1', cheatStts: [24]
+    },
+    {
+        id: 'm1_14', num: 14, group: 'C',
+        cue: 'Thấy động từ/cụm đi với trợ từ 「を」 cố định',
+        formula: 'を中心に (lấy làm trung tâm) • をはじめ (tiêu biểu là) • をきっかけに (nhân dịp) • を通じて (thông qua/suốt)',
+        meaning: 'Cả 4 mẫu BẮT BUỘC đi trợ từ 「を」 — đừng nhầm thành に hay で!',
+        examTag: '🔥 を中心に ra 7/2022 & 7/2023 #1!',
+        sourceBank: 'gp_m1', cheatStts: [31]
+    },
+    {
+        id: 'm1_15', num: 15, group: 'C',
+        cue: 'Bộ 3 siêu dễ nhầm: Nói về vs Thái độ đối với vs Đánh giá lập trường ai',
+        formula: 'について (về chủ đề) • に対して (đối với / trái với) • にとって (đối với lập trường ai)',
+        meaning: 'Mẹo 1 giây: Sau chỗ trống có 「大切だ / 難しい / 必要だ / いい経験だ」 → chốt ngay 「にとって」!',
+        examTag: '⭐ Ra gần như mọi năm',
+        sourceBank: 'gp_m1', cheatStts: [25]
+    },
+    {
+        id: 'm1_16', num: 16, group: 'C',
+        cue: 'Tùy theo (違う/変わる) • Do/Bởi (nguyên nhân/tác giả) • Bằng cách',
+        formula: 'によって / により / による + Danh từ',
+        meaning: 'Thấy cuối câu 「違う / 変わる / さまざまだ」 hoặc bị động 「〜によって書かれた」 → chốt 「によって」!',
+        examTag: '🔥 Ra 7/2023 ★ (による + N)',
+        sourceBank: 'gp_m1', cheatStts: [26]
+    },
+    {
+        id: 'm1_17', num: 17, group: 'C',
+        cue: 'Biến đổi cùng chiều (tuổi tác, lên lớp, thời gian trôi, phát triển)',
+        formula: 'にしたがって / につれて / にともなって',
+        meaning: 'Càng A thì càng B (càng lên lớp cao, thời gian học càng tăng).',
+        examTag: '🔥 Ra 7/2023 #2 (にしたがって)',
+        sourceBank: 'gp_m1', cheatStts: [28]
+    },
+    {
+        id: 'm1_18', num: 18, group: 'C',
+        cue: 'Với tư cách là (thật) vs Giả sử đi nữa (nhượng bộ)',
+        formula: 'として (tư cách: 留学生として) • としても / にしても (giả sử... cũng vẫn)',
+        meaning: 'Cũng nhớ thêm: にかわって (thay cho), にもとづいて (dựa trên), にわたって (kéo dài suốt).',
+        examTag: '⭐ Tủ Trợ từ + X',
+        sourceBank: 'gp_m1', cheatStts: [27, 30]
+    },
+    {
+        id: 'm1_19', num: 19, group: 'C',
+        cue: 'Phân biệt Liên tục cho tới mốc vs Hạn chót nộp xong trước mốc',
+        formula: 'まで (kéo dài: 待つ・働く・寝る) • までに (hạn chót: 出す・返す・連絡する)',
+        meaning: 'Tên được gọi thì chờ liên tục → 「呼ばれるまで待つ」; nộp báo cáo trước thứ 6 → 「金曜日までに出す」.',
+        examTag: '🔥 Ra 7/2023 #6 (呼ばれるまで)',
+        sourceBank: 'gp_m1', cheatStts: [17]
+    },
+    {
+        id: 'm1_20', num: 20, group: 'C',
+        cue: 'Giới hạn & So sánh: しか〜ない • ぐらい vs ごろ • より • ほど',
+        formula: 'しか + PHỦ ĐỊNH (chỉ) • 思っていたほど〜ない (không như nghĩ) • より (= từ, trang trọng)',
+        meaning: 'ぐらい = khoảng thời lượng (1か月ぐらい); ごろ = mốc giờ (3時ごろ). Thấy 「としか / ぐらいしか」 → đuôi phải có ない!',
+        examTag: '🔥 Ra 7/2022 & 7/2023 (しか)!',
+        sourceBank: 'gp_m1', cheatStts: [20, 21, 23]
+    },
+
+    // --- CỤM D: 4 HỌ DỄ NHẦM & 6 ĐUÔI N3 SIÊU TỦ ---
+    {
+        id: 'm1_21', num: 21, group: 'D',
+        cue: 'Họ よう (Biến đổi khả năng vs Cố gắng thói quen vs Cơ chế sẵn)',
+        formula: 'ようになる (trở nên có thể) • ようにする (cố gắng làm) • ようになっている (được thiết kế để)',
+        meaning: 'なる = tự biến đổi; する = bản thân tự cố gắng duy trì thói quen.',
+        examTag: '🔥 Ra 12/2021 #8 (出られるように)',
+        sourceBank: 'gp_m1', cheatStts: [32, 33]
+    },
+    {
+        id: 'm1_22', num: 22, group: 'D',
+        cue: 'Họ こと (Thỉnh thoảng vs Tự quyết vs Quy định vs Định nghĩa)',
+        formula: 'Vる+ことがある (đôi khi) • ことにする (tự quyết) • ことになる (được quy định) • 私の夢は〜ことだ',
+        meaning: 'Nhớ thêm: ことはない (không cần thiết phải), ないことはない (không phải là không).',
+        examTag: '🔥 Ra 7/2022 #8 & 7/2023 #10!',
+        sourceBank: 'gp_m1', cheatStts: [34, 35]
+    },
+    {
+        id: 'm1_23', num: 23, group: 'D',
+        cue: 'Họ ばかり (Chỉ toàn vs Vừa mới xong vs Không chỉ... mà còn)',
+        formula: 'Nばかり / Vてばかりいる (chỉ toàn) • Vたばかりだ (vừa mới) • ばかりでなく〜も (không chỉ mà còn)',
+        meaning: 'Cũng để ý: Vるばかりだ = càng ngày càng (chiều xấu: 増えるばかりだ).',
+        examTag: '🔥 Ra 12/2021 ★ (楽しいことばかり)',
+        sourceBank: 'gp_m1', cheatStts: [36]
+    },
+    {
+        id: 'm1_24', num: 24, group: 'D',
+        cue: 'Họ ところ (Sắp • Đang • Vừa xong • Suýt chút nữa)',
+        formula: 'Vるところ (sắp) • Vているところ (đang) • Vたところ (vừa xong) • ところだった (suýt thì)',
+        meaning: 'Thấy 「今ちょうど」(đúng lúc) hoặc 「もう少しで〜ところだった」(suýt chút nữa bị...).',
+        examTag: '⭐ 4 Group kinh điển',
+        sourceBank: 'gp_m1', cheatStts: [37]
+    },
+    {
+        id: 'm1_25', num: 25, group: 'D',
+        cue: 'Ngay sau chỗ trống có: 続ける / だす / すぎる / そうにない / 直す / かけ',
+        formula: 'Trước nó BẮT BUỘC chia 「Vます (bỏ ます)」!',
+        meaning: 'だす (đột nhiên: 降りだす) • 続ける (tiếp tục) • そうにない (không có vẻ sắp) • すぎる (quá mức) • きれない (không xuể).',
+        examTag: '🔥 Ra 12/2021 #6,#12 & 7/2023 #5,#11!',
+        sourceBank: 'gp_m1', cheatStts: [38, 39]
+    },
+    {
+        id: 'm1_26', num: 26, group: 'D',
+        cue: 'Chỉ nguyên nhân: Kết quả XẤU vs Kết quả TỐT',
+        formula: 'せいで (Tại vì → kết quả XẤU) • おかげで (Nhờ có → kết quả TỐT)',
+        meaning: 'Đọc đúng vế kết quả cuối câu: đi muộn/hỏng/mệt → せいで; đỗ/khỏe/thành công → おかげで!',
+        examTag: '🔥 Ra 7/2023 #7 (せいで)',
+        sourceBank: 'gp_m1', cheatStts: [41]
+    },
+    {
+        id: 'm1_27', num: 27, group: 'D',
+        cue: 'Mỗi lần lặp lại vs Tranh thủ lúc chưa thay đổi',
+        formula: 'たびに (Mỗi lần Vる là lại...) • うちに (Tranh thủ lúc: 冷めないうちに / 若いうちに)',
+        meaning: 'たびに nhấn mạnh hành động lặp đi lặp lại; うちに nhấn mạnh tranh thủ trước khi muộn.',
+        examTag: '🔥 Ra 12/2021 #5 (たびに)',
+        sourceBank: 'gp_m1', cheatStts: [41]
+    },
+    {
+        id: 'm1_28', num: 28, group: 'D',
+        cue: 'Nghe kể lại (〜に聞いた / ニュースによると) vs Suy đoán chắc nịch',
+        formula: 'らしい (nghe nói / đúng chất) • みたいだ (có vẻ / nghe đâu) • はずがない (chắc chắn KHÔNG)',
+        meaning: 'Thấy 「先輩に聞いたんだけど」 hoặc người B đáp 「本当ですか」 → chốt 「らしい / みたいだ」!',
+        examTag: '🔥 Ra 12/2021 #11 & 7/2023 #12!',
+        sourceBank: 'gp_m1', cheatStts: [40]
+    },
+    {
+        id: 'm1_29', num: 29, group: 'D',
+        cue: 'Chuẩn bị sẵn cho tương lai vs Trạng thái đã làm sẵn (cửa mở/tên ghi)',
+        formula: 'Vておく (chuẩn bị sẵn trước) • Nが + Tha động từ てある (trạng thái ai làm sẵn)',
+        meaning: 'Thấy 「あしたの授業のために / 旅行の前に」 → chốt 「Vておく」 (VD: 読んでおかなければならない).',
+        examTag: '🔥 Ra 7/2023 #8 (読んでおく)',
+        sourceBank: 'gp_m1', cheatStts: [29]
+    },
+    {
+        id: 'm1_30', num: 30, group: 'D',
+        cue: 'Thấy 「どちらが / だれが / いつ」 đầu câu • So sánh 2 mặt • Suy đoán 99%',
+        formula: '〜てもおかしくない (cũng không lạ) • に違いない (chắc chắn là) • 一方で (một mặt... mặt khác)',
+        meaning: 'Từ nghi vấn (どちらが) bắt buộc hô ứng với 「〜ても」; 2 hoạt động song song/đối chiếu dùng 「一方で」.',
+        examTag: '🔥 Ra 7/2022 #5 (一方で)',
+        sourceBank: 'gp_m1', cheatStts: [29, 40]
+    }
+];
+
+const CRAM_STAR_RULES = [
+    {
+        id: 'star_1', num: 1,
+        cue: 'Trước một Danh từ (N)',
+        formula: 'CHỈ đặt Thể ngắn (Vる / Vた / Vない / Vている / Aい / Aな / Nの) + N',
+        meaning: 'CẤM TUYỆT ĐỐI đặt Vて / Vます / Vば / Vたら đứng ngay trước Danh từ! Luôn nhìn chữ trước ô 1 & sau ô 4 trước.',
+        sourceBank: 'gp_star', cheatStts: [1, 2]
+    },
+    {
+        id: 'star_2', num: 2,
+        cue: 'Biến [Trợ từ + X] đứng trước Danh từ',
+        formula: 'Gắn の (にとってのN / についてのN / ばかりのN) • Hoặc đổi て→る (に対するN / によるN / におけるN)',
+        meaning: 'Tử huyệt ra thi nhiều nhất của Dấu Sao ★! (Ra đề 7/2023 ★: 見すぎによる目の疲れ).',
+        sourceBank: 'gp_star', cheatStts: [3, 4, 5]
+    },
+    {
+        id: 'star_3', num: 3,
+        cue: 'Trợ từ cách + の + Danh từ',
+        formula: 'への • での • からの • までの • との + Danh từ (VD: 母への手紙)',
+        meaning: 'CẤM ghép 「にの」 và 「をの」! Hễ thấy 「に」 cần nối 「の+N」 phải đổi thành 「への」.',
+        sourceBank: 'gp_star', cheatStts: [9]
+    },
+    {
+        id: 'star_4', num: 4,
+        cue: 'Khóa cụm 「〜という + N」 và 「のは / のが / のを」',
+        formula: '普通形 + という + N (〜という点で) • 〜のは 〜からだ / 〜ことだ / 〜おかげだ',
+        meaning: 'Thấy 「という」 là khóa ngay trước Danh từ; thấy 「のは」 kiểm tra cuối câu có からだ / ことだ không!',
+        sourceBank: 'gp_star', cheatStts: [6, 10, 15]
+    },
+    {
+        id: 'star_5', num: 5,
+        cue: 'Khóa cặp hô ứng 2 đầu câu trong ★',
+        formula: '思っていた ↔ ほど〜ない • 何回〜ても ↔ なかなか〜ない • Vば ↔ Vほど',
+        meaning: 'Ra liên tiếp 3 năm: 12/2021 (思っていたほど), 12/2022 (弾けば弾くほど), 7/2023 (何回練習してもなかなか)!',
+        sourceBank: 'gp_star', cheatStts: [13, 14]
+    }
+];
+
+const CRAM_M3_RULES = [
+    {
+        id: 'm3_1', num: 1,
+        cue: '8 Liên từ trùm đề thật (Chỉ đọc 1 câu TRƯỚC + 1 câu SAU chỗ trống!)',
+        formula: 'Ngược: ところが / しかし / でも / 一方 • KQ: そこで / だから / すると • Lý do: なぜなら • Thêm/Tóm: それに / つまり',
+        meaning: 'Đọc câu trước & sau xem CÙNG CHIỀU hay NGƯỢC CHIỀU là gạch ngay được 2–3 đáp án! (でも ra cả 12/2021 & 7/2023).',
+        sourceBank: 'gp_m3', cheatStts: [1, 2, 4, 6, 8, 9, 10, 12]
+    },
+    {
+        id: 'm3_2', num: 2,
+        cue: '🔥 BẪY KINH ĐIỂN RA 3/4 ĐỀ THẬT (2021–2023): [Danh từ trơn] vs [その / こういう / そこ]',
+        formula: 'Nếu danh từ CHƯA từng nhắc trước đó (hoặc đã nhắc tít đoạn 1 cách xa) → KHOANH DANH TỪ TRƠN!',
+        meaning: 'Lặp y hệt ở 12/2021 (友達), 12/2022 (温泉), 7/2023 (大学) — bấm nút Xem đề để kiểm chứng ngay 3 câu thật này!',
+        sourceBank: 'gp_m3', cheatStts: [17],
+        extraPastIds: ['2021_12_bd_20', '2022_12_bd_19', '2023_07_bd_21']
+    },
+    {
+        id: 'm3_3', num: 3,
+        cue: 'Phân biệt Chỉ thị từ こ vs そ trong đoạn văn',
+        formula: 'そ (それ/その/そこ) = điều VỪA NHẮC câu trước • こ (これ/この/こんな/このように) = điều SẮP KỂ hoặc TÓM TẮT cuối bài',
+        meaning: 'Thấy 「先日、こんなことがあった」 (sắp kể chuyện) hay đoạn cuối 「このように」 (tóm lại) → chọn hệ こ!',
+        sourceBank: 'gp_m3', cheatStts: [15, 19, 21]
+    },
+    {
+        id: 'm3_4', num: 4,
+        cue: 'Câu cuối cùng của bài M3 (thường là câu #22)',
+        formula: 'Ưu tiên đuôi giải thích / cảm ngộ / kết quả tác giả: 〜のです / 〜のだ • 〜と思います/感じました • 〜そうです',
+        meaning: 'Luôn kiểm tra thì (hiện tại hay quá khứ) và xem đó là lời giải thích (のです) hay nghe người khác kể lại (そうです).',
+        sourceBank: 'gp_m3', cheatStts: [21],
+        extraPastIds: ['2021_12_bd_21', '2021_12_bd_22', '2022_12_bd_21', '2022_12_bd_22', '2023_07_bd_22']
+    }
+];
+
+// ==========================================
+// 2. PROGRESS PERSISTENCE
+// ==========================================
+function loadCramProgress() {
+    const def = { mastered: {}, steps: {} };
+    try {
+        const raw = JSON.parse(localStorage.getItem(LS_GP_CRAM_KEY));
+        if (raw && typeof raw === 'object') {
+            return {
+                mastered: { ...(raw.mastered || {}) },
+                steps: { ...(raw.steps || {}) }
+            };
+        }
+    } catch (e) {}
+    return def;
+}
+
+function saveCramProgress(st) {
+    try { localStorage.setItem(LS_GP_CRAM_KEY, JSON.stringify(st)); } catch (e) {}
+}
+
+function toggleCramRuleMastered(ruleId, event) {
+    if (event) event.stopPropagation();
+    const st = loadCramProgress();
+    if (st.mastered[ruleId]) delete st.mastered[ruleId];
+    else st.mastered[ruleId] = true;
+    saveCramProgress(st);
+    renderGrammarCramView();
+}
+
+function toggleCramStepDone(stepId) {
+    const st = loadCramProgress();
+    if (st.steps[stepId]) delete st.steps[stepId];
+    else st.steps[stepId] = true;
+    saveCramProgress(st);
+    renderGrammarCramView();
+}
+
+function setCramMaskMode(enabled) {
+    cramMaskMode = !!enabled;
+    renderGrammarCramView();
+}
+
+function setCramGroupFilter(grp) {
+    cramGroupFilter = grp;
+    renderGrammarCramView();
+}
+
+// ==========================================
+// 3. REAL-EXAM POPUP CONNECTOR (REUSES #lookup-exam-modal)
+// ==========================================
+function getAllCramRuleById(ruleId) {
+    return CRAM_M1_RULES.find(r => r.id === ruleId)
+        || CRAM_STAR_RULES.find(r => r.id === ruleId)
+        || CRAM_M3_RULES.find(r => r.id === ruleId)
+        || null;
+}
+
+function buildMatchesForCramRule(rule) {
+    if (!rule) return [];
+    const seen = new Set();
+    const collected = [];
+
+    // 1. Explicit real pastN3 showcase questions first (e.g. 2021-2023 M3 traps!)
+    if (Array.isArray(rule.extraPastIds) && typeof getLookupIndexBundle === 'function') {
+        const bundle = getLookupIndexBundle();
+        rule.extraPastIds.forEach(qid => {
+            const rec = bundle.byBankQid.get(`pastN3:${qid}`);
+            if (rec && !seen.has(rec.key)) {
+                seen.add(rec.key);
+                collected.push({
+                    key: rec.key,
+                    bankId: 'pastN3',
+                    q: rec.q,
+                    sourceGroup: 'past',
+                    sourceLabel: rec.sourceLabel,
+                    matchReason: '🔥 Đề thi thật 2021–2023 minh họa đúng bẫy này',
+                    score: 1200,
+                    isPastReal: true
+                });
+            }
+        });
+    }
+
+    // 2. Pull matching questions via lookup_modal.js cheat-sheet matchers
+    if (typeof findLookupMatches === 'function' && typeof lkResolveEntryByStt === 'function') {
+        (rule.cheatStts || []).forEach(stt => {
+            const entry = lkResolveEntryByStt(rule.sourceBank, stt, false);
+            if (!entry) return;
+            const list = findLookupMatches(rule.sourceBank, entry, {});
+            list.forEach(m => {
+                if (!seen.has(m.key)) {
+                    seen.add(m.key);
+                    collected.push(m);
+                }
+            });
+        });
+    }
+
+    // 3. Cram-priority sorting: Real JLPT Past Exams (2021–2023) & Đề Thật (Ca 1–6) FIRST, Dự đoán LAST!
+    collected.sort((a, b) => {
+        const rankOf = (m) => {
+            if (m.score >= 1200) return 0; // Explicit showcase pastN3
+            if (m.bankId === 'pastN3' && m.isPastReal) return 1; // Real 2021–2023 exam
+            if (m.bankId === rule.sourceBank && m.q && m.q.source_tier !== 'pred') return 2; // Real Taisaku exam (Ca 1-6)
+            if (m.q && m.q.source_tier !== 'pred') return 3;
+            return 4; // Dự đoán
+        };
+        const ra = rankOf(a), rb = rankOf(b);
+        if (ra !== rb) return ra - rb;
+        return (b.score || 0) - (a.score || 0);
+    });
+
+    return collected.slice(0, 30);
+}
+
+function openCramRulePopup(ruleId, event) {
+    if (event) event.stopPropagation();
+    const rule = getAllCramRuleById(ruleId);
+    if (!rule || typeof lookupModalState === 'undefined' || typeof renderLookupModal !== 'function') return;
+
+    const matches = buildMatchesForCramRule(rule);
+    lookupModalState.isOpen = true;
+    lookupModalState.bankId = rule.sourceBank;
+    lookupModalState.title = `#${rule.num} • ${rule.formula}`;
+    lookupModalState.subtitle = `Dấu hiệu: ${rule.cue} — ${rule.meaning}`;
+    lookupModalState.fallbackExampleHtml = `<div style="font-size:14px;"><strong>${rule.formula}</strong><div style="margin-top:6px;">${rule.meaning}</div></div>`;
+    lookupModalState.allMatches = matches;
+    lookupModalState.filterGroup = 'all';
+    lookupModalState.filteredMatches = matches;
+    lookupModalState.currentIndex = 0;
+    lookupModalState.attempts = {};
+    lookupModalState.preparedCache = {};
+    lookupModalState.passageExpanded = false;
+
+    const modal = document.getElementById('lookup-exam-modal');
+    if (modal) {
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+    }
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.style.overflow = 'hidden';
+    }
+    const revealChk = document.getElementById('lk-autoreveal-toggle');
+    if (revealChk) revealChk.checked = lookupModalState.autoReveal;
+
+    renderLookupModal();
+}
+
+function handleCramCardClick(event, cardEl, ruleId) {
+    if (event && event.target && event.target.closest('button, input, label')) return;
+    if (cramMaskMode) {
+        const rightBox = cardEl.querySelector('.cram-answer-box');
+        if (rightBox) rightBox.classList.toggle('cram-masked');
+        return;
+    }
+    openCramRulePopup(ruleId);
+}
+
+// ==========================================
+// 4. 1-CLICK SESSION LAUNCHERS (EXACTLY MATCHING THE 1-DAY PLAN)
+// ==========================================
+function cramSwitchBankSilent(targetBank) {
+    if (typeof BANK_CONFIGS === 'undefined' || !BANK_CONFIGS[targetBank]) return false;
+    activeBank = targetBank;
+    localStorage.setItem(LS_ACTIVE_BANK_KEY, activeBank);
+    loadBankState();
+    applyBankUI();
+    return true;
+}
+
+function launchCramM1Shift(shiftNum) {
+    if (!cramSwitchBankSilent('gp_m1')) return;
+    launchSession(shiftNum, 'drill');
+}
+
+function launchCramStarReal20() {
+    if (!cramSwitchBankSilent('gp_star')) return;
+    const pool = fisherYatesShuffle(getBankDataset('gp_star').filter(q => q.part === 1 || q.part === 2)).slice(0, 20);
+    if (pool.length === 0) return;
+    startQuizEngine({
+        bankId: 'gp_star',
+        title: '⚡ Cấp Tốc ★: 20 Câu Công Thức Đề Thật (Ca 1–2)',
+        sessionNum: null,
+        expectedFullCount: -1,
+        pool,
+        mode: 'drill',
+        isRevenge: false,
+        antiRote: { shuffleQ: false, shuffleOpt: true, hideCtx: false, reverseMode: false },
+        alreadyShuffled: true
+    });
+}
+
+function launchCramM3Real20() {
+    if (!cramSwitchBankSilent('gp_m3')) return;
+    // Keep passage order intact for first 20 questions of Ca 1 (Liên từ & Chỉ thị từ)
+    const pool = getBankDataset('gp_m3').filter(q => q.part === 1).slice(0, 20);
+    if (pool.length === 0) return;
+    startQuizEngine({
+        bankId: 'gp_m3',
+        title: '⚡ Cấp Tốc M3: 20 Câu Liên Từ & こ・そ・あ Đề Thật',
+        sessionNum: null,
+        expectedFullCount: -1,
+        pool,
+        mode: 'drill',
+        isRevenge: false,
+        antiRote: { shuffleQ: false, shuffleOpt: true, hideCtx: false, reverseMode: false },
+        alreadyShuffled: true
+    });
+}
+
+function launchCramGrammarRevenge(targetBank) {
+    if (!cramSwitchBankSilent(targetBank)) return;
+    launchRevengeSession('drill', { shuffleQ: targetBank !== 'gp_m3', shuffleOpt: true });
+}
+
+function launchCramPastBunpou(examId, mode = 'exam') {
+    if (!cramSwitchBankSilent('pastN3')) return;
+    launchPastExam(examId, 'bunpou', mode);
+}
+
+// ==========================================
+// 5. LIVE STATS & RENDERING
+// ==========================================
+function cramGetBankHistory(bankId) {
+    try {
+        return JSON.parse(localStorage.getItem(BANK_CONFIGS[bankId].keys.history)) || { sessions: {}, examStats: {} };
+    } catch (e) {
+        return { sessions: {}, examStats: {} };
+    }
+}
+
+function cramGetBankMistakeCount(bankId) {
+    try {
+        const m = JSON.parse(localStorage.getItem(BANK_CONFIGS[bankId].keys.mistakes)) || {};
+        return Object.keys(m).length;
+    } catch (e) {
+        return 0;
+    }
+}
+
+function renderGrammarCramView() {
+    const root = document.getElementById('cram-view-root');
+    if (!root) return;
+
+    const prog = loadCramProgress();
+    const masteredM1 = CRAM_M1_RULES.filter(r => prog.mastered[r.id]).length;
+    const masteredStar = CRAM_STAR_RULES.filter(r => prog.mastered[r.id]).length;
+    const masteredM3 = CRAM_M3_RULES.filter(r => prog.mastered[r.id]).length;
+    const totalAll = CRAM_M1_RULES.length + CRAM_STAR_RULES.length + CRAM_M3_RULES.length;
+    const masteredAll = masteredM1 + masteredStar + masteredM3;
+    const pctAll = Math.round((masteredAll / totalAll) * 100);
+
+    const gpM1Hist = cramGetBankHistory('gp_m1');
+    const shiftBadge = (sNum) => {
+        const rec = gpM1Hist.sessions && gpM1Hist.sessions[sNum];
+        if (!rec) return '';
+        const pct = Math.round((rec.best / rec.total) * 100);
+        return ` <span class="cram-mini-score">${rec.best}/${rec.total} (${pct}%)</span>`;
+    };
+
+    const m1RevCnt = cramGetBankMistakeCount('gp_m1');
+    const starRevCnt = cramGetBankMistakeCount('gp_star');
+    const m3RevCnt = cramGetBankMistakeCount('gp_m3');
+    const totalGpRev = m1RevCnt + starRevCnt + m3RevCnt;
+
+    // Filter M1 rules
+    const filteredM1 = CRAM_M1_RULES.filter(r => {
+        if (cramGroupFilter === 'unmastered') return !prog.mastered[r.id];
+        if (cramGroupFilter === 'all') return true;
+        return r.group === cramGroupFilter;
+    });
+
+    const renderRuleCard = (r, badgePrefix = 'CT') => {
+        const isDone = !!prog.mastered[r.id];
+        const matchCnt = buildMatchesForCramRule(r).length;
+        const maskCls = cramMaskMode ? 'cram-masked' : '';
+        return `
+            <div class="cram-rule-card ${isDone ? 'is-mastered' : ''} ${!cramMaskMode ? 'lookup-clickable' : ''}" onclick="handleCramCardClick(event, this, '${r.id}')">
+                <div class="cram-rule-top">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="q-tag">${badgePrefix} #${r.num}</span>
+                        ${r.examTag ? `<span class="freq-pill ${r.examTag.startsWith('🔥') ? '' : 'subtle'}">${r.examTag}</span>` : ''}
+                    </div>
+                    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                        <button type="button" class="btn-pill lookup-exam-pill" onclick="openCramRulePopup('${r.id}', event)" title="Xem ${matchCnt} câu đề thật (phím ← → lướt câu)">
+                            <i class="fa-solid fa-scroll"></i> ${matchCnt} câu đề
+                        </button>
+                        <button type="button" class="btn-pill ${isDone ? 'ok' : ''}" style="padding:4px 9px; font-size:11.5px;" onclick="toggleCramRuleMastered('${r.id}', event)" title="Đánh dấu đã thuộc lòng">
+                            <i class="fa-solid fa-${isDone ? 'circle-check' : 'circle'}"></i> ${isDone ? 'Đã thuộc' : 'Chưa thuộc'}
+                        </button>
+                    </div>
+                </div>
+                <div class="cram-rule-body">
+                    <div class="cram-cue-box">
+                        <div class="cram-box-lbl">👀 Mắt thấy dấu hiệu:</div>
+                        <div class="cram-cue-text">${r.cue}</div>
+                    </div>
+                    <div class="cram-arrow-mid">➜</div>
+                    <div class="cram-answer-box ${maskCls}">
+                        <div class="cram-box-lbl">🎯 Khoanh ngay công thức:</div>
+                        <div class="cram-formula-text">${r.formula}</div>
+                        <div class="cram-meaning-text">💡 ${r.meaning}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    // Build M1 clusters HTML
+    let m1SectionsHtml = '';
+    if (filteredM1.length === 0) {
+        m1SectionsHtml = `<div style="text-align:center; padding:26px; border-radius:14px; background:var(--hub-ok-bg); color:var(--hub-ok-text); font-weight:700;">🎉 Tuyệt vời! Bạn đã tick thuộc sạch nhóm công thức này rồi!</div>`;
+    } else if (cramGroupFilter === 'all' || cramGroupFilter === 'unmastered') {
+        CRAM_M1_GROUPS.forEach(grp => {
+            const sub = filteredM1.filter(r => r.group === grp.id);
+            if (sub.length === 0) return;
+            m1SectionsHtml += `
+                <div class="cram-cluster-block">
+                    <div class="cram-cluster-head">
+                        <h4>${grp.icon} ${grp.title}</h4>
+                        <span>${grp.desc}</span>
+                    </div>
+                    <div class="cram-rules-list">
+                        ${sub.map(r => renderRuleCard(r, 'CT')).join('')}
+                    </div>
+                </div>
+            `;
+        });
+    } else {
+        const grp = CRAM_M1_GROUPS.find(g => g.id === cramGroupFilter);
+        m1SectionsHtml = `
+            <div class="cram-cluster-block">
+                <div class="cram-cluster-head">
+                    <h4>${grp.icon} ${grp.title}</h4>
+                    <span>${grp.desc}</span>
+                </div>
+                <div class="cram-rules-list">
+                    ${filteredM1.map(r => renderRuleCard(r, 'CT')).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    root.innerHTML = `
+        <!-- HERO BANNER -->
+        <div class="panel-card cram-hero-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                <div style="flex:1; min-width:250px;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                        <span class="tier-pill core">⚡ Chế Độ Chốt Thi 1 Ngày</span>
+                        <span class="q-tag">Ngữ Pháp KHÔNG liệt riêng (gộp Từ vựng 60đ)</span>
+                    </div>
+                    <h2 style="margin:0 0 6px 0; font-size:21px; color:var(--hub-text);">🔥 Phao Cấp Tốc 30 Công Thức Ngữ Pháp JLPT N3</h2>
+                    <p style="margin:0; font-size:13.5px; color:var(--hub-text-body); line-height:1.55;">
+                        <strong>Chiến thuật hôm nay:</strong> Bỏ qua 100% gói Dự đoán, chỉ học vẹt <strong>Dấu hiệu → Khoanh đáp án</strong> trên 30 công thức tủ + bấm chạy <strong>4 Ca Đề Thật</strong> bên dưới để vớt chắc <strong>13–16/23 câu</strong>!
+                    </p>
+                </div>
+                <div class="cram-progress-box">
+                    <div style="font-size:12px; font-weight:700; color:var(--hub-text-sub);">Tiến độ thuộc phao</div>
+                    <div style="font-size:24px; font-weight:800; color:var(--primary);">${masteredAll} / ${totalAll} <span style="font-size:13px; color:var(--hub-ok-text);">(${pctAll}%)</span></div>
+                    <div class="cram-prog-track"><div class="cram-prog-fill" style="width:${pctAll}%;"></div></div>
+                    <div style="font-size:11px; color:var(--hub-text-sub); margin-top:4px;">M1: ${masteredM1}/30 • ★: ${masteredStar}/5 • M3: ${masteredM3}/4</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-STAGE 1-DAY ACTION PLAN WITH 1-CLICK LAUNCHERS -->
+        <div class="panel-card">
+            <h3>
+                <span><i class="fa-solid fa-route" style="color:#f97316;"></i> Lộ Trình 4 Chặng Gọn Trong Hôm Nay (Bấm Chạy Thẳng Từng Bước)</span>
+            </h3>
+            <div class="cram-steps-grid">
+                <!-- STAGE 1 -->
+                <div class="cram-step-card ${prog.steps.s1 ? 'done' : ''}">
+                    <label class="cram-step-head">
+                        <input type="checkbox" ${prog.steps.s1 ? 'checked' : ''} onchange="toggleCramStepDone('s1')">
+                        <span><strong>Chặng 1 (~45p):</strong> Học vẹt 30 Công Thức M1</span>
+                    </label>
+                    <p class="cram-step-desc">Bật <strong>🙈 Che vế phải</strong> ngay bên dưới để nhẩm dấu hiệu → công thức; bấm nút <strong>📜 X câu đề</strong> xem 2 câu đề thật mỗi thẻ (bật sẵn <code>👁️ Hiện sẵn đáp án</code> lướt nhanh bằng <code>← →</code>).</p>
+                    <div class="cram-step-actions">
+                        <button type="button" class="btn-pill primary" onclick="setCramMaskMode(true); document.getElementById('cram-m1-anchor').scrollIntoView({behavior:'smooth'});">
+                            <i class="fa-solid fa-eye-slash"></i> Bật chế độ Che & Học ngay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STAGE 2 -->
+                <div class="cram-step-card ${prog.steps.s2 ? 'done' : ''}">
+                    <label class="cram-step-head">
+                        <input type="checkbox" ${prog.steps.s2 ? 'checked' : ''} onchange="toggleCramStepDone('s2')">
+                        <span><strong>Chặng 2 (~1.5–2h):</strong> Bắn 4 Ca Đề Thật Xương Sống</span>
+                    </label>
+                    <p class="cram-step-desc">Chạy <strong>⚡ Luyện Chữa Ngay</strong> theo đúng thứ tự dễ ăn điểm nhất (sai tự chui vào Kho Phục Thù):</p>
+                    <div class="cram-step-actions">
+                        <button type="button" class="btn-pill primary" onclick="launchCramM1Shift(6)">⚡ Ca 6: Phó từ (17c)${shiftBadge(6)}</button>
+                        <button type="button" class="btn-pill primary" onclick="launchCramM1Shift(2)">👑 Ca 2: Kính ngữ (57c)${shiftBadge(2)}</button>
+                        <button type="button" class="btn-pill" onclick="launchCramM1Shift(4)">🧩 Ca 4: Trợ từ+X & 4 Họ (47c)${shiftBadge(4)}</button>
+                        <button type="button" class="btn-pill" onclick="launchCramM1Shift(3)">🔗 Ca 3: Trợ từ (48c)${shiftBadge(3)}</button>
+                        <button type="button" class="btn-pill" onclick="launchCramM1Shift(5)" title="Tùy chọn nếu còn dư sức">⭐ Ca 5: Đơn lẻ (61c)${shiftBadge(5)}</button>
+                    </div>
+                </div>
+
+                <!-- STAGE 3 -->
+                <div class="cram-step-card ${prog.steps.s3 ? 'done' : ''}">
+                    <label class="cram-step-head">
+                        <input type="checkbox" ${prog.steps.s3 ? 'checked' : ''} onchange="toggleCramStepDone('s3')">
+                        <span><strong>Chặng 3 (~45p):</strong> Khóa Cặp Dấu Sao ★ & Đoạn Văn M3</span>
+                    </label>
+                    <p class="cram-step-desc">Đọc 5 quy tắc ★ + 4 quy tắc M3 ở cuối trang, rồi bắn nhanh 20 câu mỗi dạng cho quen phản xạ:</p>
+                    <div class="cram-step-actions">
+                        <button type="button" class="btn-pill primary" onclick="launchCramStarReal20()">⭐ Bắn 20 Câu ★ Đề Thật (Ca 1–2)</button>
+                        <button type="button" class="btn-pill primary" onclick="launchCramM3Real20()">📄 Bắn 20 Câu M3 Liên Từ & こ・そ・あ</button>
+                    </div>
+                </div>
+
+                <!-- STAGE 4 -->
+                <div class="cram-step-card ${prog.steps.s4 ? 'done' : ''}">
+                    <label class="cram-step-head">
+                        <input type="checkbox" ${prog.steps.s4 ? 'checked' : ''} onchange="toggleCramStepDone('s4')">
+                        <span><strong>Chặng 4 (~45p):</strong> Quét Kho Phục Thù & Test 25p Đề Thật</span>
+                    </label>
+                    <p class="cram-step-desc">Dọn sạch <strong>${totalGpRev} câu sai Ngữ pháp</strong> đang nợ, sau đó chạy 1 lượt đề thật 22 câu lấy nhịp đồng hồ rồi đi ngủ nghỉ ngơi!</p>
+                    <div class="cram-step-actions">
+                        ${m1RevCnt > 0 ? `<button type="button" class="btn-pill danger" onclick="launchCramGrammarRevenge('gp_m1')">🔥 Phục thù NP M1 (${m1RevCnt}c)</button>` : ''}
+                        ${starRevCnt > 0 ? `<button type="button" class="btn-pill danger" onclick="launchCramGrammarRevenge('gp_star')">🔥 Phục thù ★ (${starRevCnt}c)</button>` : ''}
+                        ${m3RevCnt > 0 ? `<button type="button" class="btn-pill danger" onclick="launchCramGrammarRevenge('gp_m3')">🔥 Phục thù M3 (${m3RevCnt}c)</button>` : ''}
+                        ${totalGpRev === 0 ? `<span class="q-tag" style="background:var(--hub-ok-bg); color:var(--hub-ok-text);">✅ Chưa có câu sai Ngữ pháp tồn đọng</span>` : ''}
+                        <button type="button" class="btn-pill warn" onclick="launchCramPastBunpou('2023_07', 'exam')">⏱️ Thi 25p NP T7/2023</button>
+                        <button type="button" class="btn-pill" onclick="launchCramPastBunpou('2023_07', 'drill')">⚡ Chữa ngay NP T7/2023</button>
+                        <button type="button" class="btn-pill" onclick="launchCramPastBunpou('2022_12', 'exam')">⏱️ Thi 25p NP T12/2022</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 30 MONDAI 1 FORMULAS -->
+        <div class="panel-card" id="cram-m1-anchor">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h3 style="margin:0;">
+                    <span><i class="fa-solid fa-bolt" style="color:var(--primary);"></i> Phần 1: 30 Công Thức Cấp Tốc Mondai 1 (${masteredM1}/30 đã thuộc)</span>
+                </h3>
+                <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                    <button type="button" class="btn-pill ${!cramMaskMode ? 'primary' : ''}" onclick="setCramMaskMode(false)">
+                        <i class="fa-solid fa-eye"></i> Hiện tất cả (Bấm thẻ xem đề)
+                    </button>
+                    <button type="button" class="btn-pill ${cramMaskMode ? 'primary' : ''}" onclick="setCramMaskMode(true)">
+                        <i class="fa-solid fa-eye-slash"></i> 🙈 Học vẹt (Che công thức)
+                    </button>
+                </div>
+            </div>
+
+            <div class="cram-filter-row">
+                <button type="button" class="lk-filter-pill ${cramGroupFilter === 'all' ? 'active' : ''}" onclick="setCramGroupFilter('all')">Tất cả (30)</button>
+                <button type="button" class="lk-filter-pill ${cramGroupFilter === 'unmastered' ? 'active' : ''}" onclick="setCramGroupFilter('unmastered')">🔥 Chưa thuộc (${30 - masteredM1})</button>
+                <button type="button" class="lk-filter-pill ${cramGroupFilter === 'A' ? 'active' : ''}" onclick="setCramGroupFilter('A')">⚡ Cụm A: Phó từ (6)</button>
+                <button type="button" class="lk-filter-pill ${cramGroupFilter === 'B' ? 'active' : ''}" onclick="setCramGroupFilter('B')">👑 Cụm B: Kính ngữ (6)</button>
+                <button type="button" class="lk-filter-pill ${cramGroupFilter === 'C' ? 'active' : ''}" onclick="setCramGroupFilter('C')">🔗 Cụm C: Trợ từ+X (8)</button>
+                <button type="button" class="lk-filter-pill ${cramGroupFilter === 'D' ? 'active' : ''}" onclick="setCramGroupFilter('D')">🧩 Cụm D: 4 Họ & Đuôi N3 (10)</button>
+            </div>
+
+            ${m1SectionsHtml}
+        </div>
+
+        <!-- 5 STAR RULES -->
+        <div class="panel-card">
+            <h3>
+                <span><i class="fa-solid fa-star" style="color:var(--hub-warn-text);"></i> Phần 2: 5 Quy Tắc "Khóa Cặp" Dấu Sao ★ (${masteredStar}/5 đã thuộc)</span>
+                <button type="button" class="btn-pill primary" style="font-size:12.5px; padding:6px 12px;" onclick="launchCramStarReal20()">
+                    <i class="fa-solid fa-play"></i> Thực hành 20 câu ★ ngay
+                </button>
+            </h3>
+            <div class="cram-rules-list">
+                ${CRAM_STAR_RULES.map(r => renderRuleCard(r, '★')).join('')}
+            </div>
+        </div>
+
+        <!-- 4 MONDAI 3 PASSAGE RULES -->
+        <div class="panel-card">
+            <h3>
+                <span><i class="fa-solid fa-file-lines" style="color:var(--primary);"></i> Phần 3: 4 Quy Tắc Vàng Đoạn Văn M3 (${masteredM3}/4 đã thuộc)</span>
+                <button type="button" class="btn-pill primary" style="font-size:12.5px; padding:6px 12px;" onclick="launchCramM3Real20()">
+                    <i class="fa-solid fa-play"></i> Thực hành 20 câu M3 ngay
+                </button>
+            </h3>
+            <div class="cram-rules-list">
+                ${CRAM_M3_RULES.map(r => renderRuleCard(r, 'M3')).join('')}
+            </div>
+        </div>
+
+        <!-- EXAM ROOM SURVIVAL FOOTER -->
+        <div class="panel-card" style="background:var(--hub-warn-bg); border-color:var(--hub-warn-border);">
+            <h3 style="margin-bottom:8px; color:var(--hub-warn-text);">
+                <span><i class="fa-solid fa-stopwatch"></i> 3 Nguyên Tắc Sống Còn Trong Phòng Thi Chiều Mai (6/12)</span>
+            </h3>
+            <ul style="margin:0; padding-left:20px; font-size:13.5px; color:var(--hub-text-body); line-height:1.7;">
+                <li><strong>Chặn cứng Ngữ pháp trong 15–18 phút</strong> (Ca 2 tổng 70p) để bảo vệ trọn <strong>50+ phút cho Đọc hiểu</strong> (Đọc hiểu có điểm liệt riêng 19/60!).</li>
+                <li><strong>Câu Dấu sao ★ quá 45 giây chưa ra</strong> → khóa cặp chắc nhất, loại 2 đáp án sai, khoanh đại rồi <strong>chuyển câu ngay</strong>, tuyệt đối không sa lầy.</li>
+                <li><strong>Đọc ngay chữ trước/sau chỗ trống & đuôi câu trước khi dịch:</strong> 70% câu N3 gạch ngay được 2–3 đáp án sai thể chia / sai hô ứng mà chưa cần dịch cả câu!</li>
+            </ul>
+        </div>
+    `;
+}

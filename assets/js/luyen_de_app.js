@@ -218,7 +218,7 @@ const ALL_BACKUP_KEYS = [
     'n3_gp_m3_mistakes', 'n3_gp_m3_history', 'n3_gp_m3_touched', 'n3_gp_m3_inprogress',
     'n3_pastN3_mistakes', 'n3_pastN3_history', 'n3_pastN3_touched', 'n3_pastN3_inprogress',
     LS_HUB_SRS_KEY, LS_HUB_STATS_KEY,
-    'n3_reflex_stats',
+    'n3_reflex_stats', 'n3_gp_cram_progress',
     'n3_grammar_progress', 'kanji_progress', 'vocab_progress'
 ];
 
@@ -279,6 +279,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setupKeyboardShortcuts();
     applyBankUI();
     renderLobby();
+    if (typeof window !== 'undefined' && window.location && window.location.hash === '#cram') {
+        showMainView('cram');
+    }
 });
 
 // ==========================================
@@ -1481,17 +1484,22 @@ function showMainView(viewName, syncReflexFromBank = false) {
     document.getElementById('view-pairs').style.display = viewName === 'pairs' ? 'block' : 'none';
     const reflexView = document.getElementById('view-reflex');
     if (reflexView) reflexView.style.display = viewName === 'reflex' ? 'block' : 'none';
+    const cramView = document.getElementById('view-cram');
+    if (cramView) cramView.style.display = viewName === 'cram' ? 'block' : 'none';
 
     document.getElementById('nav-view-lobby-btn').classList.toggle('active', viewName === 'lobby');
     document.getElementById('nav-view-mistakes-btn').classList.toggle('active', viewName === 'mistakes');
     document.getElementById('nav-view-pairs-btn').classList.toggle('active', viewName === 'pairs');
     const reflexBtn = document.getElementById('nav-view-reflex-btn');
     if (reflexBtn) reflexBtn.classList.toggle('active', viewName === 'reflex');
+    const cramBtn = document.getElementById('nav-view-cram-btn');
+    if (cramBtn) cramBtn.classList.toggle('active', viewName === 'cram');
 
     if (viewName === 'lobby') renderLobby();
     if (viewName === 'mistakes') renderMistakesView();
     if (viewName === 'pairs') renderPairsTable();
     if (viewName === 'reflex' && typeof initReflexLobbyUI === 'function') initReflexLobbyUI(syncReflexFromBank);
+    if (viewName === 'cram' && typeof renderGrammarCramView === 'function') renderGrammarCramView();
 }
 
 function renderLobby() {
