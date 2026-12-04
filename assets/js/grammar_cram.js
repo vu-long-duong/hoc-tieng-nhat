@@ -36,7 +36,8 @@ const CRAM_M1_RULES = [
         formula: 'Đi cặp với 「〜ようだ / 〜みたいだ」',
         meaning: 'Cứ y như thể là... (mùa đông mà ấm cứ như mùa xuân).',
         examTag: '⭐ Tủ phó từ hô ứng',
-        sourceBank: 'gp_m1', cheatStts: [44]
+        sourceBank: 'gp_m1', cheatStts: [44],
+        matchRe: /まるで|みたいだ|みたいに|ようだ/
     },
     {
         id: 'm1_3', num: 3, group: 'A',
@@ -44,7 +45,8 @@ const CRAM_M1_RULES = [
         formula: '「〜かもしれない」 • 「〜だろう」 • 「Vます+そうだ」',
         meaning: 'Có lẽ là (もしかしたら) • Chắc là (おそらく) • Sắp sửa ngay trước mắt (今にも + 降りそうだ).',
         examTag: '⭐ Hô ứng phỏng đoán',
-        sourceBank: 'gp_m1', cheatStts: [44]
+        sourceBank: 'gp_m1', cheatStts: [44],
+        matchRe: /もしかしたら|おそらく|今にも|いまにも|かもしれない|だろう|そうに|そうだ/
     },
     {
         id: 'm1_4', num: 4, group: 'A',
@@ -234,7 +236,8 @@ const CRAM_M1_RULES = [
         formula: 'せいで (Tại vì → kết quả XẤU) • おかげで (Nhờ có → kết quả TỐT)',
         meaning: 'Đọc đúng vế kết quả cuối câu: đi muộn/hỏng/mệt → せいで; đỗ/khỏe/thành công → おかげで!',
         examTag: '🔥 Ra 7/2023 #7 (せいで)',
-        sourceBank: 'gp_m1', cheatStts: [41]
+        sourceBank: 'gp_m1', cheatStts: [41],
+        matchRe: /せいで|せいか|おかげで/
     },
     {
         id: 'm1_27', num: 27, group: 'D',
@@ -242,7 +245,8 @@ const CRAM_M1_RULES = [
         formula: 'たびに (Mỗi lần Vる là lại...) • うちに (Tranh thủ lúc: 冷めないうちに / 若いうちに)',
         meaning: 'たびに nhấn mạnh hành động lặp đi lặp lại; うちに nhấn mạnh tranh thủ trước khi muộn.',
         examTag: '🔥 Ra 12/2021 #5 (たびに)',
-        sourceBank: 'gp_m1', cheatStts: [41]
+        sourceBank: 'gp_m1', cheatStts: [41],
+        matchRe: /たびに|うちに/
     },
     {
         id: 'm1_28', num: 28, group: 'D',
@@ -258,7 +262,9 @@ const CRAM_M1_RULES = [
         formula: 'Vておく (chuẩn bị sẵn trước) • Nが + Tha động từ てある (trạng thái ai làm sẵn)',
         meaning: 'Thấy 「あしたの授業のために / 旅行の前に」 → chốt 「Vておく」 (VD: 読んでおかなければならない).',
         examTag: '🔥 Ra 7/2023 #8 (読んでおく)',
-        sourceBank: 'gp_m1', cheatStts: [29]
+        sourceBank: 'gp_m1', cheatStts: [4],
+        matchRe: /ておく|ておいて|ておき|ておか|てある|てあった/,
+        extraPastIds: ['2023_07_bd_8']
     },
     {
         id: 'm1_30', num: 30, group: 'D',
@@ -266,7 +272,9 @@ const CRAM_M1_RULES = [
         formula: '〜てもおかしくない (cũng không lạ) • に違いない (chắc chắn là) • 一方で (một mặt... mặt khác)',
         meaning: 'Từ nghi vấn (どちらが) bắt buộc hô ứng với 「〜ても」; 2 hoạt động song song/đối chiếu dùng 「一方で」.',
         examTag: '🔥 Ra 7/2022 #5 (一方で)',
-        sourceBank: 'gp_m1', cheatStts: [29, 40]
+        sourceBank: 'gp_m1', cheatStts: [29, 40],
+        matchRe: /おかしくない|に違いない|にちがいない|に決まって|一方で/,
+        extraPastIds: ['2022_07_bd_5']
     }
 ];
 
@@ -425,8 +433,28 @@ function buildMatchesForCramRule(rule) {
         });
     }
 
-    // 2. Pull matching questions via lookup_modal.js cheat-sheet matchers
-    if (typeof findLookupMatches === 'function' && typeof lkResolveEntryByStt === 'function') {
+    // 2. If rule has a strict matchRe, scan grammarRecords directly for pinpoint accuracy!
+    if (rule.matchRe && typeof getLookupIndexBundle === 'function') {
+        const bundle = getLookupIndexBundle();
+        bundle.grammarRecords.forEach(rec => {
+            if (seen.has(rec.key)) return;
+            const hay = `${rec.patternText || ''} ${rec.ansText || ''}`;
+            if (rule.matchRe.test(hay)) {
+                seen.add(rec.key);
+                collected.push({
+                    key: rec.key,
+                    bankId: rec.bankId,
+                    q: rec.q,
+                    sourceGroup: typeof lkDetermineGroup === 'function' ? lkDetermineGroup(rule.sourceBank, rec, false) : 'same',
+                    sourceLabel: rec.sourceLabel,
+                    matchReason: '🎯 Khớp chính xác công thức trong Phao',
+                    score: rec.bankId === 'pastN3' ? 920 : 880,
+                    isPastReal: rec.isPastReal
+                });
+            }
+        });
+    } else if (typeof findLookupMatches === 'function' && typeof lkResolveEntryByStt === 'function') {
+        // Pull matching questions via lookup_modal.js cheat-sheet matchers
         (rule.cheatStts || []).forEach(stt => {
             const entry = lkResolveEntryByStt(rule.sourceBank, stt, false);
             if (!entry) return;
