@@ -785,7 +785,7 @@ function renderGrammarCramView() {
         <!-- HERO BANNER -->
         <div class="panel-card cram-hero-card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-                <div style="flex:1; min-width:250px;">
+                <div style="flex:1; min-width:0;">
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
                         <span class="tier-pill core">⚡ Chế Độ Chốt Thi 1 Ngày</span>
                         <span class="q-tag">Ngữ Pháp KHÔNG liệt riêng (gộp Từ vựng 60đ)</span>

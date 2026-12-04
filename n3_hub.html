@@ -467,9 +467,20 @@
         /* Nuance Pair Cards */
         .nuance-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
             gap: 18px;
             margin-top: 18px;
+        }
+        @media (max-width: 640px) {
+            .panel-card { padding: 14px 13px; border-radius: 14px; }
+            .campaign-banner { padding: 14px 13px; gap: 12px; }
+            .countdown-box { flex-wrap: wrap; gap: 10px; }
+            .star-word-bank { grid-template-columns: 1fr; }
+            .star-slot { min-width: 90px; padding: 6px 10px; font-size: 14.5px; }
+            .dokkai-passage-box { padding: 13px 12px; font-size: 16px; }
+            .nuance-grid { grid-template-columns: 1fr; gap: 12px; }
+            .nuance-card { padding: 14px 13px; }
+            .srs-item { flex-wrap: wrap; padding: 11px 12px; }
         }
         .nuance-card {
             background: var(--hub-surface);

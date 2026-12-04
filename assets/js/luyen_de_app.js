@@ -1780,10 +1780,10 @@ function renderPastExamsLobby(container, sidebarChecklist) {
             </div>
             <div style="font-size: 11.5px; font-weight: 700; color: var(--hub-text-sub); text-transform: uppercase;">${isDrill ? '⚡ Chữa ngay theo 2 Ca JLPT:' : '⏱️ Thi thử chuẩn phòng thi (2 Ca):'}</div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button class="${mainBtnCls}" style="flex: 1; min-width: 145px;" onclick="launchPastExam('${meta.exam_id}', 'shift1')">
+                <button class="${mainBtnCls}" style="flex: 1; min-width: min(100%, 145px);" onclick="launchPastExam('${meta.exam_id}', 'shift1')">
                     <i class="fa-solid ${modeIcon}"></i> ${isDrill ? 'Chữa Ca 1' : 'Ca 1'}: Từ vựng (${c.moji_goi}c${isDrill ? '' : ' • 30p'})
                 </button>
-                <button class="${mainBtnCls}" style="flex: 1; min-width: 175px;" onclick="launchPastExam('${meta.exam_id}', 'shift2')">
+                <button class="${mainBtnCls}" style="flex: 1; min-width: min(100%, 165px);" onclick="launchPastExam('${meta.exam_id}', 'shift2')">
                     <i class="fa-solid ${modeIcon}"></i> ${isDrill ? 'Chữa Ca 2' : 'Ca 2'}: NP + ĐH (${ca2Count}c${isDrill ? '' : ' • 70p'})
                 </button>
             </div>
@@ -1851,10 +1851,10 @@ function renderPastExamsLobby(container, sidebarChecklist) {
                 </span>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button class="btn-pill primary" style="flex: 1; min-width: 155px;" onclick="launchPastExam('${meta.exam_id}', 'vocab_mock', 'exam')">
+                <button class="btn-pill primary" style="flex: 1; min-width: min(100%, 145px);" onclick="launchPastExam('${meta.exam_id}', 'vocab_mock', 'exam')">
                     <i class="fa-solid fa-stopwatch"></i> Thi Thử Tốc Độ 20p
                 </button>
-                <button class="btn-pill ok" style="flex: 1; min-width: 155px;" onclick="launchPastExam('${meta.exam_id}', 'vocab_mock', 'drill')">
+                <button class="btn-pill ok" style="flex: 1; min-width: min(100%, 145px);" onclick="launchPastExam('${meta.exam_id}', 'vocab_mock', 'drill')">
                     <i class="fa-solid fa-bolt"></i> Học Chữa Ngay (35c)
                 </button>
             </div>
@@ -3700,7 +3700,7 @@ function renderMistakesView() {
         const div = document.createElement('div');
         div.className = 'mistake-item';
         div.innerHTML = `
-            <div style="flex: 1; min-width: 240px;">
+            <div style="flex: 1; min-width: 0;">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px;">
                     <span class="q-tag">${tagText}</span>
                     <span class="streak-pill">Tiến độ: [${m.streak || 0}/2]</span>

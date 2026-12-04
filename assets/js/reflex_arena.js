@@ -1564,7 +1564,7 @@ function finishReflexSession() {
                 const safeTts = (card.tts || '').replace(/'/g, "\\'");
                 return `
                     <div class="rx-res-row is-bad">
-                        <div style="flex:1; min-width:200px;">
+                        <div style="flex:1; min-width:0;">
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                 <span class="q-tag">${card.poolTag}</span>
                                 <span class="freq-pill">${reason}</span>
@@ -1591,7 +1591,7 @@ function finishReflexSession() {
                 const safeTts = (card.tts || '').replace(/'/g, "\\'");
                 return `
                     <div class="rx-res-row is-slow">
-                        <div style="flex:1; min-width:200px;">
+                        <div style="flex:1; min-width:0;">
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                 <span class="tier-pill core">🐢 ${(ms / 1000).toFixed(1)}s</span>
                                 <strong style="font-size:15.5px; color:var(--hub-text);">${card.front}</strong>

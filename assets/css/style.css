@@ -279,6 +279,8 @@ button, input, select {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
     min-height: 100vh;
     padding: 24px;
     overflow-y: auto;
@@ -298,6 +300,9 @@ button, input, select {
 
 .tab-selectors {
     display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 100%;
     background: var(--bg-input);
     border: 1px solid var(--border-color);
     padding: 4px;
@@ -396,6 +401,8 @@ button, input, select {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .tab-content {
@@ -1358,8 +1365,9 @@ button, input, select {
     
     /* 3. Main Content Full Screen on Mobile */
     .main-content {
-        padding: 12px 14px;
+        padding: 10px 11px;
         width: 100%;
+        min-width: 0;
         min-height: 100vh;
         min-height: 100dvh;
         overflow-x: hidden;
@@ -1369,32 +1377,40 @@ button, input, select {
     .topbar {
         flex-direction: column;
         align-items: stretch;
-        gap: 10px;
-        margin-bottom: 14px;
-        padding-bottom: 12px;
+        gap: 9px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
     }
     
     .mobile-header-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 6px;
         width: 100%;
+        min-width: 0;
     }
     
     .mobile-menu-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
         background: var(--bg-input);
         border: 1px solid var(--border-color);
         color: var(--text-primary);
-        font-size: 18px;
+        font-size: 16px;
         cursor: pointer;
         transition: all var(--transition-speed);
+        flex-shrink: 0;
+    }
+
+    .mobile-header-bar .theme-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
         flex-shrink: 0;
     }
     
@@ -1406,23 +1422,34 @@ button, input, select {
     
     .mobile-switch-links {
         display: flex;
+        align-items: center;
+        gap: 2px;
         background: var(--bg-input);
-        border-radius: 8px;
+        border-radius: 9px;
         padding: 3px;
         border: 1px solid var(--border-color);
-        flex-grow: 1;
-        max-width: 200px;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .mobile-switch-links::-webkit-scrollbar {
+        display: none;
     }
     
     .mobile-switch-links a {
-        flex: 1;
+        flex: 1 0 auto;
         text-align: center;
-        padding: 6px 8px;
-        font-size: 12px;
+        padding: 6px 5px;
+        font-size: 11px;
         font-weight: 600;
         border-radius: 6px;
         text-decoration: none;
         color: var(--text-muted);
+        white-space: nowrap;
         transition: all 0.2s ease;
     }
     
@@ -1438,19 +1465,21 @@ button, input, select {
     /* Tabs grid on mobile */
     .tab-selectors {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
         width: 100%;
-        gap: 4px;
+        gap: 5px;
     }
     
     .tab-btn {
-        padding: 8px 4px;
-        font-size: 11px;
+        padding: 8px 6px;
+        font-size: 11.5px;
         gap: 4px;
         flex-direction: column;
         justify-content: center;
         text-align: center;
         border-radius: 8px;
+        line-height: 1.25;
+        min-width: 0;
     }
     
     .tab-btn i {
