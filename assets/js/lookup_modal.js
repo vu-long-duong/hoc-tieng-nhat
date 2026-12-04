@@ -1236,7 +1236,7 @@ function renderLookupModal() {
                 { id: 'all', lbl: `Tất cả (${all.length})` },
                 counts.origin ? { id: 'origin', lbl: `⭐ Câu gốc (${counts.origin})` } : null,
                 counts.same ? { id: 'same', lbl: `Cùng kho (${counts.same})` } : null,
-                counts.past ? { id: 'past', lbl: `📜 Đề Thật & Taisaku 20p (${counts.past})` } : null,
+                counts.past ? { id: 'past', lbl: `📜 Đề Thật (${counts.past})` } : null,
                 counts.other ? { id: 'other', lbl: `Kho khác (${counts.other})` } : null
             ].filter(Boolean);
             filterBar.innerHTML = pills.map(p => `
