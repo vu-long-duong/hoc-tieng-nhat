@@ -351,7 +351,7 @@ const GP_M1_CHEAT_RULES = {
     11: { keyRe: /使役受身|bị động sai khiến|sai khiến bị động|させられ|さされ|わされ/i, topicRe: /Sai khiến|Bị động/ },
     12: { keyRe: /あげ[るた]|もら[うっい]|くれ[るた]/, excludeRe: /さしあげ|くださ|いただ/, topicRe: /Cho nhận/ },
     13: { keyRe: /てあげ|てくれ|てもら/, topicRe: /Cho nhận/ },
-    14: { keyRe: /さしあげ|くださ[るいっ]|いただ[くきい]|お.{1,4}くださ|ご.{1,4}くださ/, topicRe: /Cho nhận|Kính ngữ/ },
+    14: { keyRe: /さしあげ|くださ(?!い)|いただ[くきい]|お.{1,4}くださ|ご.{1,4}くださ/, topicRe: /Cho nhận|Kính ngữ/ },
     15: { keyRe: /(?:^|[\s・/＋+(N])で(?:[\s・/＋+()（）]|$)|[N\s]で\s*\(/, ansRe: /^で$/, noExplain: true, topicRe: /Trợ từ/ },
     16: { keyRe: /(?:^|[\s・/＋+(N])に(?:[\s・/＋+()（）]|$)|に\s*vs\s*で/, ansRe: /^[にで]$/, noExplain: true, topicRe: /Trợ từ/ },
     17: { keyRe: /まで(?!も)|までに/, ansRe: /^までに?$/, noExplain: true, topicRe: /Trợ từ/ },
@@ -374,10 +374,10 @@ const GP_M1_CHEAT_RULES = {
     34: { keyRe: /ことがある|ことがあ|ことにする|ことにし|ことになる|ことになっ/, noExplain: true, topicRe: /Group こと|4 Group/ },
     35: { keyRe: /ことはない|ないことはない|ということだ|ことは.{0,5}が/, noExplain: true, topicRe: /Group こと|4 Group/ },
     36: { keyRe: /ばかり|ばっかり/, noExplain: true, topicRe: /Group ばかり|4 Group/ },
-    37: { keyRe: /ところ|どころ/, noExplain: true, topicRe: /Group ところ|4 Group/ },
-    38: { keyRe: /そうにな|そうにない|そうもない|はじめ|だす|出す|つづけ|続け|おわ|終わ|直す|なおす/, noExplain: true, topicRe: /Đơn lẻ|Hậu tố/ },
-    39: { keyRe: /かけ|きれ|きれる|きれない|しだい|次第|がち|ぎみ|気味/, noExplain: true, topicRe: /Đơn lẻ|Hậu tố/ },
-    40: { keyRe: /らしい|みたい|はずがない|はずだ|のではないだろうか|んじゃないか/, noExplain: true, topicRe: /Đơn lẻ|Phỏng đoán/ },
+    37: { keyRe: /ところ(?!が)|どころ/, noExplain: true, topicRe: /Group ところ|4 Group/ },
+    38: { keyRe: /そうにな|そうにない|そうもない|Vます.*はじめ|Vます.*だす|降りだす|つづけ|続け|おわ|終わ|直す|なおす/, noExplain: true, topicRe: /Đơn lẻ|Hậu tố/ },
+    39: { keyRe: /Vます.*かけ|かけの|(?<!で)きれる|(?<!で)きれない|(?<!に)しだい|次第(?!に)|がち|ぎみ|気味/, noExplain: true, topicRe: /Đơn lẻ|Hậu tố/ },
+    40: { keyRe: /らしい|(?<!て)みたい|はずがない|はずだ|のではないだろうか|んじゃないか/, noExplain: true, topicRe: /Đơn lẻ|Phỏng đoán/ },
     41: { keyRe: /たびに|度に|うちに|あいだに|間に|せいで|せいか|おかげで|だけに/, noExplain: true, topicRe: /Đơn lẻ/ },
     42: { keyRe: /たがる|たがっ|ほしがる|ほしがっ|てほしい|てほしく|～って|って言う|って聞/, noExplain: true, topicRe: /Đơn lẻ/ },
     43: { keyRe: /決して|けっして|少しも|すこしも|ちっとも|まったく|全く|めったに|たいして|必ずしも/, noExplain: true, topicRe: /Phó từ/ },
@@ -421,9 +421,9 @@ const GP_M3_CHEAT_RULES = {
     12: { keyRe: /たとえば|例えば|特に|とくに|つまり|結局|けっきょく/, ansRe: /^(たとえば|例えば|特に|とくに|つまり|結局|けっきょく)$/, noExplain: true },
     13: { keyRe: /または|あるいは|それとも/, ansRe: /^(または|あるいは|それとも)$/, noExplain: true },
     14: { keyRe: /ところで|さて|そういえば|では|それでは|そのころ|その頃/, ansRe: /^(ところで|さて|そういえば|では|それでは|そのころ|その頃)$/, noExplain: true },
-    15: { keyRe: /これ|それ(?!で|に|な|か|と|ほ|は)/, ansRe: /^(これ|それ)/, noExplain: true, isKoSoA: true },
+    15: { keyRe: /これ(?!で|か)|それ(?!で|に|な|か|と|ほ)/, ansRe: /^(これ|それ)(?!で|に|な|か|と|ほ)/, noExplain: true, isKoSoA: true },
     16: { keyRe: /ここ|そこ(?!で)/, ansRe: /^(ここ|そこ(?!で))/, noExplain: true, isKoSoA: true },
-    17: { keyRe: /これ|この|こんな|こう|それ|その|そんな|そう(?!いえ)/, ansRe: /^(これ|この|こんな|こう|それ|その|そんな|そう)/, noExplain: true, isKoSoA: true },
+    17: { keyRe: /これ|この|こんな|こう(?!して)|それ(?!で|に|な|か|と|ほ)|その(?!うえ|上|ため|ほか|他|ころ|頃)|そんな|そう(?!いえ)/, ansRe: /^(これ|この|こんな|こう|それ(?!で|に|な|か|と|ほ)|その(?!うえ|上|ため|ほか|他|ころ|頃)|そんな|そう(?!いえ))/, noExplain: true, isKoSoA: true },
     18: { keyRe: /これ|この/, ansRe: /^(これ|この)/, noExplain: true, isKoSoA: true },
     19: { keyRe: /こんな|この|これ|SẮP|sắp nói|sắp kể/, ansRe: /^(こんな|この|これ)/, noExplain: true, isKoSoA: true },
     20: { keyRe: /あの|あれ|あんな|ああ/, ansRe: /^(あの|あれ|あんな|ああ)/, noExplain: true, isKoSoA: true },
@@ -518,14 +518,15 @@ function findMatchingQuestionsForGrammarCard(bankId, entry) {
             if (!reason) reason = '🎯 Trực tiếp kiểm tra công thức này';
         }
 
-        // 3. PastN3 Bunpou questions don't have pattern_key — check ansText + explain_vi!
+        // 3. PastN3 Bunpou questions don't have pattern_key — check ansText + FIRST sentence of explain_vi ONLY (exclude distractor explanations!)
         if (score === 0 && rec.bankId === 'pastN3' && rule.keyRe) {
+            const coreExplain = (rec.explainPlain || '').split(/Bẫy:|Loại|Không dùng|không dùng|còn 「|\.\s/i)[0] || '';
             if (rec.ansText && rule.keyRe.test(rec.ansText)) {
                 score = 860;
                 reason = '📜 Đề thi thật kiểm tra trực tiếp mẫu này';
-            } else if (!rule.ansRe && rec.explainPlain && rule.keyRe.test(rec.explainPlain)) {
+            } else if (!rule.ansRe && coreExplain && rule.keyRe.test(coreExplain)) {
                 score = 680;
-                reason = '📜 Xuất hiện trong phân tích đề thi thật';
+                reason = '📜 Đề thi thật kiểm tra trực tiếp mẫu này';
             }
         }
 
