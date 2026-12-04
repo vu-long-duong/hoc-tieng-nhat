@@ -435,8 +435,11 @@ function isAmbiguousOption(ansText, ansMeaning, candText, candMeaning) {
 
 function pickConfusableDistractors(targetCard, candidatePool, isReversed, count = 3, useConfusable = true) {
     const targetSides = getCardSides(targetCard, isReversed);
+    const leadPart = (txt) => normCompare(String(txt || '').split('•')[0]);
     const usedTexts = new Set([normCompare(targetSides.answerText)]);
-    const usedMeanings = new Set([normCompare(targetCard.meaningVi)]);
+    const usedLeads = new Set([leadPart(targetSides.answerText)].filter(Boolean));
+    const usedFronts = new Set([normCompare(targetCard.front)].filter(Boolean));
+    const usedMeanings = new Set([normCompare(targetCard.meaningVi)].filter(Boolean));
 
     // Filter out self & exact duplicates
     let cands = candidatePool.filter(c => c.uid !== targetCard.uid);
@@ -463,9 +466,13 @@ function pickConfusableDistractors(targetCard, candidatePool, isReversed, count 
         const cSides = getCardSides(cand, isReversed);
         if (isAmbiguousOption(targetSides.answerText, targetCard.meaningVi, cSides.answerText, cand.meaningVi)) continue;
         const normC = normCompare(cSides.answerText);
+        const normLead = leadPart(cSides.answerText);
+        const normF = normCompare(cand.front);
         const normM = normCompare(cand.meaningVi);
-        if (usedTexts.has(normC) || (normM && usedMeanings.has(normM))) continue;
+        if (usedTexts.has(normC) || (normLead && usedLeads.has(normLead)) || (normF && usedFronts.has(normF)) || (normM && usedMeanings.has(normM))) continue;
         usedTexts.add(normC);
+        if (normLead) usedLeads.add(normLead);
+        if (normF) usedFronts.add(normF);
         if (normM) usedMeanings.add(normM);
         picked.push({
             text: cSides.answerText,
