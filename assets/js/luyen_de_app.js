@@ -279,8 +279,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setupKeyboardShortcuts();
     applyBankUI();
     renderLobby();
-    if (typeof window !== 'undefined' && window.location && window.location.hash === '#cram') {
+    if (typeof window !== 'undefined' && window.location && (window.location.hash === '#cram' || window.location.hash === '#cram-m6')) {
         showMainView('cram');
+        if (window.location.hash === '#cram-m6') {
+            setTimeout(() => document.getElementById('cram-m6-anchor')?.scrollIntoView({ behavior: 'smooth' }), 120);
+        }
     }
 });
 

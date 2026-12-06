@@ -415,6 +415,54 @@ const CRAM_M3_RULES = [
     }
 ];
 
+const CRAM_M6_RULES = [
+    {
+        id: 'm6_1', num: 1,
+        cue: 'Dạng 1 (~40% đề): Giải thích phần gạch chân / Từ chỉ thị — ①「〜」とあるが、何を〜のか • ③「そんなこと / それ」とあるが、それは何か',
+        formula: '90% ĐÁP ÁN NẰM NGAY 1–3 CÂU LIỀN TRƯỚC chỗ gạch chân! Tìm đúng câu trước đó rồi ghép đáp án diễn đạt lại (paraphrase).',
+        meaning: 'Gặp 「それ・そんなこと・これ・このような」 thì đọc câu liền trước là ăn ngay. Ví dụ thật: T7/2022 (①あきらめ始めていた), T12/2022 (①全然変わらない, ③間違い), T7/2023 (③そんなこと = bán lẻ từng chiếc giày).',
+        examTag: '🔥 Ra mọi đề (1–2 câu/bài)',
+        sourceBank: 'pastN3', strictMondai: 6,
+        extraPastIds: ['2022_07_bd_33', '2022_12_bd_33', '2022_12_bd_35', '2023_07_bd_35']
+    },
+    {
+        id: 'm6_2', num: 2,
+        cue: 'Dạng 2: Hỏi NGUYÊN NHÂN / LÝ DO — 〜とあるが、なぜか • どうして〜ことにしたか',
+        formula: 'Quét ngay trước & sau gạch chân các dấu hiệu lý do: 「〜からだ / 〜ので / 〜ため / それで / それに / 〜かもしれない」.',
+        meaning: '⚠️ BẪY KINH ĐIỂN: Đề hay lôi hành động xảy ra SAU KHI đã quyết định làm đáp án nhiễu (T7/2023: khảo sát 500 cụ làm SAU khi quyết định sản xuất giày; T7/2022: quên tắt nến + nhà nuôi mèo → nguy hiểm do lửa).',
+        examTag: '🔥 Hay rơi vào Câu 1 hoặc Câu 3',
+        sourceBank: 'pastN3', strictMondai: 6,
+        extraPastIds: ['2023_07_bd_33', '2022_07_bd_35']
+    },
+    {
+        id: 'm6_3', num: 3,
+        cue: 'Dạng 3: Hỏi CHI TIẾT / CƠ CHẾ / ĐIỀU MỚI BIẾT — 〜を読んで知ったことは何か • どうすればいいか • どんなことがわかったか',
+        formula: 'Bắt đúng vế MỚI BIẾT sau chữ 「が」: 「Aことは知っていた（しっていた）が、Bことは初めて（はじめて）知った」 → CHỐT VẾ B!',
+        meaning: '⚠️ 2 BẪY CỰC ĐỘC: (1) Đừng chọn thứ đã biết từ trước hoặc tự trải nghiệm trước đó (T7/2022); (2) Với bài cơ chế (T12/2022: làm ấm trung tâm → tỏa nhiệt bề mặt → trung tâm hạ nhiệt), đừng bị lừa đảo ngược bước 1!',
+        examTag: '⭐ Thường là Câu 2',
+        sourceBank: 'pastN3', strictMondai: 6,
+        extraPastIds: ['2022_07_bd_34', '2022_12_bd_34', '2023_07_bd_34']
+    },
+    {
+        id: 'm6_4', num: 4,
+        cue: 'Dạng 4 (99% là Câu 4 chốt bài!): Ý định hiện tại / Thái độ tác giả / Điền câu cuối — 今、どのように考えているか • このような姿勢 • 最後の（　）',
+        formula: 'Đọc kỹ ĐOẠN CUỐI, bám đuôi chốt ý: 「〜と思う（おもう） / 〜てみようと思う / 〜のである / 実は（じつは）〜 / しかし〜」.',
+        meaning: '⚠️ BẪY NHẢY CÓC & PHỦ ĐỊNH CUỐI BÀI: Kiểm tra kỹ đã chốt mua chưa (T7/2022: còn 2 tuần nên muốn tìm hiểu thêm, LOẠI "gửi ngay") & câu phủ định ở cuối (T12/2022: "thực ra không thích vận động" → chọn ngâm bồn nước ấm).',
+        examTag: '🔥 Câu #4 (Q36) gần như 100%',
+        sourceBank: 'pastN3', strictMondai: 6,
+        extraPastIds: ['2022_07_bd_36', '2022_12_bd_36', '2023_07_bd_36']
+    },
+    {
+        id: 'm6_5', num: 5,
+        cue: 'Dạng 5: Bài THƯ TỪ / Nhiều nhân vật & mốc thời gian (KHÔNG có gạch chân) — どんな人か • 最後に会ったのはいつか • 今どうしているか',
+        formula: 'Lấy bút chì KHOANH NGAY tên từng nhân vật & các con số năm tháng để không bị tráo người hoặc cộng nhầm số năm!',
+        meaning: '⚠️ 2 BẪY CHÍ MẠNG (T12/2021): (1) Tráo nhân vật (ghép nghề bạn A sang người viết thư); (2) Phép cộng số năm ("họp lớp kỷ niệm 10 năm ra trường, từ đó đến nay đã 4 năm" → lần cuối gặp là 4 năm trước, KHÔNG phải 10 hay 14!).',
+        examTag: '⚠️ Dễ dính bẫy tráo người & số năm',
+        sourceBank: 'pastN3', strictMondai: 6,
+        extraPastIds: ['2021_12_bd_33', '2021_12_bd_34', '2021_12_bd_35', '2021_12_bd_36']
+    }
+];
+
 // ==========================================
 // 2. PROGRESS PERSISTENCE
 // ==========================================
@@ -470,6 +518,7 @@ function getAllCramRuleById(ruleId) {
     return CRAM_M1_RULES.find(r => r.id === ruleId)
         || CRAM_STAR_RULES.find(r => r.id === ruleId)
         || CRAM_M3_RULES.find(r => r.id === ruleId)
+        || CRAM_M6_RULES.find(r => r.id === ruleId)
         || null;
 }
 
@@ -658,6 +707,11 @@ function launchCramPastBunpou(examId, mode = 'exam') {
     launchPastExam(examId, 'bunpou', mode);
 }
 
+function launchCramPastDokkai(examId, mode = 'drill') {
+    if (!cramSwitchBankSilent('pastN3')) return;
+    launchPastExam(examId, 'dokkai', mode);
+}
+
 // ==========================================
 // 5. LIVE STATS & RENDERING
 // ==========================================
@@ -686,8 +740,9 @@ function renderGrammarCramView() {
     const masteredM1 = CRAM_M1_RULES.filter(r => prog.mastered[r.id]).length;
     const masteredStar = CRAM_STAR_RULES.filter(r => prog.mastered[r.id]).length;
     const masteredM3 = CRAM_M3_RULES.filter(r => prog.mastered[r.id]).length;
-    const totalAll = CRAM_M1_RULES.length + CRAM_STAR_RULES.length + CRAM_M3_RULES.length;
-    const masteredAll = masteredM1 + masteredStar + masteredM3;
+    const masteredM6 = CRAM_M6_RULES.filter(r => prog.mastered[r.id]).length;
+    const totalAll = CRAM_M1_RULES.length + CRAM_STAR_RULES.length + CRAM_M3_RULES.length + CRAM_M6_RULES.length;
+    const masteredAll = masteredM1 + masteredStar + masteredM3 + masteredM6;
     const pctAll = Math.round((masteredAll / totalAll) * 100);
 
     const gpM1Hist = cramGetBankHistory('gp_m1');
@@ -732,12 +787,12 @@ function renderGrammarCramView() {
                 </div>
                 <div class="cram-rule-body">
                     <div class="cram-cue-box">
-                        <div class="cram-box-lbl">👀 Mắt thấy dấu hiệu:</div>
+                        <div class="cram-box-lbl">${badgePrefix === 'M6' ? '❓ Kiểu câu hỏi hay gặp:' : '👀 Mắt thấy dấu hiệu:'}</div>
                         <div class="cram-cue-text">${r.cue}</div>
                     </div>
                     <div class="cram-arrow-mid">➜</div>
                     <div class="cram-answer-box ${maskCls}">
-                        <div class="cram-box-lbl">🎯 Khoanh ngay công thức:</div>
+                        <div class="cram-box-lbl">${badgePrefix === 'M6' ? '🎯 Cách bắt đáp án & Né bẫy:' : '🎯 Khoanh ngay công thức:'}</div>
                         <div class="cram-formula-text">${r.formula}</div>
                         <div class="cram-meaning-text">💡 ${r.meaning}</div>
                     </div>
@@ -799,8 +854,15 @@ function renderGrammarCramView() {
                     <div style="font-size:12px; font-weight:700; color:var(--hub-text-sub);">Tiến độ thuộc phao</div>
                     <div style="font-size:24px; font-weight:800; color:var(--primary);">${masteredAll} / ${totalAll} <span style="font-size:13px; color:var(--hub-ok-text);">(${pctAll}%)</span></div>
                     <div class="cram-prog-track"><div class="cram-prog-fill" style="width:${pctAll}%;"></div></div>
-                    <div style="font-size:11px; color:var(--hub-text-sub); margin-top:4px;">M1: ${masteredM1}/30 • ★: ${masteredStar}/5 • M3: ${masteredM3}/4</div>
+                    <div style="font-size:11px; color:var(--hub-text-sub); margin-top:4px;">M1: ${masteredM1}/30 • ★: ${masteredStar}/5 • M3: ${masteredM3}/4 • M6: ${masteredM6}/5</div>
                 </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--hub-border-strong);">
+                <button type="button" class="btn-pill" style="padding:5px 10px; font-size:12px;" onclick="document.getElementById('cram-m1-anchor')?.scrollIntoView({behavior:'smooth'})">⚡ 30 CT M1</button>
+                <button type="button" class="btn-pill" style="padding:5px 10px; font-size:12px;" onclick="document.getElementById('cram-star-anchor')?.scrollIntoView({behavior:'smooth'})">⭐ 5 Quy tắc ★</button>
+                <button type="button" class="btn-pill" style="padding:5px 10px; font-size:12px;" onclick="document.getElementById('cram-m3-anchor')?.scrollIntoView({behavior:'smooth'})">📄 4 Quy tắc M3</button>
+                <button type="button" class="btn-pill primary" style="padding:5px 10px; font-size:12px;" onclick="document.getElementById('cram-m6-anchor')?.scrollIntoView({behavior:'smooth'})">📖 Cẩm Nang Trường Văn M6 (5 dạng)</button>
+                <button type="button" class="btn-pill warn" style="padding:5px 10px; font-size:12px;" onclick="document.getElementById('cram-clock-anchor')?.scrollIntoView({behavior:'smooth'})">⏱️ Nhịp 70p Ca 2</button>
             </div>
         </div>
 
@@ -902,7 +964,7 @@ function renderGrammarCramView() {
         </div>
 
         <!-- 5 STAR RULES -->
-        <div class="panel-card">
+        <div class="panel-card" id="cram-star-anchor">
             <h3>
                 <span><i class="fa-solid fa-star" style="color:var(--hub-warn-text);"></i> Phần 2: 5 Quy Tắc "Khóa Cặp" Dấu Sao ★ (${masteredStar}/5 đã thuộc)</span>
                 <button type="button" class="btn-pill primary" style="font-size:12.5px; padding:6px 12px;" onclick="launchCramStarReal20()">
@@ -915,7 +977,7 @@ function renderGrammarCramView() {
         </div>
 
         <!-- 4 MONDAI 3 PASSAGE RULES -->
-        <div class="panel-card">
+        <div class="panel-card" id="cram-m3-anchor">
             <h3>
                 <span><i class="fa-solid fa-file-lines" style="color:var(--primary);"></i> Phần 3: 4 Quy Tắc Vàng Đoạn Văn M3 (${masteredM3}/4 đã thuộc)</span>
                 <button type="button" class="btn-pill primary" style="font-size:12.5px; padding:6px 12px;" onclick="launchCramM3Real20()">
@@ -927,15 +989,49 @@ function renderGrammarCramView() {
             </div>
         </div>
 
+        <!-- PART 4: CHOUBUN MONDAI 6 PLAYBOOK (16 REAL N3 QUESTIONS 2021-2023) -->
+        <div class="panel-card" id="cram-m6-anchor" style="border-color: var(--primary);">
+            <h3>
+                <span><i class="fa-solid fa-book-open-reader" style="color:var(--primary);"></i> Phần 4: Cẩm Nang Trường Văn (問題6 — 長文 • 5 Dạng Hay Hỏi • ${masteredM6}/5 đã thuộc)</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn-pill primary" style="font-size:12px; padding:6px 11px;" onclick="launchCramPastDokkai('2023_07', 'drill')">
+                        <i class="fa-solid fa-bolt"></i> Chữa Đọc Hiểu T7/2023
+                    </button>
+                    <button type="button" class="btn-pill" style="font-size:12px; padding:6px 11px;" onclick="launchCramPastDokkai('2022_12', 'drill')">
+                        <i class="fa-solid fa-bolt"></i> Chữa Đọc Hiểu T12/2022
+                    </button>
+                </div>
+            </h3>
+
+            <div style="padding:11px 13px; border-radius:11px; background:var(--hub-banner-bg); border:1px solid var(--hub-border-strong); margin-bottom:12px; font-size:13px; color:var(--hub-text-body); line-height:1.58;">
+                <div style="font-weight:800; color:var(--hub-text); margin-bottom:4px;">📌 Quy tắc vàng Trường Văn (1 bài ~550–650 chữ • 4 câu điểm rất cao):</div>
+                <strong>4 câu hỏi LUÔN ĐI XUÔI TỪ TRÊN XUỐNG DƯỚI theo từng đoạn!</strong>
+                CẤM đọc hết cả bài mới xem câu hỏi → <strong>Đọc câu hỏi 1 → đọc đoạn 1–2 khoanh Câu 1 → đọc câu hỏi 2 → đọc tiếp đoạn 2–3…</strong> (cuốn chiếu từng đoạn). Bấm nút <strong>📜 X câu đề</strong> ở từng thẻ dưới đây để mở trực tiếp 16 câu Trường văn thật 2021–2023!
+            </div>
+
+            <div class="cram-rules-list">
+                ${CRAM_M6_RULES.map(r => renderRuleCard(r, 'M6')).join('')}
+            </div>
+
+            <div style="margin-top:14px; padding:12px 14px; border-radius:12px; background:var(--hub-danger-bg); border:1px solid var(--hub-danger-border); font-size:13px; color:var(--hub-text-body); line-height:1.62;">
+                <strong style="color:var(--hub-danger-text); display:block; margin-bottom:5px;">🛡️ 3 Luật Loại Trừ Nhanh Khi Phân Vân 2 Đáp Án Đọc Hiểu:</strong>
+                <ul style="margin:0; padding-left:18px;">
+                    <li><strong>Loại đáp án nói quá / cực đoan:</strong> Thấy <code>必ず / 絶対に / すべて / 全く〜ない / 〜だけ</code> trong khi bài viết nói nhẹ (<code>〜かもしれない / 少なくない / 〜と思う</code>) → <strong>90% là BẪY!</strong></li>
+                    <li><strong>Cẩn thận đáp án copy y nguyên chữ trong bài:</strong> Hay gài lỗi <em>đúng từ nhưng sai chủ ngữ / sai thời điểm</em>. Đáp án đúng thường <strong>paraphrase (nói lái bằng từ đồng nghĩa)</strong> gọn hơn (VD: "quên tắt nến + nhà nuôi mèo" → "nguy hiểm do lửa").</li>
+                    <li><strong>Bám chữ chuyển ý ngược <code>しかし / だが / でも / ところが</code>:</strong> Ý <strong>SAU</strong> từ nối ngược mới là ý thật tác giả muốn chốt (vế trước chỉ là mồi nhử).</li>
+                </ul>
+            </div>
+        </div>
+
         <!-- EXAM ROOM SURVIVAL FOOTER -->
-        <div class="panel-card" style="background:var(--hub-warn-bg); border-color:var(--hub-warn-border);">
+        <div class="panel-card" id="cram-clock-anchor" style="background:var(--hub-warn-bg); border-color:var(--hub-warn-border);">
             <h3 style="margin-bottom:8px; color:var(--hub-warn-text);">
-                <span><i class="fa-solid fa-stopwatch"></i> 3 Nguyên Tắc Sống Còn Trong Phòng Thi Chiều Mai (6/12)</span>
+                <span><i class="fa-solid fa-stopwatch"></i> Nguyên Tắc Sống Còn & Nhịp Đồng Hồ Ca 2 (70 Phút: NP + Đọc Hiểu)</span>
             </h3>
             <ul style="margin:0; padding-left:20px; font-size:13.5px; color:var(--hub-text-body); line-height:1.7;">
-                <li><strong>Chặn cứng Ngữ pháp trong 15–18 phút</strong> (Ca 2 tổng 70p) để bảo vệ trọn <strong>50+ phút cho Đọc hiểu</strong> (Đọc hiểu có điểm liệt riêng 19/60!).</li>
-                <li><strong>Câu Dấu sao ★ quá 45 giây chưa ra</strong> → khóa cặp chắc nhất, loại 2 đáp án sai, khoanh đại rồi <strong>chuyển câu ngay</strong>, tuyệt đối không sa lầy.</li>
-                <li><strong>Đọc ngay chữ trước/sau chỗ trống & đuôi câu trước khi dịch:</strong> 70% câu N3 gạch ngay được 2–3 đáp án sai thể chia / sai hô ứng mà chưa cần dịch cả câu!</li>
+                <li><strong>Nhịp chia giờ chuẩn 70 phút:</strong> Ngữ pháp <strong>15–18p</strong> → <strong>Mondai 7 (Tìm kiếm thông tin — 2 câu dễ nhất làm TRƯỚC!) 5–6p</strong> → Mondai 4 (Đoạn ngắn, 4c) <strong>10–12p</strong> → Mondai 5 (Trung văn, 6c) <strong>18–20p</strong> → <strong>Mondai 6 (Trường văn, 4c) 12–15p</strong> (~3–3.5p/câu).</li>
+                <li><strong>Câu Dấu sao ★ quá 45 giây chưa ra</strong> → khóa cặp chắc nhất, loại 2 đáp án sai, khoanh đại rồi <strong>chuyển câu ngay</strong>, bảo vệ 50+ phút cho Đọc hiểu (Đọc hiểu có điểm liệt riêng 19/60!).</li>
+                <li><strong>Đọc ngay chữ trước/sau chỗ trống & đuôi câu trước khi dịch:</strong> 70% câu Ngữ pháp N3 gạch ngay được 2–3 đáp án sai thể chia / sai hô ứng mà chưa cần dịch cả câu!</li>
             </ul>
         </div>
     `;
