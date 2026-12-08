@@ -85,11 +85,23 @@ function updateProgressBar() {
     document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
 }
 
+function matchesSelectedUnit(item) {
+    const unitSel = document.getElementById('unit-filter-select');
+    const unitVal = unitSel ? unitSel.value : 'all';
+    if (unitVal === 'all') return true;
+    const u = (item.unit || '').trim();
+    if (unitVal === 'lvl1') return ['Unit 1', 'Unit 2', 'Unit 3'].includes(u);
+    if (unitVal === 'lvl2') return ['Unit 4', 'Unit 5', 'Unit 6', 'Unit 7', 'Unit 8'].includes(u);
+    if (unitVal === 'lvl3') return ['Unit 9', 'Unit 10', 'Unit 11', 'Unit 12'].includes(u);
+    return u === unitVal;
+}
+
 function updateSidebarCounts() {
-    const total = vocabData.length;
-    const unlearned = vocabData.filter(item => progress[item.id] === 'unlearned').length;
-    const learning = vocabData.filter(item => progress[item.id] === 'learning').length;
-    const mastered = vocabData.filter(item => progress[item.id] === 'mastered').length;
+    const scope = vocabData.filter(matchesSelectedUnit);
+    const total = scope.length;
+    const unlearned = scope.filter(item => progress[item.id] === 'unlearned').length;
+    const learning = scope.filter(item => progress[item.id] === 'learning').length;
+    const mastered = scope.filter(item => progress[item.id] === 'mastered').length;
     
     document.getElementById('count-all').textContent = total;
     document.getElementById('count-unlearned').textContent = unlearned;
@@ -120,10 +132,18 @@ function setupEventListeners() {
         });
     });
     
-    // Sidebar Search
+    // Sidebar Search & Unit Filter
     document.getElementById('search-input').addEventListener('input', () => {
         applyFilters();
     });
+    const unitSelEl = document.getElementById('unit-filter-select');
+    if (unitSelEl) {
+        unitSelEl.addEventListener('change', () => {
+            updateSidebarCounts();
+            applyFilters();
+            if (activeTab === 'quiz') startQuizQuestion();
+        });
+    }
     
     // Sorting Options
     const sortOrderBtn = document.getElementById('sort-order-btn');
@@ -287,6 +307,9 @@ function applyFilters(shuffle = false) {
     
     // Filter
     currentKanjis = vocabData.filter(item => {
+        // Unit / Level filter
+        if (!matchesSelectedUnit(item)) return false;
+
         // Status filter
         if (filterStatus !== 'all') {
             if (progress[item.id] !== filterStatus) {
@@ -294,12 +317,13 @@ function applyFilters(shuffle = false) {
             }
         }
         
-        // Search filter
+        // Search filter (fix bug: search item.kanji + furigana + meaning + example)
         if (searchVal) {
-            const kanjiMatch = item.id.toLowerCase().includes(searchVal);
+            const kanjiMatch = (item.kanji || '').toLowerCase().includes(searchVal);
             const furiganaMatch = (item.furigana || '').toLowerCase().includes(searchVal);
             const nghiaMatch = (item.meaning || '').toLowerCase().includes(searchVal);
-            return kanjiMatch || furiganaMatch || nghiaMatch;
+            const exMatch = (item.example || '').toLowerCase().includes(searchVal);
+            return kanjiMatch || furiganaMatch || nghiaMatch || exMatch;
         }
         
         return true;
@@ -447,14 +471,15 @@ function startQuizQuestion() {
     const mode = document.getElementById('quiz-mode-select').value;
     const poolMode = document.getElementById('quiz-pool-select').value;
     
-    // Determine the question pool
-    let pool = [...vocabData];
+    // Determine the question pool (respects active Unit filter!)
+    const unitScope = vocabData.filter(matchesSelectedUnit);
+    let pool = [...unitScope];
     if (poolMode === 'unlearned') {
-        pool = vocabData.filter(item => progress[item.id] === 'unlearned');
+        pool = unitScope.filter(item => progress[item.id] === 'unlearned');
     } else if (poolMode === 'learning') {
-        pool = vocabData.filter(item => progress[item.id] === 'learning');
+        pool = unitScope.filter(item => progress[item.id] === 'learning');
     } else if (poolMode === 'mastered') {
-        pool = vocabData.filter(item => progress[item.id] === 'mastered');
+        pool = unitScope.filter(item => progress[item.id] === 'mastered');
     } else if (poolMode === 'filtered') {
         pool = [...currentKanjis];
     }

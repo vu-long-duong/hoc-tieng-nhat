@@ -32,7 +32,7 @@ let activeDokkaiIdx = 0;
 let activeChoukaiIdx = 0;
 
 // Current Context for AI Sensei
-let currentSenseiContext = "Đang ở Trạm Chiến Dịch 46 Ngày JLPT N3";
+let currentSenseiContext = "Đang ở Trung Tâm Ôn Tập JLPT N3";
 
 document.addEventListener('DOMContentLoaded', () => {
     initHubTheme();
@@ -157,15 +157,17 @@ function addXP(amount) {
 // 2. DASHBOARD: COUNTDOWN, QUESTS, MASTERY & SRS
 // ==========================================
 function renderCountdownAndStats() {
-    const examDate = new Date('2026-12-06T08:00:00');
-    const now = new Date();
-    const diffDays = Math.max(0, Math.ceil((examDate - now) / (1000 * 60 * 60 * 24)));
-    document.getElementById('days-left-num').textContent = diffDays;
+    const daysEl = document.getElementById('days-left-num');
+    if (daysEl) {
+        daysEl.textContent = '';
+    }
 
-    document.getElementById('streak-count').textContent = `${campaignStats.streak} ngày`;
-    document.getElementById('xp-count').textContent = `${campaignStats.xp} XP`;
+    const streakEl = document.getElementById('streak-count');
+    if (streakEl) streakEl.textContent = `${campaignStats.streak} ngày`;
+    const xpEl = document.getElementById('xp-count');
+    if (xpEl) xpEl.textContent = `${campaignStats.xp} XP`;
 
-    // Calculate Estimated JLPT Score (Base 75 for someone who already studied N3 + up to 105 from mastery)
+    // Honest overall mastery percentage (0%..100%, no fake inflated base score)
     const gMastered = GRAMMAR_N3_DATA.filter(g => gProgress[g.id] === 'mastered').length;
     const gRatio = gMastered / Math.max(1, GRAMMAR_N3_DATA.length);
 
@@ -183,9 +185,9 @@ function renderCountdownAndStats() {
     } catch (e) {}
     const kRatio = kMastered / Math.max(1, typeof KANJI_DATA !== 'undefined' ? KANJI_DATA.length : 1000);
 
-    const dojoAcc = campaignStats.dojoTotal > 0 ? (campaignStats.dojoCorrect / campaignStats.dojoTotal) : 0.5;
-    const est = Math.min(180, Math.round(78 + (gRatio * 35) + (vRatio * 25) + (kRatio * 20) + (dojoAcc * 22)));
-    document.getElementById('est-score').textContent = `${est} / 180`;
+    const overallPct = Math.round(((gRatio * 0.4) + (vRatio * 0.35) + (kRatio * 0.25)) * 100);
+    const estEl = document.getElementById('est-score');
+    if (estEl) estEl.textContent = `${overallPct}%`;
 }
 
 const QUEST_DEFINITIONS = [
@@ -196,10 +198,12 @@ const QUEST_DEFINITIONS = [
 ];
 
 function renderDailyQuests() {
-    const today = getTodayStr();
-    document.getElementById('today-date-label').textContent = `Ngày ${today}`;
-    const todayState = campaignStats.dailyQuests[today] || {};
     const container = document.getElementById('daily-quest-list');
+    if (!container) return;
+    const today = getTodayStr();
+    const dateLbl = document.getElementById('today-date-label');
+    if (dateLbl) dateLbl.textContent = `Ngày ${today}`;
+    const todayState = campaignStats.dailyQuests[today] || {};
     container.innerHTML = '';
 
     QUEST_DEFINITIONS.forEach(q => {
@@ -843,27 +847,59 @@ function setupDokkaiAndChoukai() {
 
     renderDokkaiPassage();
 
-    // Choukai Events
+    // Choukai Events (31 drills with filter, shuffle, contraction tag & SRS sync)
+    window._choukaiFiltered = [...CHOUKAI_DRILLS_DATA];
+    const applyChoukaiFilter = () => {
+        const f = document.getElementById('choukai-filter-select')?.value || 'all';
+        window._choukaiFiltered = CHOUKAI_DRILLS_DATA.filter(c => {
+            if (f === 'all') return true;
+            if (f === 'm5') return /Mondai 5/i.test(c.mondai || '');
+            if (f === 'm4') return /Mondai 4/i.test(c.mondai || '');
+            if (f === '2023_12') return c.exam_tag === 'T12/2023';
+            if (f === '2026_07') return c.exam_tag === 'T7/2026';
+            if (f === 'trap') return !!(c.contraction_tag && c.contraction_tag.trim());
+            return true;
+        });
+        if (window._choukaiFiltered.length === 0) window._choukaiFiltered = [...CHOUKAI_DRILLS_DATA];
+        activeChoukaiIdx = 0;
+        renderChoukaiDrill();
+    };
+    const chFilterEl = document.getElementById('choukai-filter-select');
+    if (chFilterEl) chFilterEl.addEventListener('change', applyChoukaiFilter);
+    const chRandBtn = document.getElementById('choukai-random-btn');
+    if (chRandBtn) chRandBtn.addEventListener('click', () => {
+        const pool = window._choukaiFiltered || CHOUKAI_DRILLS_DATA;
+        if (pool.length <= 1) return;
+        let next = activeChoukaiIdx;
+        while (next === activeChoukaiIdx) next = Math.floor(Math.random() * pool.length);
+        activeChoukaiIdx = next;
+        renderChoukaiDrill();
+    });
     document.getElementById('choukai-play-normal').addEventListener('click', () => {
-        speakJapanese(CHOUKAI_DRILLS_DATA[activeChoukaiIdx].audio_text, 1.0);
+        const pool = window._choukaiFiltered || CHOUKAI_DRILLS_DATA;
+        speakJapanese(pool[activeChoukaiIdx].audio_text, 1.0);
     });
     document.getElementById('choukai-play-slow').addEventListener('click', () => {
-        speakJapanese(CHOUKAI_DRILLS_DATA[activeChoukaiIdx].audio_text, 0.8);
+        const pool = window._choukaiFiltered || CHOUKAI_DRILLS_DATA;
+        speakJapanese(pool[activeChoukaiIdx].audio_text, 0.8);
     });
     document.getElementById('choukai-toggle-script').addEventListener('click', () => {
         const sb = document.getElementById('choukai-script-box');
         sb.style.display = sb.style.display === 'none' ? 'block' : 'none';
     });
     document.getElementById('choukai-prev-btn').addEventListener('click', () => {
-        activeChoukaiIdx = (activeChoukaiIdx - 1 + CHOUKAI_DRILLS_DATA.length) % CHOUKAI_DRILLS_DATA.length;
+        const pool = window._choukaiFiltered || CHOUKAI_DRILLS_DATA;
+        activeChoukaiIdx = (activeChoukaiIdx - 1 + pool.length) % pool.length;
         renderChoukaiDrill();
     });
     document.getElementById('choukai-next-btn').addEventListener('click', () => {
-        activeChoukaiIdx = (activeChoukaiIdx + 1) % CHOUKAI_DRILLS_DATA.length;
+        const pool = window._choukaiFiltered || CHOUKAI_DRILLS_DATA;
+        activeChoukaiIdx = (activeChoukaiIdx + 1) % pool.length;
         renderChoukaiDrill();
     });
 
     renderChoukaiDrill();
+    renderContractionDecoder();
 }
 
 function renderDokkaiPassage() {
@@ -918,16 +954,24 @@ function renderDokkaiPassage() {
 }
 
 function renderChoukaiDrill() {
-    const c = CHOUKAI_DRILLS_DATA[activeChoukaiIdx];
-    document.getElementById('choukai-idx-lbl').textContent = `${activeChoukaiIdx + 1}/${CHOUKAI_DRILLS_DATA.length}`;
+    const pool = (window._choukaiFiltered && window._choukaiFiltered.length) ? window._choukaiFiltered : CHOUKAI_DRILLS_DATA;
+    if (activeChoukaiIdx >= pool.length) activeChoukaiIdx = 0;
+    const c = pool[activeChoukaiIdx];
+    document.getElementById('choukai-idx-lbl').textContent = `${activeChoukaiIdx + 1}/${pool.length}`;
     document.getElementById('choukai-situation').textContent = `${c.mondai}: ${c.situation}`;
     const sb = document.getElementById('choukai-script-box');
     sb.textContent = `「${c.audio_text}」`;
     sb.style.display = 'none';
+    const trapEl = document.getElementById('choukai-trap-tag');
+    if (trapEl) {
+        trapEl.textContent = c.contraction_tag ? `⚠️ Dấu hiệu / Bẫy: ${c.contraction_tag}` : '';
+        trapEl.style.display = 'none';
+    }
     document.getElementById('choukai-feedback-box').style.display = 'none';
 
     const list = document.getElementById('choukai-options-list');
     list.innerHTML = '';
+    let answered = false;
     c.options.forEach((opt, i) => {
         const btn = document.createElement('button');
         btn.className = 'quiz-option-btn';
@@ -939,17 +983,64 @@ function renderChoukaiDrill() {
             const fb = document.getElementById('choukai-feedback-box');
             fb.style.display = 'block';
             sb.style.display = 'block';
+            if (trapEl && c.contraction_tag) trapEl.style.display = 'block';
             if (i === c.answer) {
                 btn.classList.add('correct');
-                addXP(20);
+                if (!answered) addXP(20);
+                fb.style.background = 'var(--hub-ok-bg)';
+                fb.style.borderColor = 'var(--hub-ok-border)';
                 fb.innerHTML = `<strong style="color: var(--hub-ok-text);">✅ Phản xạ chuẩn (+20 XP)!</strong> ${c.explanation}`;
             } else {
                 btn.classList.add('wrong');
-                fb.innerHTML = `<strong style="color: var(--hub-danger-text);">❌ Chưa tự nhiên!</strong> ${c.explanation}`;
+                fb.style.background = 'var(--hub-danger-bg)';
+                fb.style.borderColor = 'var(--hub-danger-border)';
+                fb.innerHTML = `<strong style="color: var(--hub-danger-text);">❌ Chưa tự nhiên! Đáp án đúng là ${c.answer + 1}.</strong> ${c.explanation}`;
+                if (!answered && typeof addSrsMistake === 'function') {
+                    addSrsMistake('Nghe M4–M5', `${c.audio_text}`, `Đáp án đúng: ${c.options[c.answer]} — ${c.contraction_tag || c.mondai}`);
+                }
             }
+            answered = true;
         });
         list.appendChild(btn);
     });
+}
+
+const SPOKEN_CONTRACTIONS_N3 = [
+    { formal: '〜ている', spoken: '〜てる', meaning: 'đang / trạng thái', ex: 'もう始まってるよ (đã bắt đầu rồi đấy)' },
+    { formal: '〜ておく', spoken: '〜とく / 〜どく', meaning: 'làm sẵn trước', ex: '直しときました / 入れとくね (sửa/cất sẵn rồi)' },
+    { formal: '〜てしまう', spoken: '〜ちゃう / 〜じゃう', meaning: 'lỡ mất / làm xong', ex: '忘れちゃった / 飲んじゃった (lỡ quên/uống hết)' },
+    { formal: '〜なければ', spoken: '〜なきゃ / 〜なくちゃ', meaning: 'phải làm...', ex: '早く行かなきゃ (phải đi nhanh mới được)' },
+    { formal: '〜ていく', spoken: '〜てく', meaning: 'mang đi / dần dần', ex: '明日、学校に持ってくね (mai tớ mang đến trường nhé)' },
+    { formal: '〜のです / のだ', spoken: '〜んです / 〜んだ', meaning: 'giải thích / nhấn mạnh', ex: '実は風邪をひいたんです (thật ra tôi bị cảm)' },
+    { formal: '〜という / 〜と', spoken: '〜って', meaning: 'nghe nói / tên là / trích dẫn', ex: 'もうすぐ引っ越すって言ってたよ (bảo sắp chuyển nhà)' },
+    { formal: '〜てはいけない', spoken: '〜ちゃだめ / 〜じゃだめ', meaning: 'không được phép', ex: 'ここに置いちゃだめだよ (không được để ở đây)' },
+    { formal: '〜ではない', spoken: '〜じゃない', meaning: 'không phải / chẳng phải sao', ex: 'それでいいんじゃない？ (thế là ổn rồi còn gì?)' },
+    { formal: '〜ては', spoken: '〜ちゃ / 〜じゃ', meaning: 'nếu cứ làm thế thì...', ex: 'そんなに食べちゃ太るよ (ăn thế thì béo đấy)' },
+    { formal: '〜かもしれない', spoken: '〜かも', meaning: 'có lẽ là...', ex: 'ちょっと遅れるかも (có lẽ sẽ trễ chút đấy)' },
+    { formal: '〜なければいけない', spoken: '〜ないと', meaning: 'phải... mới được', ex: 'そろそろ帰らないと (sắp phải về rồi)' },
+    { formal: '〜ところ', spoken: '〜とこ', meaning: 'đúng lúc / chỗ...', ex: '今、出たところ→今出たとこ (vừa mới ra khỏi nhà)' },
+    { formal: '〜てあげる / くれる', spoken: '〜てやる / くれない？', meaning: 'làm giúp (thân mật)', ex: 'ちょっと手伝ってくれない？ (giúp tớ chút được không?)' }
+];
+
+function renderContractionDecoder() {
+    const grid = document.getElementById('contraction-decoder-grid');
+    if (!grid) return;
+    grid.innerHTML = SPOKEN_CONTRACTIONS_N3.map((item, idx) => `
+        <div style="padding: 11px 13px; border-radius: 11px; background: var(--hub-surface-2); border: 1px solid var(--hub-border); display: flex; flex-direction: column; gap: 5px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                <span style="font-size: 13.5px; font-weight: 800; color: var(--hub-text);">
+                    <span style="color: var(--hub-text-sub); font-weight: 600;">${item.formal}</span>
+                    <span style="color: var(--primary); margin: 0 4px;">➜</span>
+                    <span style="color: #ec4899;">${item.spoken}</span>
+                </span>
+                <button type="button" class="btn-pill" style="padding: 3px 8px; font-size: 11.5px;" onclick="speakJapanese(SPOKEN_CONTRACTIONS_N3[${idx}].ex.split('(')[0].trim(), 1.0)" title="Nghe phát âm tốc độ chuẩn">
+                    <i class="fa-solid fa-volume-high"></i> Nghe
+                </button>
+            </div>
+            <div style="font-size: 12px; color: var(--hub-ok-text); font-weight: 600;">${item.meaning}</div>
+            <div style="font-size: 12.5px; color: var(--hub-text-body); line-height: 1.45;">${item.ex}</div>
+        </div>
+    `).join('');
 }
 
 // ==========================================
@@ -1188,7 +1279,7 @@ async function handleSenseiSend() {
 
     appendSenseiMessage('sensei', '⏳ Sensei đang phân tích...');
     try {
-        const sysPrompt = `Bạn là Sensei luyện thi JLPT N3 tận tâm, súc tích. Học viên đã học hết N3 nhưng còn lỗ hổng và sẽ thi vào 06/12/2026. Ngữ cảnh hiện tại trên màn hình: ${currentSenseiContext}. Hãy giải thích ngắn gọn, dễ hiểu, chỉ rõ cấu trúc nối, so sánh các ngữ pháp N3 dễ nhầm, và cuối câu đặt 1 câu hỏi nhỏ để học viên phản xạ.`;
+        const sysPrompt = `Bạn là Sensei luyện thi JLPT N3 tận tâm, súc tích và thẳng thắn. Học viên đang ôn tập củng cố gốc N4–N3 và luyện đề JLPT N3. Ngữ cảnh hiện tại trên màn hình: ${currentSenseiContext}. Hãy giải thích ngắn gọn, dễ hiểu, chỉ rõ cấu trúc nối, so sánh các ngữ pháp N3 dễ nhầm, và cuối câu đặt 1 câu hỏi nhỏ để học viên phản xạ.`;
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1221,7 +1312,7 @@ function buildAntigravityReport() {
     const gHole = GRAMMAR_N3_DATA.filter(g => gProgress[g.id] === 'learning').length;
     const topMistakes = srsMistakes.slice(0, 8).map((m, i) => `${i + 1}. [${m.type}] ${m.title} (${m.detail})`).join('\n');
 
-    return `📊 BÁO CÁO TIẾN ĐỘ CHIẾN DỊCH N3 (${getTodayStr()})
+    return `📊 BÁO CÁO TIẾN ĐỘ ÔN TẬP N3 (${getTodayStr()})
 - Chuỗi học: ${campaignStats.streak} ngày | Kinh nghiệm: ${campaignStats.xp} XP
 - Ngữ pháp N3: Đã chắc ${gMas}/${GRAMMAR_N3_DATA.length} | Đang đánh dấu lỗ hổng: ${gHole}
 - Tỷ lệ đúng Phòng Luyện Đề ★ & Bẫy: ${campaignStats.dojoCorrect}/${campaignStats.dojoTotal} câu

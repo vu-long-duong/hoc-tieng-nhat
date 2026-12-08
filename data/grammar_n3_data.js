@@ -1723,6 +1723,396 @@ const DOKKAI_PASSAGES_DATA = [
 
 const CHOUKAI_DRILLS_DATA = [
   {
+    "id": "choukai_2312_m4_1",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 4 (Phát ngôn — T12/2023)",
+    "situation": "Trong buổi họp lớp cấp 3 sau khi tốt nghiệp, bạn gặp lại thầy/cô giáo sau một thời gian dài. Bạn sẽ nói gì?",
+    "audio_text": "高校のクラス会で、卒業後、久しぶりに先生に会いました。何と言いますか。",
+    "options": [
+      "会えるのを楽しみにしています。",
+      "ご無沙汰しております。",
+      "初めてお目にかかります。"
+    ],
+    "answer": 1,
+    "contraction_tag": "Kính ngữ",
+    "explanation": "Đề: 'Trong buổi họp lớp cấp 3, sau khi tốt nghiệp lâu rồi mới gặp lại thầy/cô. Bạn nói gì?' → Đáp án 2: 'ご無沙汰しております。' (Lâu rồi em chưa hỏi thăm thầy/cô, lâu ngày mới gặp lại ạ) là mẫu kính ngữ chuẩn khi gặp lại người trên sau thời gian dài. Bẫy: (1) 'Em đang mong được gặp' dùng trước khi gặp; (3) 'Lần đầu được gặp' sai vì đã học cấp 3 cùng thầy/cô rồi."
+  },
+  {
+    "id": "choukai_2312_m4_2",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 4 (Phát ngôn — T12/2023)",
+    "situation": "Bạn của bạn chuẩn bị rời khỏi lớp học. Trên ghế vẫn còn áo khoác của bạn ấy. Bạn sẽ nói gì?",
+    "audio_text": "友達が教室を出るところです。椅子に友達の上着があります。何と言いますか。",
+    "options": [
+      "上着、置いていったら?",
+      "上着、取ってくれる?",
+      "上着、忘れてるよ。"
+    ],
+    "answer": 2,
+    "contraction_tag": "Khẩu ngữ: 〜てる",
+    "explanation": "Đề: 'Bạn sắp ra khỏi lớp. Trên ghế có áo khoác của bạn. Bạn nói gì?' → Đáp án 3: '上着、忘れてるよ。' (Cậu quên áo khoác kìa!). Khẩu ngữ: 忘れてる = 忘れている (đang bỏ quên). Bẫy: (1) 'Để áo lại đi?' ngược ý muốn nhắc bạn cầm theo; (2) 'Lấy hộ tớ cái áo được không?' sai đối tượng vì đó là áo của bạn."
+  },
+  {
+    "id": "choukai_2312_m4_3",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 4 (Phát ngôn — T12/2023)",
+    "situation": "Gót giày của bạn bị bung ra mất rồi. Bạn muốn nhờ nhân viên cửa hàng sửa giúp. Bạn sẽ nói gì?",
+    "audio_text": "靴のかかとが取れてしまいました。店の人に修理してもらいたいです。何と言いますか。",
+    "options": [
+      "あの、この靴、直して欲しいんですが。",
+      "あの、この靴、修理しましょうか。",
+      "あの、この靴、いただけますか。"
+    ],
+    "answer": 0,
+    "contraction_tag": "Khẩu ngữ: 〜んですが",
+    "explanation": "Đề: 'Gót giày bị rơi ra rồi. Bạn muốn nhờ nhân viên sửa giúp. Bạn nói gì?' → Đáp án 1: 'あの、この靴、直して欲しいんですが。' (Xin lỗi, tôi muốn nhờ sửa đôi giày này ạ). Đuôi 〜んですが bỏ lửng là cách mở lời nhờ vả tự nhiên, lịch sự. Bẫy: (2) 'Tôi sửa giúp anh/chị nhé?' là lời của người làm giúp (bẫy vai vế 〜ましょうか); (3) 'Cho tôi lấy đôi này được không?' dùng khi mua/nhận hàng."
+  },
+  {
+    "id": "choukai_2312_m4_4",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 4 (Phát ngôn — T12/2023)",
+    "situation": "Bạn đang học gấp giấy origami từ một người bạn. Bạn muốn hỏi xem cách gấp đến bước này đã đúng chưa. Bạn sẽ nói gì?",
+    "audio_text": "友達から折り紙を習っています。ここまでの折り方が正しいかどうか聞きたいです。何と言いますか。",
+    "options": [
+      "ちょっと折ってみて。",
+      "折り紙、ある?",
+      "これでいい?"
+    ],
+    "answer": 2,
+    "contraction_tag": "",
+    "explanation": "Đề: 'Đang học gấp giấy từ bạn. Muốn hỏi cách gấp tới đây đúng chưa. Bạn nói gì?' → Đáp án 3: 'これでいい?' (Gấp thế này được chưa?), câu hỏi ngắn gọn, tự nhiên giữa bạn bè để xác nhận bước làm hiện tại. Bẫy: (1) 'Cậu gấp thử xem' sai vai người thực hiện; (2) 'Có giấy gấp không?' lệch mục đích hỏi."
+  },
+  {
+    "id": "choukai_2312_m5_1",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe câu nói sau của bạn học và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "あれ、ジョンさん、帰るの?次の授業に出ないの?",
+    "options": [
+      "今日は病院にいかなくちゃいけなくて。",
+      "え、次の授業、なくなったの?",
+      "どうして出ないの?"
+    ],
+    "answer": 0,
+    "contraction_tag": "Khẩu ngữ: 〜なくちゃ",
+    "explanation": "Câu hỏi: 'Ủa, anh John về à? Không học tiết tiếp theo sao?' → Đáp án 1: '今日は病院にいかなくちゃいけなくて。' (Hôm nay tôi phải đi bệnh viện nên...). Khẩu ngữ: 〜なくちゃいけない = 〜なくてはいけない (phải làm gì), kết thúc bằng 〜て bỏ lửng để nêu lý do. Bẫy: (2) tự nhiên hỏi lại tiết sau bị hủy à là vô lý; (3) hỏi ngược 'sao không học?' sai người."
+  },
+  {
+    "id": "choukai_2312_m5_2",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe nhận xét sau của bạn (người mượn sách) và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "和田さん、この間貸してくれた経済の本、ちっともわからなかったよ。",
+    "options": [
+      "そんなに難しかった?",
+      "ちょっとはわかったんだね。",
+      "読みやすかったなら、良かった。"
+    ],
+    "answer": 0,
+    "contraction_tag": "Bẫy phó từ: ちっとも〜ない",
+    "explanation": "Câu nói: 'Wada này, cuốn sách kinh tế cậu cho mượn hôm nọ tớ chẳng hiểu chút nào cả.' → Đáp án 1: 'そんなに難しかった?' (Khó đến thế cơ à?). Bẫy kinh điển: (2) 'Cậu cũng hiểu được một chút nhỉ' đánh lừa người nghe nhầm âm ちっとも (hoàn toàn không) với ちょっとは (một chút); (3) 'Nếu dễ đọc thì tốt rồi' trái ngược hoàn toàn."
+  },
+  {
+    "id": "choukai_2312_m5_3",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe thông báo sau của nhân viên tòa nhà/khách sạn và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "お客様、申し訳ありませんが、ロビーでの飲食はご遠慮ください。",
+    "options": [
+      "じゃ、ロビーでいただきます。",
+      "え、遠慮してませんよ。",
+      "あ、ここで食べちゃいけないんですね。"
+    ],
+    "answer": 2,
+    "contraction_tag": "Cấm đoán lịch sự & 〜ちゃ",
+    "explanation": "Câu nói: 'Thưa quý khách, rất xin lỗi nhưng xin vui lòng không ăn uống ở sảnh ạ.' (ご遠慮ください = cách nói lịch sự để từ chối/cấm). → Đáp án 3: 'あ、ここで食べちゃいけないんですね。' (À, ở đây không được ăn nhỉ). Khẩu ngữ: 〜ちゃ = 〜ては. Bẫy: (1) hiểu ngược thành được phép ăn ở sảnh; (2) dịch máy móc chữ 遠慮 thành 'tôi không ngại đâu'."
+  },
+  {
+    "id": "choukai_2312_m5_4",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Bạn đóng vai trưởng phòng, nghe nhân viên xin phép về sớm và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "課長、先週お伝えしましたが、今日はこれで早退させていただきます。",
+    "options": [
+      "あ、早退はしないんですね。",
+      "すみません、お先に失礼します。",
+      "あ、はい。お疲れ様でした。"
+    ],
+    "answer": 2,
+    "contraction_tag": "Kính ngữ & Bẫy vai vế",
+    "explanation": "Câu nói: 'Trưởng phòng ơi, tuần trước em đã báo rồi, hôm nay em xin phép về sớm tại đây ạ.' → Đáp án 3: 'あ、はい。お疲れ様でした。' (À, vâng. Vất vả cho em rồi). Bẫy vai vế: (2) 'Xin lỗi tôi về trước đây' là câu của chính người đi về, không phải lời đáp của trưởng phòng; (1) hiểu ngược thành không về sớm."
+  },
+  {
+    "id": "choukai_2312_m5_5",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe lời gợi ý sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "リナさん、今度のスピーチ大会に応募してみてはどうですか。",
+    "options": [
+      "すごく緊張しました。",
+      "ぜひチャレンジしたいです。",
+      "応募してみたんですね。"
+    ],
+    "answer": 1,
+    "contraction_tag": "",
+    "explanation": "Câu nói: 'Rina này, cuộc thi hùng biện lần tới cô thử đăng ký tham gia xem sao?' → Đáp án 2: 'ぜひチャレンジしたいです。' (Tôi rất muốn thử sức ạ). Bẫy: (1) dùng thì quá khứ 'tôi đã rất hồi hộp' khi còn chưa đăng ký; (3) 'Anh đã thử đăng ký rồi nhỉ' sai đối tượng."
+  },
+  {
+    "id": "choukai_2312_m5_6",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Bạn là khách hàng, nghe nhân viên cửa hàng nói câu sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "お客様、そちらのスーツ、他の色もございますが、ご覧になりますか?",
+    "options": [
+      "他の色のは、まだ見ていません。",
+      "あ、見せていただけますか。",
+      "それは、いつ届くんですか?"
+    ],
+    "answer": 1,
+    "contraction_tag": "Kính ngữ",
+    "explanation": "Câu nói: 'Thưa quý khách, bộ vest đó có cả màu khác nữa ạ, quý khách có muốn xem không?' (ご覧になる = tôn kính ngữ của 見る). → Đáp án 2: 'あ、見せていただけますか。' (À, anh/chị cho tôi xem được không ạ?). Bẫy: (1) chỉ trả lời 'tôi chưa xem màu khác', không đáp ứng lời mời xem hàng; (3) hỏi 'bao giờ giao tới' lạc đề."
+  },
+  {
+    "id": "choukai_2312_m5_7",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe lời nhờ vả sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "野田さん、明日の歓迎会、開会の挨拶をしてもらえないでしょうか。",
+    "options": [
+      "挨拶をしなくてよくなったんですね。",
+      "挨拶、してくれるんですか。",
+      "大勢の前で話すの、苦手なんです。すみません。"
+    ],
+    "answer": 2,
+    "contraction_tag": "Từ chối khéo & 〜んです",
+    "explanation": "Câu nói: 'Anh Noda ơi, buổi tiệc chào mừng ngày mai nhờ anh phát biểu khai mạc giúp có được không ạ?' → Đáp án 3: '大勢の前で話すの、苦手なんです。すみません。' (Tôi kém khoản nói trước đám đông lắm. Xin lỗi nhé) — mẫu từ chối khéo chuẩn Nhật: nêu lý do bằng 〜んです rồi xin lỗi. Bẫy: (1) hiểu nhầm thành 'không cần phát biểu nữa'; (2) 'Cậu sẽ phát biểu hộ tớ à?' ngược chiều nhờ vả."
+  },
+  {
+    "id": "choukai_2312_m5_8",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe câu nói sau khi hai người đang trên đường tới lữ quán và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "雷が鳴ってるね。旅館につくまで、雨が降らなければいいけど。",
+    "options": [
+      "あ、降ってきたんだね。",
+      "急いだほうがよさそうだね。",
+      "え、降ったほうがいいの?"
+    ],
+    "answer": 1,
+    "contraction_tag": "Khẩu ngữ: 〜てる",
+    "explanation": "Câu nói: 'Sấm đang kêu rồi nhỉ (鳴ってる = 鳴っている). Mong là trước khi tới lữ quán trời đừng mưa.' → Đáp án 2: '急いだほうがよさそうだね。' (Có vẻ nên đi nhanh hơn chút nhỉ). Bẫy: (1) 'À mưa rồi nhỉ' sai thực tế vì người nói mới mong trời *đừng* mưa; (3) nghe nhầm 降らなければいい thành 'mưa thì tốt hơn à?'."
+  },
+  {
+    "id": "choukai_2312_m5_9",
+    "exam_tag": "T12/2023",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T12/2023)",
+    "situation": "Nghe cấp trên/đồng nghiệp nói câu sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "工事が遅れていること、部長にも報告しないといけないね。",
+    "options": [
+      "では、私から連絡しておきます。",
+      "報告してはいけないんですね。",
+      "部長から聞いたんですか。"
+    ],
+    "answer": 0,
+    "contraction_tag": "Bẫy ngữ pháp: 〜ないといけない",
+    "explanation": "Câu nói: 'Việc công trình bị trễ, mình cũng phải báo cáo cho trưởng phòng nữa nhỉ.' → Đáp án 1: 'では、私から連絡しておきます。' (Vậy để tôi chủ động liên hệ trước cho trưởng phòng nhé — 〜ておく: làm sẵn/trước). Bẫy: (2) bẫy đánh lừa 〜ないといけない (phải làm) thành 〜てはいけない (cấm làm); (3) 'Anh nghe từ trưởng phòng à?' ngược chiều thông tin."
+  },
+  {
+    "id": "choukai_2607_m4_1",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 4 (Phát ngôn — T7/2026)",
+    "situation": "Bạn đang ở phòng máy tính trường đại học. Túi của bạn bè để dưới đất chắn lối khiến bạn không đi qua được. Bạn sẽ nói gì?",
+    "audio_text": "大学のパソコンルームです。友達のカバンが置いてあって通れません。何と言いますか?",
+    "options": [
+      "そこ、通らないで",
+      "あ、ちょっとカバンどけてくれる?",
+      "ね、カバン置いたらどう?"
+    ],
+    "answer": 1,
+    "contraction_tag": "Khẩu ngữ: 〜てくれる",
+    "explanation": "Đề: 'Ở phòng máy tính đại học. Có túi của bạn đặt đó nên không đi qua được. Bạn nói gì?' → Đáp án 2: 'あ、ちょっとカバンどけてくれる?' (À, cậu dịch cái túi ra một chút giúp tớ được không? — どける = dẹp/dịch vật cản ra chỗ khác). Bẫy: (1) 'Đừng đi qua đó' sai người; (3) 'Cậu đặt túi xuống đi' vô lý vì túi đã đặt sẵn."
+  },
+  {
+    "id": "choukai_2607_m4_2",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 4 (Phát ngôn — T7/2026)",
+    "situation": "Khách hàng chuẩn bị ra về. Bạn muốn hỏi xem khách có cần gọi taxi không. Bạn sẽ nói gì?",
+    "audio_text": "お客様が帰ります。タクシーが必要かどうか聞きたいです。何と言いますか?",
+    "options": [
+      "タクシーで伺ってもよろしいですか?",
+      "タクシーをお願いできますか?",
+      "タクシーをお呼びしましょうか?"
+    ],
+    "answer": 2,
+    "contraction_tag": "Kính ngữ",
+    "explanation": "Đề: 'Khách hàng sắp về. Muốn hỏi có cần taxi không. Bạn nói gì?' → Đáp án 3: 'タクシーをお呼びしましょうか?' (Tôi gọi taxi giúp quý khách nhé? — お〜しましょうか: đề nghị làm giúp cho khách). Bẫy: (1) dùng khiêm nhường ngữ 伺う ('Tôi đi taxi tới chỗ quý khách được không?'); (2) nhờ khách gọi taxi cho mình — sai vai vế."
+  },
+  {
+    "id": "choukai_2607_m4_3",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 4 (Phát ngôn — T7/2026)",
+    "situation": "Có vẻ bạn của bạn bị mệt/không khỏe trong người. Bạn sẽ nói gì với bạn ấy?",
+    "audio_text": "友達の具合が悪くなったようです。友達に何と言いますか?",
+    "options": [
+      "少し休んだ方がいいんじゃない?",
+      "もうちょっと休んでほしい?",
+      "ちょっと体の調子が悪いらしいよ"
+    ],
+    "answer": 0,
+    "contraction_tag": "Khẩu ngữ: 〜んじゃない",
+    "explanation": "Đề: 'Hình như bạn bị mệt. Bạn nói gì với bạn đó?' → Đáp án 1: '少し休んだ方がいいんじゃない?' (Cậu nghỉ một chút chẳng phải tốt hơn sao? — 〜んじゃない là khẩu ngữ của 〜のではないか, dùng khuyên nhủ nhẹ nhàng). Bẫy: (2) 'Cậu muốn tớ nghỉ thêm chút à?' sai chủ thể; (3) 〜らしいよ dùng để kể tin nghe đồn về người khác, không nói thẳng với chính bạn đó."
+  },
+  {
+    "id": "choukai_2607_m4_4",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 4 (Phát ngôn — T7/2026)",
+    "situation": "Trên máy bay, có người khác đang ngồi vào chỗ mà bạn đã đặt trước. Bạn sẽ nói gì?",
+    "audio_text": "飛行機で自分が予約した席に他の人が座っています。何と言いますか?",
+    "options": [
+      "あの、席空いていますか?",
+      "あの、席間違えていらっしゃいませんか?",
+      "あの、どちらに座りますか?"
+    ],
+    "answer": 1,
+    "contraction_tag": "Kính ngữ & Nhắc khéo",
+    "explanation": "Đề: 'Trên máy bay, có người khác đang ngồi ở ghế mình đặt. Bạn nói gì?' → Đáp án 2: 'あの、席間違えていらっしゃいませんか?' (Xin lỗi, anh/chị có ngồi nhầm ghế không ạ? — tôn kính ngữ 〜ていらっしゃる + phủ định 〜ませんか để nhắc khéo lịch sự). Bẫy: (1) 'Ghế còn trống không?' dùng khi tìm chỗ trống tự do; (3) 'Anh/chị ngồi ở đâu?' không tự nhiên khi họ đã ngồi sẵn."
+  },
+  {
+    "id": "choukai_2607_m5_1",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe câu hỏi xác nhận của bạn học và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "漢字の授業って昨日は宿題出なかったよね?",
+    "options": [
+      "え?出たよ",
+      "難しくなかったけど",
+      "宿題、もう出したんだね"
+    ],
+    "answer": 0,
+    "contraction_tag": "Khẩu ngữ: 〜って",
+    "explanation": "Câu hỏi: 'Tiết Kanji hôm qua không có bài tập về nhà đúng không?' (〜って = khẩu ngữ của 〜というのは). → Đáp án 1: 'え?出たよ' (Ơ? Có giao bài tập đấy). Bẫy: (2) 'Không khó đâu' lệch trọng tâm hỏi có hay không; (3) bẫy cụm 宿題が出る (được giao bài) vs 宿題を出す (nộp bài)."
+  },
+  {
+    "id": "choukai_2607_m5_2",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe câu hỏi tiến độ công việc sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "森田さん、会議の資料、あとどれくらいでできそうですか?",
+    "options": [
+      "はい、たぶんできると思います",
+      "分かりました。急がなくていいんですね",
+      "まだもう少しかかりそうです"
+    ],
+    "answer": 2,
+    "contraction_tag": "",
+    "explanation": "Câu hỏi: 'Anh/chị Morita ơi, tài liệu cuộc họp khoảng bao lâu nữa thì xong ạ?' → Đáp án 3: 'まだもう少しかかりそうです' (Chắc vẫn còn mất thêm một chút thời gian nữa ạ). Bẫy: (1) trả lời nhầm sang 'chắc làm được' (bẫy từ できる); (2) tự suy diễn 'không cần vội đúng không'."
+  },
+  {
+    "id": "choukai_2607_m5_3",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Bạn là tiền bối (senpai), nghe đàn em báo tin vui sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "先輩、私、試験に受かって留学できることになりました。",
+    "options": [
+      "留学、楽しかった?",
+      "そうなんだ。いつから行くの?",
+      "え?受かったのに行かないの?"
+    ],
+    "answer": 1,
+    "contraction_tag": "Khẩu ngữ: そうなんだ",
+    "explanation": "Câu nói: 'Tiền bối ơi, em đỗ kỳ thi nên được đi du học rồi ạ.' → Đáp án 2: 'そうなんだ。いつから行くの?' (Thế à. Bao giờ em đi?). Khẩu ngữ: そうなんだ = そうなのだ. Bẫy: (1) dùng thì quá khứ 'vui không?' khi đàn em còn chưa đi; (3) nghe nhầm thành 'đỗ rồi mà không đi à?'."
+  },
+  {
+    "id": "choukai_2607_m5_4",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe câu hỏi thăm sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "山本さん、映画はよくご覧になりますか?",
+    "options": [
+      "いいですね、見に行きましょう",
+      "まだ見てないです",
+      "たまに見ますよ"
+    ],
+    "answer": 2,
+    "contraction_tag": "Kính ngữ: ご覧になる",
+    "explanation": "Câu hỏi: 'Anh/chị Yamamoto có hay xem phim không ạ?' (ご覧になる = tôn kính ngữ của 見る). → Đáp án 3: 'たまに見ますよ' (Thỉnh thoảng tôi cũng xem ạ) — trả lời đúng về tần suất cho từ よく. Bẫy: (1) tưởng là lời rủ đi xem; (2) 'Tôi vẫn chưa xem' chỉ dùng cho 1 bộ phim cụ thể."
+  },
+  {
+    "id": "choukai_2607_m5_5",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe lời than thở trước kỳ thi của bạn và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "明日、数学の試験があるんだ。数学、苦手なんだよな。",
+    "options": [
+      "数学の成績いいんだね",
+      "明日は自信があるんだね",
+      "試験、うまくいくといいね"
+    ],
+    "answer": 2,
+    "contraction_tag": "Khẩu ngữ: 〜んだ / 〜んだよな",
+    "explanation": "Câu nói: 'Ngày mai tớ có bài thi Toán đấy. Mà tớ kém môn Toán lắm cơ.' (苦手 = yếu/kém). → Đáp án 3: '試験、うまくいくといいね' (Chúc cậu thi tốt nhé). Bẫy: (1) 'Điểm Toán tốt nhỉ' và (2) 'Tự tin nhỉ' đều trái ngược hoàn toàn với 苦手."
+  },
+  {
+    "id": "choukai_2607_m5_6",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe bạn đề nghị mua giúp đồ uống và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "私、ちょっと飲み物買ってくるけど、お茶かなんかいる?",
+    "options": [
+      "お茶しかだめなんだね",
+      "あ、コーヒーお願いしていい?",
+      "どっちもいらないよ"
+    ],
+    "answer": 1,
+    "contraction_tag": "Khẩu ngữ: 〜かなんか",
+    "explanation": "Câu hỏi: 'Tớ ra mua đồ uống một chút, cậu có cần trà hay món gì không?' (〜かなんか = hoặc cái gì đó tương tự). → Đáp án 2: 'あ、コーヒーお願いしていい?' (À, nhờ cậu mua hộ tớ cà phê được không?). Bẫy: (1) 'Chỉ uống được trà thôi nhỉ' sai nghĩa; (3) 'Cả hai đều không cần' vô lý vì người nói không đưa ra 2 món cụ thể."
+  },
+  {
+    "id": "choukai_2607_m5_7",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe câu hỏi thông tin sau và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "加藤さん、みなと奨学金っていつまでに申し込めばいいか知ってる?",
+    "options": [
+      "その方がいいと思うよ",
+      "もう申し込んだよ",
+      "今月中だよ"
+    ],
+    "answer": 2,
+    "contraction_tag": "Khẩu ngữ: 〜って / 知ってる",
+    "explanation": "Câu hỏi: 'Kato này, học bổng Minato cậu có biết phải đăng ký trước khi nào không?' (〜って = khẩu ngữ của 〜というのは; 知ってる = 知っている). → Đáp án 3: '今月中だよ' (Hạn là trong tháng này đấy). Bẫy: (1) 'Làm thế tốt hơn' và (2) 'Tớ đăng ký rồi' đều không trả lời câu hỏi thời hạn いつまでに."
+  },
+  {
+    "id": "choukai_2607_m5_8",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe câu kể sau của bạn và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "週末、実家に帰ったら親に畑の仕事を手伝わされたよ。",
+    "options": [
+      "それは大変だったね",
+      "手伝ってくれてよかったね",
+      "手伝いたかったんだね"
+    ],
+    "answer": 0,
+    "contraction_tag": "Bẫy sai khiến bị động: 〜わされた",
+    "explanation": "Câu nói: 'Cuối tuần về quê, tớ bị bố mẹ bắt phụ làm việc ngoài ruộng đấy.' (手伝わされた = thể sai khiến bị động của 手伝う: bị bắt phải giúp, sắc thái mệt nhọc/miễn cưỡng). → Đáp án 1: 'それは大変だったね' (Thế thì vất vả quá nhỉ). Bẫy: (2) tưởng bố mẹ giúp cho mình; (3) tưởng là bản thân muốn giúp."
+  },
+  {
+    "id": "choukai_2607_m5_9",
+    "exam_tag": "T7/2026",
+    "mondai": "Mondai 5 (Phản xạ nhanh — T7/2026)",
+    "situation": "Nghe dặn dò sau của cấp trên và chọn lời đáp tự nhiên nhất trong 3 giây:",
+    "audio_text": "さっき頼んだ書類の整理、量が多いから一度にやらなくてもいいですよ。",
+    "options": [
+      "分かりました。少しずつやります",
+      "何度もやらなくていいんですね",
+      "整理、必要なくなったんですか?"
+    ],
+    "answer": 0,
+    "contraction_tag": "Bẫy phó từ: 一度に vs 何度も",
+    "explanation": "Câu nói: 'Việc sắp xếp tài liệu tôi nhờ lúc nãy, vì số lượng nhiều nên không cần làm hết một lúc đâu nhé.' → Đáp án 1: '分かりました。少しずつやります' (Vâng, tôi hiểu rồi. Tôi sẽ làm dần từng chút một ạ). Bẫy: (2) đánh lừa 一度に (cùng một lúc) thành 何度も (nhiều lần); (3) hiểu nhầm 'không cần làm hết một lúc' thành 'không cần làm nữa'."
+  },
+  {
     "id": "choukai_1",
     "mondai": "Mondai 5 (Phản xạ Tức thì)",
     "situation": "Bạn cùng phòng nói với bạn câu này. Bạn đáp lại thế nào trong 3 giây?",
@@ -1733,7 +2123,9 @@ const CHOUKAI_DRILLS_DATA = [
       "まだ見ていないからわからないよ。"
     ],
     "answer": 0,
-    "explanation": "『つけっぱなしだよ』 = 'Ơ kìa, tivi đang bật bỏ không kìa (chưa tắt kìa)!' -> Đáp lại tự nhiên nhất: 'Ừ, tớ tắt ngay đây' (うん、今すぐ消すね)."
+    "explanation": "『つけっぱなしだよ』 = 'Ơ kìa, tivi đang bật bỏ không kìa (chưa tắt kìa)!' -> Đáp lại tự nhiên nhất: 'Ừ, tớ tắt ngay đây' (うん、今すぐ消すね).",
+    "exam_tag": "Mẫu cơ bản",
+    "contraction_tag": ""
   },
   {
     "id": "choukai_2",
@@ -1746,7 +2138,9 @@ const CHOUKAI_DRILLS_DATA = [
       "うん、きのう終わったよ。"
     ],
     "answer": 1,
-    "explanation": "『何時からだっけ？』(Ngữ pháp số 73: Mấy giờ bắt đầu ấy nhỉ? - hỏi lại vì quên) -> Trả lời giờ: 'Tớ nhớ là từ 2 giờ chiều đấy'."
+    "explanation": "『何時からだっけ？』(Ngữ pháp số 73: Mấy giờ bắt đầu ấy nhỉ? - hỏi lại vì quên) -> Trả lời giờ: 'Tớ nhớ là từ 2 giờ chiều đấy'.",
+    "exam_tag": "Mẫu cơ bản",
+    "contraction_tag": ""
   },
   {
     "id": "choukai_3",
@@ -1759,7 +2153,9 @@ const CHOUKAI_DRILLS_DATA = [
       "いいえ、ぜんぜん頑張っていませんから。"
     ],
     "answer": 1,
-    "explanation": "『心配することないよ』(Ngữ pháp số 59: Không cần phải lo lắng đến thế đâu) -> Lời an ủi, nên đáp lại là: 'Em cảm ơn, em yên tâm hơn một chút rồi ạ'."
+    "explanation": "『心配することないよ』(Ngữ pháp số 59: Không cần phải lo lắng đến thế đâu) -> Lời an ủi, nên đáp lại là: 'Em cảm ơn, em yên tâm hơn một chút rồi ạ'.",
+    "exam_tag": "Mẫu cơ bản",
+    "contraction_tag": ""
   },
   {
     "id": "choukai_4",
@@ -1772,7 +2168,9 @@ const CHOUKAI_DRILLS_DATA = [
       "傘を貸してくれてありがとう。"
     ],
     "answer": 0,
-    "explanation": "『～ほうがいいんじゃない？』(Chẳng phải là nên mang ô theo hay sao?) -> Đáp lại: 'Vậy để cẩn thận con sẽ mang theo (念のため持っていくよ)'."
+    "explanation": "『～ほうがいいんじゃない？』(Chẳng phải là nên mang ô theo hay sao?) -> Đáp lại: 'Vậy để cẩn thận con sẽ mang theo (念のため持っていくよ)'.",
+    "exam_tag": "Mẫu cơ bản",
+    "contraction_tag": ""
   },
   {
     "id": "choukai_5",
@@ -1785,6 +2183,8 @@ const CHOUKAI_DRILLS_DATA = [
       "仕事をする前に行くことにしよう。"
     ],
     "answer": 0,
-    "explanation": "『終わってからでないと、行けない』(Ngữ pháp số 3: Nếu không làm xong việc này trước thì không đi được) -> Đáp lại: 'Vậy à, thế tớ đợi đến lúc cậu làm xong nhé'."
+    "explanation": "『終わってからでないと、行けない』(Ngữ pháp số 3: Nếu không làm xong việc này trước thì không đi được) -> Đáp lại: 'Vậy à, thế tớ đợi đến lúc cậu làm xong nhé'.",
+    "exam_tag": "Mẫu cơ bản",
+    "contraction_tag": ""
   }
 ];

@@ -9,6 +9,7 @@ const LS_ACTIVE_BANK_KEY = 'n3_luyende_active_bank';
 const LS_PASSAGE_FS_KEY = 'n3_passage_font_size';
 
 const PAST_EXAM_CATALOG = [
+    { exam_id: '2023_12', label: 'JLPT N3 — Tháng 12/2023', short_label: 'T12/2023', wave: 3, note: '73 câu thật (35 Từ vựng • 22 Ngữ pháp • 16 Đọc hiểu)' },
     { exam_id: '2023_07', label: 'JLPT N3 — Tháng 07/2023', short_label: 'T7/2023', wave: 2, note: '73 câu thật (35 Từ vựng • 22 Ngữ pháp • 16 Đọc hiểu)' },
     { exam_id: '2022_12', label: 'JLPT N3 — Tháng 12/2022', short_label: 'T12/2022', wave: 1, note: '73 câu thật (35 Từ vựng • 22 Ngữ pháp • 16 Đọc hiểu)' },
     { exam_id: '2022_07', label: 'JLPT N3 — Tháng 07/2022', short_label: 'T7/2022', wave: 1, note: '72 câu thật (34 Từ vựng • 22 Ngữ pháp • 16 Đọc hiểu)' },
@@ -33,12 +34,12 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 15,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Sáng', icon: 'fa-sun', title: 'Buổi 1 — 60 Câu Kanji N3', desc: 'Câu 1–60 gốc (30 đọc Kanji + 30 chọn Kanji)', count: 60, timeLbl: '15p' },
-            { session: 2, shift: 'Ca 2 • Trưa', icon: 'fa-cloud-sun', title: 'Buổi 2 — 60 Câu Kanji N3', desc: 'Câu 61–120 gốc (31 đọc Kanji + 29 chọn Kanji)', count: 60, timeLbl: '15p' },
-            { session: 3, shift: 'Ca 3 • Chiều', icon: 'fa-mountain-sun', title: 'Buổi 3 — 60 Câu Kanji N3', desc: 'Câu 121–180 gốc (30 đọc Kanji + 30 chọn Kanji)', count: 60, timeLbl: '15p' },
-            { session: 4, shift: 'Ca 4 • Tối', icon: 'fa-moon', title: 'Buổi 4 — 60 Câu Kanji N3', desc: 'Câu 181–240 gốc (30 đọc Kanji + 30 chọn Kanji)', count: 60, timeLbl: '15p' },
-            { session: 5, shift: 'Ca 5 • Mới (Ưu Tiên & 2025–2026)', icon: 'fa-fire', title: 'Buổi 5 Mới — 56 Câu Kanji Đề Thật', desc: 'Ưu tiên từ lặp ≥2x, lẫn lộn M1+M2 & T12/2025–T7/2026 (35 M1 + 21 M2)', count: 56, timeLbl: '14p' },
-            { session: 6, shift: 'Ca 6 • Mới (Phủ Kín 100%)', icon: 'fa-shield-halved', title: 'Buổi 6 Mới — 56 Câu Phủ Kín Đề Thật', desc: 'Phủ kín 100% Kanji đề 2010–2026 & bộ 10 ảnh (35 M1 + 21 M2)', count: 56, timeLbl: '14p' }
+            { session: 1, shift: 'Phần 1 • Câu 1–60', icon: 'fa-book-open', title: 'Phần 1 — 60 Câu Kanji N3', desc: 'Câu 1–60 gốc (30 đọc Kanji + 30 chọn Kanji)', count: 60, timeLbl: '15p' },
+            { session: 2, shift: 'Phần 2 • Câu 61–120', icon: 'fa-book-open', title: 'Phần 2 — 60 Câu Kanji N3', desc: 'Câu 61–120 gốc (31 đọc Kanji + 29 chọn Kanji)', count: 60, timeLbl: '15p' },
+            { session: 3, shift: 'Phần 3 • Câu 121–180', icon: 'fa-book-open', title: 'Phần 3 — 60 Câu Kanji N3', desc: 'Câu 121–180 gốc (30 đọc Kanji + 30 chọn Kanji)', count: 60, timeLbl: '15p' },
+            { session: 4, shift: 'Phần 4 • Câu 181–240', icon: 'fa-book-open', title: 'Phần 4 — 60 Câu Kanji N3', desc: 'Câu 181–240 gốc (30 đọc Kanji + 30 chọn Kanji)', count: 60, timeLbl: '15p' },
+            { session: 5, shift: 'Phần 5 • Ưu Tiên & 2025–2026', icon: 'fa-fire', title: 'Phần 5 — 56 Câu Kanji Đề Thật', desc: 'Ưu tiên từ lặp ≥2x, lẫn lộn M1+M2 & T12/2025–T7/2026 (35 M1 + 21 M2)', count: 56, timeLbl: '14p' },
+            { session: 6, shift: 'Phần 6 • Phủ Kín 100%', icon: 'fa-shield-halved', title: 'Phần 6 — 56 Câu Phủ Kín Đề Thật', desc: 'Phủ kín 100% Kanji đề 2010–2026 & bộ 10 ảnh (35 M1 + 21 M2)', count: 56, timeLbl: '14p' }
         ]
     },
     syn80: {
@@ -52,13 +53,13 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 15,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Đề Gốc', icon: 'fa-sun', title: 'Bài 1 — 40 Câu Đồng Nghĩa', desc: 'Mondai 4 chuẩn đề gốc (40 câu đầu)', count: 40, timeLbl: '10p' },
-            { session: 2, shift: 'Ca 2 • Đề Gốc', icon: 'fa-cloud-sun', title: 'Bài 2 — 40 Câu Đồng Nghĩa', desc: 'Mondai 4 chuẩn đề gốc (40 câu sau)', count: 40, timeLbl: '10p' },
-            { session: 3, shift: 'Ca 3 • Phủ Kín', icon: 'fa-sparkles', title: 'Bài 3 Bổ Sung — 15 Câu Phủ Kín Bảng 80', desc: '15 cặp bảng 80 chưa hỏi ở Bài 1 & 2 (延期, 輝く, がっかり...)', count: 15, timeLbl: '4p' },
-            { session: 4, shift: '⭐ Ca 4 • Đề Thật Taisaku', icon: 'fa-star', title: 'Bài 4 Mới — 34 Câu M4 Đề Thật Taisaku', desc: '34 câu đề thi thật 2012–2020 bổ sung từ Taisaku Ch5 (đã lọc trùng 95 câu gốc)', count: 34, timeLbl: '9p' },
-            { session: 5, shift: '🔮 Ca 5 • Dự Đoán P1', icon: 'fa-wand-magic-sparkles', title: 'Bài 5 Mới — 47 Câu M4 Dự Đoán #1–#47', desc: 'Taisaku Ch5 予想問題 phần 1 — ép phản xạ đồng nghĩa tốc độ cao (1 câu ăn 5 từ)', count: 47, timeLbl: '12p' },
-            { session: 6, shift: '🔮 Ca 6 • Dự Đoán P2', icon: 'fa-wand-magic-sparkles', title: 'Bài 6 Mới — 47 Câu M4 Dự Đoán #48–#94', desc: 'Taisaku Ch5 予想問題 phần 2 — phủ sâu từ đồng nghĩa N3 hay bẫy', count: 47, timeLbl: '12p' },
-            { session: 7, shift: '🔮 Ca 7 • Dự Đoán P3', icon: 'fa-trophy', title: 'Bài 7 Mới — 47 Câu M4 Dự Đoán #95–#141', desc: 'Taisaku Ch5 予想問題 phần 3 — chốt hạ toàn bộ 141 câu dự đoán M4', count: 47, timeLbl: '12p' }
+            { session: 1, shift: 'Bài 1 • Đề Gốc', icon: 'fa-book-open', title: 'Bài 1 — 40 Câu Đồng Nghĩa', desc: 'Mondai 4 chuẩn đề gốc (40 câu đầu)', count: 40, timeLbl: '10p' },
+            { session: 2, shift: 'Bài 2 • Đề Gốc', icon: 'fa-book-open', title: 'Bài 2 — 40 Câu Đồng Nghĩa', desc: 'Mondai 4 chuẩn đề gốc (40 câu sau)', count: 40, timeLbl: '10p' },
+            { session: 3, shift: 'Bài 3 • Phủ Kín', icon: 'fa-sparkles', title: 'Bài 3 Bổ Sung — 15 Câu Phủ Kín Bảng 80', desc: '15 cặp bảng 80 chưa hỏi ở Bài 1 & 2 (延期, 輝く, がっかり...)', count: 15, timeLbl: '4p' },
+            { session: 4, shift: '⭐ Bài 4 • Đề Thật Taisaku', icon: 'fa-star', title: 'Bài 4 — 34 Câu M4 Đề Thật Taisaku', desc: '34 câu đề thi thật 2012–2020 bổ sung từ Taisaku Ch5 (đã lọc trùng 95 câu gốc)', count: 34, timeLbl: '9p' },
+            { session: 5, shift: '🔮 Bài 5 • Dự Đoán P1', icon: 'fa-wand-magic-sparkles', title: 'Bài 5 — 47 Câu M4 Dự Đoán #1–#47', desc: 'Taisaku Ch5 予想問題 phần 1 — luyện phản xạ đồng nghĩa (1 câu học 5 từ)', count: 47, timeLbl: '12p' },
+            { session: 6, shift: '🔮 Bài 6 • Dự Đoán P2', icon: 'fa-wand-magic-sparkles', title: 'Bài 6 — 47 Câu M4 Dự Đoán #48–#94', desc: 'Taisaku Ch5 予想問題 phần 2 — phủ sâu từ đồng nghĩa N3 hay bẫy', count: 47, timeLbl: '12p' },
+            { session: 7, shift: '🔮 Bài 7 • Dự Đoán P3', icon: 'fa-trophy', title: 'Bài 7 — 47 Câu M4 Dự Đoán #95–#141', desc: 'Taisaku Ch5 予想問題 phần 3 — hoàn thiện trọn bộ 141 câu dự đoán M4', count: 47, timeLbl: '12p' }
         ]
     },
     kata78: {
@@ -72,9 +73,9 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 15,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Bài 1', icon: 'fa-sun', title: 'Bài 1 — 39 Câu Katakana N3', desc: 'Mondai 3 điền từ Katakana vào câu (Từ #1–#39)', count: 39, timeLbl: '10p' },
-            { session: 2, shift: 'Ca 2 • Bài 2', icon: 'fa-cloud-sun', title: 'Bài 2 — 39 Câu Katakana N3', desc: 'Mondai 3 điền từ Katakana vào câu (Từ #40–#78)', count: 39, timeLbl: '10p' },
-            { session: 3, shift: 'Ca 3 • Bổ Sung Đề Thật', icon: 'fa-sparkles', title: 'Bài 3 Mới — 12 Từ Katakana Đề Thật', desc: '12 từ ra thi 2010–2026 ngoài 78 từ gốc (キッチン, サイズ, レシピ...)', count: 12, timeLbl: '3p' }
+            { session: 1, shift: 'Bài 1 • Từ #1–#39', icon: 'fa-book-open', title: 'Bài 1 — 39 Câu Katakana N3', desc: 'Mondai 3 điền từ Katakana vào câu (Từ #1–#39)', count: 39, timeLbl: '10p' },
+            { session: 2, shift: 'Bài 2 • Từ #40–#78', icon: 'fa-book-open', title: 'Bài 2 — 39 Câu Katakana N3', desc: 'Mondai 3 điền từ Katakana vào câu (Từ #40–#78)', count: 39, timeLbl: '10p' },
+            { session: 3, shift: 'Bài 3 • Bổ Sung Đề Thật', icon: 'fa-sparkles', title: 'Bài 3 — 12 Từ Katakana Đề Thật', desc: '12 từ ra thi 2010–2026 ngoài 78 từ gốc (キッチン, サイズ, レシピ...)', count: 12, timeLbl: '3p' }
         ]
     },
     hira35: {
@@ -88,8 +89,8 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 15,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Siêu Tủ (3–4x)', icon: 'fa-fire', title: 'Bài 1 — Top 12 Từ Lặp 3–4 Lần', desc: 'Trùm đề thật 2010–2026 (うっかり, きつい, おかしい, どきどき...)', count: 12, timeLbl: '4p' },
-            { session: 2, shift: 'Ca 2 • Lặp Đề Thật (2x)', icon: 'fa-sparkles', title: 'Bài 2 — 23 Từ Lặp 2 Lần Đề Thật', desc: 'Từ láy, phó từ & động/tính từ thuần Nhật ra 2 lần (#13–#35)', count: 23, timeLbl: '6p' }
+            { session: 1, shift: 'Bài 1 • Lặp 3–4 Lần', icon: 'fa-fire', title: 'Bài 1 — Top 12 Từ Lặp 3–4 Lần', desc: 'Các từ hay ra đề thật 2010–2026 (うっかり, きつい, おかしい, どきどき...)', count: 12, timeLbl: '4p' },
+            { session: 2, shift: 'Bài 2 • Lặp 2 Lần', icon: 'fa-sparkles', title: 'Bài 2 — 23 Từ Lặp 2 Lần Đề Thật', desc: 'Từ láy, phó từ & động/tính từ thuần Nhật ra 2 lần (#13–#35)', count: 23, timeLbl: '6p' }
         ]
     },
     m3_191: {
@@ -139,18 +140,18 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 35,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Ngữ Pháp Nền', icon: 'fa-layer-group', title: 'Ca 1 — 43 Câu Ngữ Pháp Cơ Bản Hay Ra N3', desc: 'Đề thật 2010–2020: 55 mẫu nền N4–N3 hay bẫy (可能形, ておく/てある, ば/たら/なら, ずに...)', count: 43, timeLbl: '25p' },
-            { session: 2, shift: 'Ca 2 • Tử Huyệt N3', icon: 'fa-crown', title: 'Ca 2 — 57 Câu Kính Ngữ • Sai Khiến • Cho Nhận', desc: '38 đề thật + 19 hội thoại Kính ngữ 2 chỗ trống (尊敬語/謙譲語, 受身/使役, さしあげる/いただく)', count: 57, timeLbl: '33p' },
-            { session: 3, shift: 'Ca 3 • Chuyên Đề Trợ Từ', icon: 'fa-link', title: 'Ca 3 — 48 Câu Bẫy Trợ Từ Đề Thật', desc: '21 nhóm trợ từ (で/に/まで/までに/も/のを・のが・のは/より/しか/なんか/ほど...)', count: 48, timeLbl: '28p' },
-            { session: 4, shift: 'Ca 4 • Trợ Từ+X & 4 Group', icon: 'fa-cubes', title: 'Ca 4 — 47 Câu Trợ Từ+X & 4 Họ Dễ Nhầm', desc: '14 câu Trợ từ+X (にとって/に対して/によって/において) + 33 câu 4 Group よう/こと/ばかり/ところ', count: 47, timeLbl: '27p' },
-            { session: 5, shift: 'Ca 5 • Ngữ Pháp N3 Đơn Lẻ', icon: 'fa-star', title: 'Ca 5 — 61 Câu Ngữ Pháp N3 Đơn Lẻ Đề Thật', desc: '22 mẫu đơn lẻ cốt lõi & hậu tố Vます (らしい/はずがない/たびに/うちに/せいで/だす/直す...)', count: 61, timeLbl: '35p' },
-            { session: 6, shift: 'Ca 6 • Phó Từ Hô Ứng', icon: 'fa-bolt', title: 'Ca 6 — 17 Câu Phó Từ Đi Cặp Ngữ Pháp', desc: 'Phó từ bắt cặp đuôi câu (いつの間にか, たしかに, 次第に, ついに, 少しも～ない, 必ずしも...)', count: 17, timeLbl: '10p' },
-            { session: 7, shift: '🔮 Ca 7 • Dự Đoán NP Nền', icon: 'fa-wand-magic-sparkles', title: 'Ca 7 Mới — 48 Câu Dự Đoán Ngữ Pháp Nền', desc: 'Taisaku 予想問題 (Ch2-I.1): Phản xạ 55 mẫu nền hay bẫy thể điều kiện, bị động, khả năng, ずに...', count: 48, timeLbl: '28p', isPred: true },
-            { session: 8, shift: '🔮 Ca 8 • Dự Đoán Kính Ngữ', icon: 'fa-crown', title: 'Ca 8 Mới — 42 Câu Dự Đoán Kính Ngữ • Sai Khiến • Cho Nhận', desc: 'Taisaku 予想問題 (Ch2-I.2): Chuyên sâu phân biệt 尊敬語/謙譲語, させられる & ていただく/てくださる', count: 42, timeLbl: '25p', isPred: true },
-            { session: 9, shift: '🔮 Ca 9 • Dự Đoán Trợ Từ & +X', icon: 'fa-link', title: 'Ca 9 Mới — 59 Câu Dự Đoán Trợ Từ & Trợ Từ+X', desc: 'Taisaku 予想問題 (Ch2-I.3 & II.1): 14 câu Trợ từ + 45 câu Trợ từ+X (にもとづいて/にわたって/にとって...)', count: 59, timeLbl: '34p', isPred: true },
-            { session: 10, shift: '🔮 Ca 10 • Dự Đoán 4 Group', icon: 'fa-cubes', title: 'Ca 10 Mới — 52 Câu Dự Đoán 4 Group Dễ Nhầm', desc: 'Taisaku 予想問題 (Ch2-II.2): Ép phản xạ chọn chuẩn よう / こと / ばかり / ところ trong ngữ cảnh thật', count: 52, timeLbl: '30p', isPred: true },
-            { session: 11, shift: '🔮 Ca 11 • Dự Đoán Đơn Lẻ', icon: 'fa-star', title: 'Ca 11 Mới — 68 Câu Dự Đoán Ngữ Pháp N3 Đơn Lẻ', desc: 'Taisaku 予想問題 (Ch2-II.3): 68 câu dự đoán trọng tâm 22 mẫu N3 & hậu tố Vます hay gặp nhất', count: 68, timeLbl: '40p', isPred: true },
-            { session: 12, shift: '🔮 Ca 12 • Dự Đoán Phó Từ', icon: 'fa-bolt', title: 'Ca 12 Mới — 10 Câu Dự Đoán Phó Từ Hô Ứng', desc: 'Taisaku 予想問題 (Ch2-II.4): Chốt hạ 10 câu bẫy phó từ bắt cặp đuôi câu (まるで/せっかく/決して...)', count: 10, timeLbl: '6p', isPred: true }
+            { session: 1, shift: 'Phần 1 • Ngữ Pháp Nền', icon: 'fa-layer-group', title: 'Phần 1 — 43 Câu Ngữ Pháp Cơ Bản Hay Ra N3', desc: 'Đề thật 2010–2020: 55 mẫu nền N4–N3 hay bẫy (可能形, ておく/てある, ば/たら/なら, ずに...)', count: 43, timeLbl: '25p' },
+            { session: 2, shift: 'Phần 2 • Kính Ngữ & Cho Nhận', icon: 'fa-crown', title: 'Phần 2 — 57 Câu Kính Ngữ • Sai Khiến • Cho Nhận', desc: '38 đề thật + 19 hội thoại Kính ngữ 2 chỗ trống (尊敬語/謙譲語, 受身/使役, さしあげる/いただく)', count: 57, timeLbl: '33p' },
+            { session: 3, shift: 'Phần 3 • Chuyên Đề Trợ Từ', icon: 'fa-link', title: 'Phần 3 — 48 Câu Bẫy Trợ Từ Đề Thật', desc: '21 nhóm trợ từ (で/に/まで/までに/も/のを・のが・のは/より/しか/なんか/ほど...)', count: 48, timeLbl: '28p' },
+            { session: 4, shift: 'Phần 4 • Trợ Từ+X & 4 Group', icon: 'fa-cubes', title: 'Phần 4 — 47 Câu Trợ Từ+X & 4 Họ Dễ Nhầm', desc: '14 câu Trợ từ+X (にとって/に対して/によって/において) + 33 câu 4 Group よう/こと/ばかり/ところ', count: 47, timeLbl: '27p' },
+            { session: 5, shift: 'Phần 5 • Ngữ Pháp N3 Đơn Lẻ', icon: 'fa-star', title: 'Phần 5 — 61 Câu Ngữ Pháp N3 Đơn Lẻ Đề Thật', desc: '22 mẫu đơn lẻ cốt lõi & hậu tố Vます (らしい/はずがない/たびに/うちに/せいで/だす/直す...)', count: 61, timeLbl: '35p' },
+            { session: 6, shift: 'Phần 6 • Phó Từ Hô Ứng', icon: 'fa-bolt', title: 'Phần 6 — 17 Câu Phó Từ Đi Cặp Ngữ Pháp', desc: 'Phó từ bắt cặp đuôi câu (いつの間にか, たしかに, 次第に, ついに, 少しも～ない, 必ずしも...)', count: 17, timeLbl: '10p' },
+            { session: 7, shift: '🔮 Phần 7 • Dự Đoán NP Nền', icon: 'fa-wand-magic-sparkles', title: 'Phần 7 — 48 Câu Dự Đoán Ngữ Pháp Nền', desc: 'Taisaku 予想問題 (Ch2-I.1): Phản xạ 55 mẫu nền hay bẫy thể điều kiện, bị động, khả năng, ずに...', count: 48, timeLbl: '28p', isPred: true },
+            { session: 8, shift: '🔮 Phần 8 • Dự Đoán Kính Ngữ', icon: 'fa-crown', title: 'Phần 8 — 42 Câu Dự Đoán Kính Ngữ • Sai Khiến • Cho Nhận', desc: 'Taisaku 予想問題 (Ch2-I.2): Chuyên sâu phân biệt 尊敬語/謙譲語, させられる & ていただく/てくださる', count: 42, timeLbl: '25p', isPred: true },
+            { session: 9, shift: '🔮 Phần 9 • Dự Đoán Trợ Từ & +X', icon: 'fa-link', title: 'Phần 9 — 59 Câu Dự Đoán Trợ Từ & Trợ Từ+X', desc: 'Taisaku 予想問題 (Ch2-I.3 & II.1): 14 câu Trợ từ + 45 câu Trợ từ+X (にもとづいて/にわたって/にとって...)', count: 59, timeLbl: '34p', isPred: true },
+            { session: 10, shift: '🔮 Phần 10 • Dự Đoán 4 Group', icon: 'fa-cubes', title: 'Phần 10 — 52 Câu Dự Đoán 4 Group Dễ Nhầm', desc: 'Taisaku 予想問題 (Ch2-II.2): Rèn chọn chuẩn よう / こと / ばかり / ところ trong ngữ cảnh thật', count: 52, timeLbl: '30p', isPred: true },
+            { session: 11, shift: '🔮 Phần 11 • Dự Đoán Đơn Lẻ', icon: 'fa-star', title: 'Phần 11 — 68 Câu Dự Đoán Ngữ Pháp N3 Đơn Lẻ', desc: 'Taisaku 予想問題 (Ch2-II.3): 68 câu dự đoán trọng tâm 22 mẫu N3 & hậu tố Vます hay gặp nhất', count: 68, timeLbl: '40p', isPred: true },
+            { session: 12, shift: '🔮 Phần 12 • Dự Đoán Phó Từ', icon: 'fa-bolt', title: 'Phần 12 — 10 Câu Dự Đoán Phó Từ Hô Ứng', desc: 'Taisaku 予想問題 (Ch2-II.4): 10 câu bẫy phó từ bắt cặp đuôi câu (まるで/せっかく/決して...)', count: 10, timeLbl: '6p', isPred: true }
         ]
     },
     gp_star: {
@@ -164,14 +165,14 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 48,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Công Thức N/V/A', icon: 'fa-diagram-project', title: 'Ca 1 — 31 Câu ★ Kết Hợp Danh–Động–Tính', desc: 'Áp dụng bảng [Trợ từ+X]+の+N, [Trợ từ+X辞書形]+N, V普通形+N, AというB (Đề thật 2010–2020)', count: 31, timeLbl: '25p' },
-            { session: 2, shift: 'Ca 2 • Công Thức Trợ Từ', icon: 'fa-link', title: 'Ca 2 — 22 Câu ★ Kết Hợp Với Trợ Từ', desc: 'Áp dụng Trợ từ+の+N (に→への), のは/のが/のを/のに, 2 trợ từ liền nhau (Đề thật 2010–2020)', count: 22, timeLbl: '18p' },
-            { session: 3, shift: 'Ca 3 • Tổng Hợp Đề Thật', icon: 'fa-trophy', title: 'Ca 3 — 46 Câu ★ Tổng Hợp Đề Thật N3', desc: 'Phối hợp đa cấu trúc dấu sao ★ đề thi thật JLPT N3 2010–2020 (đủ 4 mảnh ghép & công thức)', count: 46, timeLbl: '37p' },
-            { session: 4, shift: '🔮 Ca 4 • Dự Đoán N/V/A & Trợ Từ', icon: 'fa-wand-magic-sparkles', title: 'Ca 4 Mới — 53 Câu ★ Dự Đoán Theo Công Thức', desc: 'Taisaku 予想問題 (Ch3-I): 41 câu ★ Kết hợp N/V/A + 12 câu ★ Kết hợp Trợ từ (khóa cặp siêu tốc)', count: 53, timeLbl: '42p', isPred: true },
-            { session: 5, shift: '🔮 Ca 5 • Dự Đoán Tổng Hợp P1', icon: 'fa-star', title: 'Ca 5 Mới — 49 Câu ★ Dự Đoán Tổng Hợp #1–#49', desc: 'Taisaku 予想問題 (Ch3-II phần 1/4): Thực chiến ghép 4 mảnh có giải thích chiến thuật khóa cặp', count: 49, timeLbl: '39p', isPred: true },
-            { session: 6, shift: '🔮 Ca 6 • Dự Đoán Tổng Hợp P2', icon: 'fa-star', title: 'Ca 6 Mới — 49 Câu ★ Dự Đoán Tổng Hợp #50–#98', desc: 'Taisaku 予想問題 (Ch3-II phần 2/4): Nâng phản xạ xếp xương câu N3 chuẩn tốc độ phòng thi', count: 49, timeLbl: '39p', isPred: true },
-            { session: 7, shift: '🔮 Ca 7 • Dự Đoán Tổng Hợp P3', icon: 'fa-star', title: 'Ca 7 Mới — 48 Câu ★ Dự Đoán Tổng Hợp #99–#146', desc: 'Taisaku 予想問題 (Ch3-II phần 3/4): Xử lý gọn các mẫu kính ngữ, sai khiến & mệnh đề quan hệ dài', count: 48, timeLbl: '38p', isPred: true },
-            { session: 8, shift: '🔮 Ca 8 • Dự Đoán Tổng Hợp P4', icon: 'fa-trophy', title: 'Ca 8 Mới — 48 Câu ★ Dự Đoán Tổng Hợp #147–#194', desc: 'Taisaku 予想問題 (Ch3-II phần 4/4): Chốt hạ trọn bộ 247 câu ★ dự đoán Taisaku', count: 48, timeLbl: '38p', isPred: true }
+            { session: 1, shift: 'Phần 1 • Công Thức N/V/A', icon: 'fa-diagram-project', title: 'Phần 1 — 31 Câu ★ Kết Hợp Danh–Động–Tính', desc: 'Áp dụng bảng [Trợ từ+X]+の+N, [Trợ từ+X辞書形]+N, V普通形+N, AというB (Đề thật 2010–2020)', count: 31, timeLbl: '25p' },
+            { session: 2, shift: 'Phần 2 • Công Thức Trợ Từ', icon: 'fa-link', title: 'Phần 2 — 22 Câu ★ Kết Hợp Với Trợ Từ', desc: 'Áp dụng Trợ từ+の+N (に→への), のは/のが/のを/のに, 2 trợ từ liền nhau (Đề thật 2010–2020)', count: 22, timeLbl: '18p' },
+            { session: 3, shift: 'Phần 3 • Tổng Hợp Đề Thật', icon: 'fa-trophy', title: 'Phần 3 — 46 Câu ★ Tổng Hợp Đề Thật N3', desc: 'Phối hợp đa cấu trúc dấu sao ★ đề thi thật JLPT N3 2010–2020 (đủ 4 mảnh ghép & công thức)', count: 46, timeLbl: '37p' },
+            { session: 4, shift: '🔮 Phần 4 • Dự Đoán N/V/A & Trợ Từ', icon: 'fa-wand-magic-sparkles', title: 'Phần 4 — 53 Câu ★ Dự Đoán Theo Công Thức', desc: 'Taisaku 予想問題 (Ch3-I): 41 câu ★ Kết hợp N/V/A + 12 câu ★ Kết hợp Trợ từ', count: 53, timeLbl: '42p', isPred: true },
+            { session: 5, shift: '🔮 Phần 5 • Dự Đoán Tổng Hợp P1', icon: 'fa-star', title: 'Phần 5 — 49 Câu ★ Dự Đoán Tổng Hợp #1–#49', desc: 'Taisaku 予想問題 (Ch3-II phần 1/4): Thực chiến ghép 4 mảnh có giải thích chiến thuật khóa cặp', count: 49, timeLbl: '39p', isPred: true },
+            { session: 6, shift: '🔮 Phần 6 • Dự Đoán Tổng Hợp P2', icon: 'fa-star', title: 'Phần 6 — 49 Câu ★ Dự Đoán Tổng Hợp #50–#98', desc: 'Taisaku 予想問題 (Ch3-II phần 2/4): Rèn phản xạ xếp xương câu N3 chuẩn tốc độ phòng thi', count: 49, timeLbl: '39p', isPred: true },
+            { session: 7, shift: '🔮 Phần 7 • Dự Đoán Tổng Hợp P3', icon: 'fa-star', title: 'Phần 7 — 48 Câu ★ Dự Đoán Tổng Hợp #99–#146', desc: 'Taisaku 予想問題 (Ch3-II phần 3/4): Xử lý gọn các mẫu kính ngữ, sai khiến & mệnh đề quan hệ dài', count: 48, timeLbl: '38p', isPred: true },
+            { session: 8, shift: '🔮 Phần 8 • Dự Đoán Tổng Hợp P4', icon: 'fa-trophy', title: 'Phần 8 — 48 Câu ★ Dự Đoán Tổng Hợp #147–#194', desc: 'Taisaku 予想問題 (Ch3-II phần 4/4): Hoàn thiện trọn bộ 247 câu ★ dự đoán Taisaku', count: 48, timeLbl: '38p', isPred: true }
         ]
     },
     gp_m3: {
@@ -185,11 +186,11 @@ const BANK_CONFIGS = {
         },
         secPerQuestion: 60,
         shifts: [
-            { session: 1, shift: 'Ca 1 • Liên Từ & Chỉ Thị Từ', icon: 'fa-arrows-left-right', title: 'Ca 1 — 27 Đoạn Ngắn Liên Từ & Chỉ Thị Từ (47 Câu)', desc: 'Split-Screen rèn phản xạ 45 Liên từ (ところが/そこで/つまり...) & Chỉ thị từ こ・そ・あ (39 LT + 8 CTT)', count: 47, timeLbl: '40p' },
-            { session: 2, shift: 'Ca 2 • Đục Lỗ Đề Thật P1', icon: 'fa-file-lines', title: 'Ca 2 — 10 Bài Văn Mondai 3 Đề Thật #1–#10 (50 Câu)', desc: 'Đọc mạch văn bên trái & điền 5 chỗ trống/bài — đề thi thật 2010–2015 có tóm tắt dịch Việt', count: 50, timeLbl: '45p' },
-            { session: 3, shift: 'Ca 3 • Đục Lỗ Đề Thật P2', icon: 'fa-file-lines', title: 'Ca 3 — 9 Bài Văn Mondai 3 Đề Thật #11–#19 (44 Câu)', desc: 'Đọc mạch văn bên trái & điền 4–5 chỗ trống/bài — đề thi thật 2015–2020 có tóm tắt dịch Việt', count: 44, timeLbl: '40p' },
-            { session: 4, shift: '🔮 Ca 4 • Dự Đoán Đục Lỗ P1', icon: 'fa-wand-magic-sparkles', title: 'Ca 4 Mới — 9 Bài Văn Dự Đoán #1–#9 (41 Câu)', desc: 'Taisaku 予想問題 (Ch4-III phần 1/2): 9 bài đọc đục lỗ Split-Screen tự tô sáng chỗ trống + tóm tắt Việt', count: 41, timeLbl: '38p', isPred: true },
-            { session: 5, shift: '🔮 Ca 5 • Dự Đoán Đục Lỗ P2', icon: 'fa-trophy', title: 'Ca 5 Mới — 8 Bài Văn Dự Đoán #10–#17 (40 Câu)', desc: 'Taisaku 予想問題 (Ch4-III phần 2/2): Chốt hạ 8 bài đục lỗ dự đoán cuối sách Taisaku (5 câu/bài)', count: 40, timeLbl: '38p', isPred: true }
+            { session: 1, shift: 'Phần 1 • Liên Từ & Chỉ Thị Từ', icon: 'fa-arrows-left-right', title: 'Phần 1 — 27 Đoạn Ngắn Liên Từ & Chỉ Thị Từ (47 Câu)', desc: 'Split-Screen rèn phản xạ 45 Liên từ (ところが/そこで/つまり...) & Chỉ thị từ こ・そ・あ (39 LT + 8 CTT)', count: 47, timeLbl: '40p' },
+            { session: 2, shift: 'Phần 2 • Đục Lỗ Đề Thật P1', icon: 'fa-file-lines', title: 'Phần 2 — 10 Bài Văn Mondai 3 Đề Thật #1–#10 (50 Câu)', desc: 'Đọc mạch văn bên trái & điền 5 chỗ trống/bài — đề thi thật 2010–2015 có tóm tắt dịch Việt', count: 50, timeLbl: '45p' },
+            { session: 3, shift: 'Phần 3 • Đục Lỗ Đề Thật P2', icon: 'fa-file-lines', title: 'Phần 3 — 9 Bài Văn Mondai 3 Đề Thật #11–#19 (44 Câu)', desc: 'Đọc mạch văn bên trái & điền 4–5 chỗ trống/bài — đề thi thật 2015–2020 có tóm tắt dịch Việt', count: 44, timeLbl: '40p' },
+            { session: 4, shift: '🔮 Phần 4 • Dự Đoán Đục Lỗ P1', icon: 'fa-wand-magic-sparkles', title: 'Phần 4 — 9 Bài Văn Dự Đoán #1–#9 (41 Câu)', desc: 'Taisaku 予想問題 (Ch4-III phần 1/2): 9 bài đọc đục lỗ Split-Screen tự tô sáng chỗ trống + tóm tắt Việt', count: 41, timeLbl: '38p', isPred: true },
+            { session: 5, shift: '🔮 Phần 5 • Dự Đoán Đục Lỗ P2', icon: 'fa-trophy', title: 'Phần 5 — 8 Bài Văn Dự Đoán #10–#17 (40 Câu)', desc: 'Taisaku 予想問題 (Ch4-III phần 2/2): 8 bài đục lỗ dự đoán cuối sách Taisaku (5 câu/bài)', count: 40, timeLbl: '38p', isPred: true }
         ]
     },
     pastN3: {
@@ -480,11 +481,11 @@ function applyBankUI() {
     }
 
     document.getElementById('nav-lobby-lbl').textContent = isPast
-        ? 'Sảnh 7 Đề Thi & Thi Thử'
-        : (isGpM1 ? 'Sảnh Ngữ Pháp M1 (12 Ca)' : (isGpStar ? 'Sảnh Dấu Sao ★ (8 Ca)' : (isGpM3 ? 'Sảnh Đoạn Văn M3 (5 Ca)' : (isM3 ? 'Sảnh Ngữ Cảnh M3 (4 Ca)' : (isM5 ? 'Sảnh Cách Dùng M5 (6 Ca)' : (isHira ? 'Sảnh Hiragana (2 Ca)' : (isKata ? 'Sảnh Katakana (3 Ca)' : (isSyn ? 'Sảnh Đồng Nghĩa (7 Ca)' : 'Sảnh Kanji (6 Ca)'))))))));
+        ? 'Sảnh 8 Đề Thi & Thi Thử'
+        : (isGpM1 ? 'Sảnh Ngữ Pháp M1 (12 Phần)' : (isGpStar ? 'Sảnh Dấu Sao ★ (8 Phần)' : (isGpM3 ? 'Sảnh Đoạn Văn M3 (5 Phần)' : (isM3 ? 'Sảnh Ngữ Cảnh M3 (4 Bài)' : (isM5 ? 'Sảnh Cách Dùng M5 (6 Bài)' : (isHira ? 'Sảnh Hiragana (2 Bài)' : (isKata ? 'Sảnh Katakana (3 Bài)' : (isSyn ? 'Sảnh Đồng Nghĩa (7 Bài)' : 'Sảnh Kanji (6 Phần)'))))))));
     document.getElementById('sidebar-sprint-heading').textContent = isPast
-        ? 'Lịch Thực Chiến 4 Đề Thật + 3 Đề 20p'
-        : (isGpM1 ? 'Lộ Trình 12 Ca Ngữ Pháp M1 (552c)' : (isGpStar ? 'Lộ Trình 8 Ca Dấu Sao ★ (346c)' : (isGpM3 ? 'Lộ Trình 5 Ca Đoạn Văn M3 (63 bài)' : (isM3 ? 'Lịch Cày 191 Từ Mondai 3' : (isM5 ? 'Lịch Cày 239 Từ Mondai 5' : (isHira ? 'Lịch Cày 35 Hiragana & Từ Láy' : (isKata ? 'Lịch Cày 90 Từ Katakana N3' : (isSyn ? 'Lịch Cày 270 Câu Đồng Nghĩa' : 'Lịch Cày Siêu Tốc 352 Kanji'))))))));
+        ? 'Tiến Độ 5 Đề Thật + 3 Đề 20p'
+        : (isGpM1 ? 'Tiến Độ Ngữ Pháp M1 (552c)' : (isGpStar ? 'Tiến Độ Dấu Sao ★ (346c)' : (isGpM3 ? 'Tiến Độ Đoạn Văn M3 (63 bài)' : (isM3 ? 'Tiến Độ 191 Từ Mondai 3' : (isM5 ? 'Tiến Độ 239 Từ Mondai 5' : (isHira ? 'Tiến Độ 35 Hiragana & Từ Láy' : (isKata ? 'Tiến Độ 90 Từ Katakana N3' : (isSyn ? 'Tiến Độ 270 Câu Đồng Nghĩa' : 'Tiến Độ 352 Kanji N3'))))))));
 
     // Update KPI labels
     document.getElementById('kpi-m1-lbl').textContent = isPast
@@ -508,24 +509,24 @@ function applyBankUI() {
         : (isM5 ? 'Cho câu chuẩn chứa từ M5, chọn đúng nghĩa tiếng Việt' : (isHira ? 'Cho từ Hiragana/từ láy trong câu, chọn đúng nghĩa Việt' : (isKata ? 'Cho Katakana trong câu, chọn đúng nghĩa tiếng Việt' : (isSyn ? 'Cho nghĩa B trong câu, chọn ngược từ N3 A' : 'Kanji↔Hiragana với 3 nhiễu tự sinh'))));
 
     document.getElementById('sessions-panel-title').innerHTML = isPast
-        ? '<i class="fa-solid fa-scroll" style="color: var(--primary);"></i> Kho 4 Đề Thi Thật JLPT N3 & 3 Đề Thi Thử Tốc Độ Từ Vựng Taisaku (20p)'
+        ? '<i class="fa-solid fa-scroll" style="color: var(--primary);"></i> Kho 5 Đề Thi Thật JLPT N3 & 3 Đề Thi Thử Tốc Độ Từ Vựng Taisaku (20p)'
         : (isGpM1
-            ? '<i class="fa-solid fa-book-open" style="color: var(--primary);"></i> Lộ Trình 12 Ca — 552 Câu Ngữ Pháp M1 (273 Đề Thật + 279 Dự Đoán Taisaku)'
+            ? '<i class="fa-solid fa-book-open" style="color: var(--primary);"></i> Danh Sách 12 Phần — 552 Câu Ngữ Pháp M1 (273 Đề Thật + 279 Dự Đoán Taisaku)'
             : (isGpStar
-                ? '<i class="fa-solid fa-star" style="color: var(--hub-warn-text);"></i> Lộ Trình 8 Ca — 346 Câu Sắp Xếp Dấu Sao ★ (99 Đề Thật + 247 Dự Đoán Taisaku)'
+                ? '<i class="fa-solid fa-star" style="color: var(--hub-warn-text);"></i> Danh Sách 8 Phần — 346 Câu Sắp Xếp Dấu Sao ★ (99 Đề Thật + 247 Dự Đoán Taisaku)'
                 : (isGpM3
-                    ? '<i class="fa-solid fa-file-lines" style="color: var(--primary);"></i> Lộ Trình 5 Ca Split-Screen — 63 Bài Văn / 222 Câu Đoạn Văn M3 (46 Đề Thật + 17 Dự Đoán)'
+                    ? '<i class="fa-solid fa-file-lines" style="color: var(--primary);"></i> Danh Sách 5 Phần Split-Screen — 63 Bài Văn / 222 Câu Đoạn Văn M3 (46 Đề Thật + 17 Dự Đoán)'
                     : (isM3
-                        ? '<i class="fa-solid fa-puzzle-piece" style="color: var(--primary);"></i> Lộ Trình 2 Tầng — 191 Từ Ngữ Cảnh Mondai 3 (⭐ Trọng Tâm 97 + 🛡️ Phủ Kín 94)'
+                        ? '<i class="fa-solid fa-puzzle-piece" style="color: var(--primary);"></i> Danh Sách 4 Bài — 191 Từ Ngữ Cảnh Mondai 3 (⭐ Trọng Tâm 97 + 🛡️ Phủ Kín 94)'
                         : (isM5
-                            ? '<i class="fa-solid fa-bullseye" style="color: var(--primary);"></i> Lộ Trình 6 Ca — 239 Cách Dùng Từ Mondai 5 (112 Đề Thật + 127 Dự Đoán Taisaku)'
+                            ? '<i class="fa-solid fa-bullseye" style="color: var(--primary);"></i> Danh Sách 6 Bài — 239 Cách Dùng Từ Mondai 5 (112 Đề Thật + 127 Dự Đoán Taisaku)'
                             : (isHira
-                                ? '<i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Lộ Trình 2 Ca Thực Chiến — 35 Hiragana & Từ Láy Tủ (Ra ≥2x)'
+                                ? '<i class="fa-solid fa-sparkles" style="color: var(--primary);"></i> Danh Sách 2 Bài — 35 Hiragana & Từ Láy Thường Gặp (Ra ≥2x)'
                                 : (isKata
-                                    ? '<i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Lộ Trình 3 Ca Thực Chiến — 90 Từ Katakana N3 (78 Gốc + 12 Đề Thật)'
+                                    ? '<i class="fa-solid fa-font" style="color: var(--primary);"></i> Danh Sách 3 Bài — 90 Từ Katakana N3 (78 Gốc + 12 Đề Thật)'
                                     : (isSyn
-                                        ? '<i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Lộ Trình 7 Ca — 270 Câu Đồng Nghĩa M4 (95 Gốc + 34 Đề Thật + 141 Dự Đoán)'
-                                        : '<i class="fa-solid fa-bolt" style="color: var(--hub-warn-text);"></i> Lộ Trình 6 Ca Siêu Tốc — 352 Câu Kanji N3 (+ 3 Bảng Bẫy M2 Taisaku)'))))))));
+                                        ? '<i class="fa-solid fa-repeat" style="color: var(--primary);"></i> Danh Sách 7 Bài — 270 Câu Đồng Nghĩa M4 (95 Gốc + 34 Đề Thật + 141 Dự Đoán)'
+                                        : '<i class="fa-solid fa-layer-group" style="color: var(--primary);"></i> Danh Sách 6 Phần — 352 Câu Kanji N3 (+ 3 Bảng Bẫy M2 Taisaku)'))))))));
 
     document.getElementById('custom-panel-title').innerHTML = isPast
         ? '<i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Luyện Chuyên Sâu Theo Dạng Bài (Dấu ★ • Cách dùng từ • Đọc hiểu)'
@@ -554,21 +555,21 @@ function applyBankUI() {
 
     if (isGpM1) {
         sessSel.innerHTML = `
-            <option value="all">Trộn tổng cả 552 câu Ngữ Pháp M1 (12 Ca)</option>
-            <option value="prac_only">⭐ Chỉ 273 Câu Đề Thật (Ca 1–6)</option>
-            <option value="pred_only">🔮 Chỉ 279 Câu Dự Đoán Taisaku (Ca 7–12)</option>
-            <option value="1">Ca 1 — Đề thật: Ngữ pháp Nền N4–N3 (43c)</option>
-            <option value="2">👑 Ca 2 — Đề thật: Kính ngữ • Sai khiến • Cho nhận (57c)</option>
-            <option value="3">🔗 Ca 3 — Đề thật: Chuyên đề Trợ từ N3 (48c)</option>
-            <option value="4">🧩 Ca 4 — Đề thật: Trợ từ+X & 4 Group (47c)</option>
-            <option value="5">⭐ Ca 5 — Đề thật: Ngữ pháp N3 Đơn lẻ (61c)</option>
-            <option value="6">⚡ Ca 6 — Đề thật: Phó từ hô ứng (17c)</option>
-            <option value="7">🔮 Ca 7 — Dự đoán: Ngữ pháp Nền (48c)</option>
-            <option value="8">🔮 Ca 8 — Dự đoán: Kính ngữ • Sai khiến • Cho nhận (42c)</option>
-            <option value="9">🔮 Ca 9 — Dự đoán: Trợ từ & Trợ từ+X (59c)</option>
-            <option value="10">🔮 Ca 10 — Dự đoán: 4 Group dễ nhầm (52c)</option>
-            <option value="11">🔮 Ca 11 — Dự đoán: Ngữ pháp N3 Đơn lẻ (68c)</option>
-            <option value="12">🔮 Ca 12 — Dự đoán: Phó từ hô ứng (10c)</option>
+            <option value="all">Trộn tổng cả 552 câu Ngữ Pháp M1 (12 Phần)</option>
+            <option value="prac_only">⭐ Chỉ 273 Câu Đề Thật (Phần 1–6)</option>
+            <option value="pred_only">🔮 Chỉ 279 Câu Dự Đoán Taisaku (Phần 7–12)</option>
+            <option value="1">Phần 1 — Đề thật: Ngữ pháp Nền N4–N3 (43c)</option>
+            <option value="2">👑 Phần 2 — Đề thật: Kính ngữ • Sai khiến • Cho nhận (57c)</option>
+            <option value="3">🔗 Phần 3 — Đề thật: Chuyên đề Trợ từ N3 (48c)</option>
+            <option value="4">🧩 Phần 4 — Đề thật: Trợ từ+X & 4 Group (47c)</option>
+            <option value="5">⭐ Phần 5 — Đề thật: Ngữ pháp N3 Đơn lẻ (61c)</option>
+            <option value="6">⚡ Phần 6 — Đề thật: Phó từ hô ứng (17c)</option>
+            <option value="7">🔮 Phần 7 — Dự đoán: Ngữ pháp Nền (48c)</option>
+            <option value="8">🔮 Phần 8 — Dự đoán: Kính ngữ • Sai khiến • Cho nhận (42c)</option>
+            <option value="9">🔮 Phần 9 — Dự đoán: Trợ từ & Trợ từ+X (59c)</option>
+            <option value="10">🔮 Phần 10 — Dự đoán: 4 Group dễ nhầm (52c)</option>
+            <option value="11">🔮 Phần 11 — Dự đoán: Ngữ pháp N3 Đơn lẻ (68c)</option>
+            <option value="12">🔮 Phần 12 — Dự đoán: Phó từ hô ứng (10c)</option>
         `;
         monSel.style.display = 'inline-block';
         monSel.innerHTML = `
@@ -584,17 +585,17 @@ function applyBankUI() {
         `;
     } else if (isGpStar) {
         sessSel.innerHTML = `
-            <option value="all">Trộn tổng cả 346 câu Dấu Sao ★ (8 Ca)</option>
-            <option value="prac_only">⭐ Chỉ 99 Câu ★ Đề Thật (Ca 1–3)</option>
-            <option value="pred_only">🔮 Chỉ 247 Câu ★ Dự Đoán Taisaku (Ca 4–8)</option>
-            <option value="1">Ca 1 — Đề thật: Kết hợp Danh–Động–Tính (31c ★)</option>
-            <option value="2">Ca 2 — Đề thật: Kết hợp Trợ từ (22c ★)</option>
-            <option value="3">Ca 3 — Đề thật: Tổng hợp Thực chiến (46c ★)</option>
-            <option value="4">🔮 Ca 4 — Dự đoán: Kết hợp N/V/A & Trợ từ (53c ★)</option>
-            <option value="5">🔮 Ca 5 — Dự đoán: Tổng hợp #1–#49 (49c ★)</option>
-            <option value="6">🔮 Ca 6 — Dự đoán: Tổng hợp #50–#98 (49c ★)</option>
-            <option value="7">🔮 Ca 7 — Dự đoán: Tổng hợp #99–#146 (48c ★)</option>
-            <option value="8">🔮 Ca 8 — Dự đoán: Tổng hợp #147–#194 (48c ★)</option>
+            <option value="all">Trộn tổng cả 346 câu Dấu Sao ★ (8 Phần)</option>
+            <option value="prac_only">⭐ Chỉ 99 Câu ★ Đề Thật (Phần 1–3)</option>
+            <option value="pred_only">🔮 Chỉ 247 Câu ★ Dự Đoán Taisaku (Phần 4–8)</option>
+            <option value="1">Phần 1 — Đề thật: Kết hợp Danh–Động–Tính (31c ★)</option>
+            <option value="2">Phần 2 — Đề thật: Kết hợp Trợ từ (22c ★)</option>
+            <option value="3">Phần 3 — Đề thật: Tổng hợp Thực chiến (46c ★)</option>
+            <option value="4">🔮 Phần 4 — Dự đoán: Kết hợp N/V/A & Trợ từ (53c ★)</option>
+            <option value="5">🔮 Phần 5 — Dự đoán: Tổng hợp #1–#49 (49c ★)</option>
+            <option value="6">🔮 Phần 6 — Dự đoán: Tổng hợp #50–#98 (49c ★)</option>
+            <option value="7">🔮 Phần 7 — Dự đoán: Tổng hợp #99–#146 (48c ★)</option>
+            <option value="8">🔮 Phần 8 — Dự đoán: Tổng hợp #147–#194 (48c ★)</option>
         `;
         monSel.style.display = 'inline-block';
         monSel.innerHTML = `
@@ -605,19 +606,19 @@ function applyBankUI() {
         cntSel.innerHTML = `
             <option value="10">10 câu ★ (Lượt nhanh 8 phút)</option>
             <option value="20" selected>20 câu ★ (16 phút)</option>
-            <option value="49">49 câu ★ (Trọn 1 ca dự đoán)</option>
+            <option value="49">49 câu ★ (Trọn 1 phần dự đoán)</option>
             <option value="346">Tất cả câu lọc được</option>
         `;
     } else if (isGpM3) {
         sessSel.innerHTML = `
-            <option value="all">Tất cả 63 bài / 222 câu Mondai 3 (5 Ca)</option>
-            <option value="prac_only">⭐ Chỉ 46 Bài Đề Thật & Liên Từ (Ca 1–3 • 141c)</option>
-            <option value="pred_only">🔮 Chỉ 17 Bài Dự Đoán Taisaku (Ca 4–5 • 81c)</option>
-            <option value="1">Ca 1 — Chuyên đề Liên từ & Chỉ thị từ (47c)</option>
-            <option value="2">Ca 2 — Đọc Đục Lỗ Đề Thật #1–#10 (50c)</option>
-            <option value="3">Ca 3 — Đọc Đục Lỗ Đề Thật #11–#19 (44c)</option>
-            <option value="4">🔮 Ca 4 — Dự Đoán Đục Lỗ #1–#9 (41c)</option>
-            <option value="5">🔮 Ca 5 — Dự Đoán Đục Lỗ #10–#17 (40c)</option>
+            <option value="all">Tất cả 63 bài / 222 câu Mondai 3 (5 Phần)</option>
+            <option value="prac_only">⭐ Chỉ 46 Bài Đề Thật & Liên Từ (Phần 1–3 • 141c)</option>
+            <option value="pred_only">🔮 Chỉ 17 Bài Dự Đoán Taisaku (Phần 4–5 • 81c)</option>
+            <option value="1">Phần 1 — Chuyên đề Liên từ & Chỉ thị từ (47c)</option>
+            <option value="2">Phần 2 — Đọc Đục Lỗ Đề Thật #1–#10 (50c)</option>
+            <option value="3">Phần 3 — Đọc Đục Lỗ Đề Thật #11–#19 (44c)</option>
+            <option value="4">🔮 Phần 4 — Dự Đoán Đục Lỗ #1–#9 (41c)</option>
+            <option value="5">🔮 Phần 5 — Dự Đoán Đục Lỗ #10–#17 (40c)</option>
         `;
         monSel.style.display = 'inline-block';
         monSel.innerHTML = `
@@ -630,7 +631,7 @@ function applyBankUI() {
         cntSel.innerHTML = `
             <option value="15">15 câu (~3 bài văn)</option>
             <option value="25" selected>25 câu (~5 bài văn)</option>
-            <option value="45">45 câu (Trọn 1 ca)</option>
+            <option value="45">45 câu (Trọn 1 phần)</option>
             <option value="222">Tất cả câu lọc được</option>
         `;
     } else if (isPast) {
@@ -775,14 +776,14 @@ function applyBankUI() {
         `;
     } else {
         sessSel.innerHTML = `
-            <option value="all">Trộn tổng cả 352 câu (6 Buổi)</option>
-            <option value="extra">🆕 Chỉ 112 câu mới (Buổi 5 + Buổi 6)</option>
-            <option value="1">Chỉ Buổi 1 Gốc (60 câu)</option>
-            <option value="2">Chỉ Buổi 2 Gốc (60 câu)</option>
-            <option value="3">Chỉ Buổi 3 Gốc (60 câu)</option>
-            <option value="4">Chỉ Buổi 4 Gốc (60 câu)</option>
-            <option value="5">🔥 Chỉ Buổi 5 Mới — Ưu tiên & 2025–2026 (56 câu)</option>
-            <option value="6">🆕 Chỉ Buổi 6 Mới — Phủ kín đề thật (56 câu)</option>
+            <option value="all">Trộn tổng cả 352 câu (6 Phần)</option>
+            <option value="extra">🆕 Chỉ 112 câu mới (Phần 5 + Phần 6)</option>
+            <option value="1">Chỉ Phần 1 Gốc (60 câu)</option>
+            <option value="2">Chỉ Phần 2 Gốc (60 câu)</option>
+            <option value="3">Chỉ Phần 3 Gốc (60 câu)</option>
+            <option value="4">Chỉ Phần 4 Gốc (60 câu)</option>
+            <option value="5">🔥 Chỉ Phần 5 — Ưu tiên & 2025–2026 (56 câu)</option>
+            <option value="6">🆕 Chỉ Phần 6 — Phủ kín đề thật (56 câu)</option>
         `;
         monSel.style.display = 'inline-block';
         monSel.innerHTML = `
@@ -794,9 +795,9 @@ function applyBankUI() {
         `;
         cntSel.innerHTML = `
             <option value="15">15 câu (Lượt nhanh 4 phút)</option>
-            <option value="30" selected>30 câu (Nửa buổi 8 phút)</option>
-            <option value="56">56 câu (Trọn 1 buổi mới 14 phút)</option>
-            <option value="60">60 câu (Trọn 1 buổi gốc 15 phút)</option>
+            <option value="30" selected>30 câu (8 phút)</option>
+            <option value="56">56 câu (Trọn 1 phần mới 14 phút)</option>
+            <option value="60">60 câu (Trọn 1 phần gốc 15 phút)</option>
             <option value="352">Tất cả câu lọc được</option>
         `;
     }
@@ -916,13 +917,13 @@ function applyBankUI() {
                 <option value="trap_on">🔊 Bẫy M2: Âm On giống nhau (${onCnt} nhóm)</option>
                 <option value="trap_shape">👀 Bẫy M2: Hình dạng giống nhau (${shCnt} nhóm)</option>
                 <option value="trap_kun">🔀 Bẫy M2: Âm Kun dễ nhớ nhầm (${kunCnt} nhóm)</option>
-                <option value="new112">🆕 Chỉ 112 từ mới (Buổi 5–6)</option>
+                <option value="new112">🆕 Chỉ 112 từ mới (Phần 5–6)</option>
                 <option value="both">🔀 Nhóm Lẫn lộn M1 + M2 (27 từ)</option>
                 <option value="ge2">🔥 Ra thi ≥ 2 lần M1/M2 (65 từ)</option>
                 <option value="m1">Chỉ ra Mondai 1 (Kanji → Hira)</option>
                 <option value="m2">Chỉ ra Mondai 2 (Hira → Kanji)</option>
-                <option value="s5">Chỉ Buổi 5 (Ưu tiên & 2025–2026)</option>
-                <option value="s6">Chỉ Buổi 6 (Phủ kín)</option>
+                <option value="s5">Chỉ Phần 5 (Ưu tiên & 2025–2026)</option>
+                <option value="s6">Chỉ Phần 6 (Phủ kín)</option>
             `;
         }
     } else if (isHira) {
@@ -1539,14 +1540,14 @@ function renderLobby() {
             const predDiv = document.createElement('div');
             predDiv.className = 'past-section-divider';
             const predMetaTxt = activeBank === 'gp_m1'
-                ? '279 Câu Dự Đoán Ngữ Pháp M1 (Ca 7–Ca 12 • Đủ 6 chuyên đề)'
+                ? '279 Câu Dự Đoán Ngữ Pháp M1 (Phần 7–12 • Đủ 6 chuyên đề)'
                 : (activeBank === 'gp_star'
-                    ? '247 Câu Dự Đoán Dấu Sao ★ (Ca 4–Ca 8 • Khóa cặp 4 mảnh)'
-                    : '81 Câu / 17 Bài Văn Dự Đoán Mondai 3 (Ca 4–Ca 5 • Split-Screen)');
+                    ? '247 Câu Dự Đoán Dấu Sao ★ (Phần 4–8 • Khóa cặp 4 mảnh)'
+                    : '81 Câu / 17 Bài Văn Dự Đoán Mondai 3 (Phần 4–5 • Split-Screen)');
             predDiv.innerHTML = `
                 <div>
-                    <strong style="font-size: 15px; color: var(--hub-text);"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--primary);"></i> Đợt 2: Kho Câu Hỏi Dự Đoán Taisaku (予想問題)</strong>
-                    <div style="font-size: 12px; color: var(--hub-text-sub); margin-top: 2px;">${predMetaTxt} — tách riêng khỏi bộ Đề Thật phía trên để luyện tăng tốc sau khi nắm chắc nền!</div>
+                    <strong style="font-size: 15px; color: var(--hub-text);"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--primary);"></i> Kho Câu Hỏi Dự Đoán Taisaku (予想問題)</strong>
+                    <div style="font-size: 12px; color: var(--hub-text-sub); margin-top: 2px;">${predMetaTxt} — tách riêng khỏi bộ Đề Thật phía trên để luyện thêm khi cần!</div>
                 </div>
                 <span class="tier-pill pred">🔮 Dự Đoán Taisaku</span>
             `;
@@ -1781,13 +1782,13 @@ function renderPastExamsLobby(container, sidebarChecklist) {
                     ${examMistakes > 0 ? `⚠️ ${examMistakes} câu sai` : '✨ Sạch lỗi'}
                 </span>
             </div>
-            <div style="font-size: 11.5px; font-weight: 700; color: var(--hub-text-sub); text-transform: uppercase;">${isDrill ? '⚡ Chữa ngay theo 2 Ca JLPT:' : '⏱️ Thi thử chuẩn phòng thi (2 Ca):'}</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--hub-text-sub); text-transform: uppercase;">${isDrill ? '⚡ Chữa ngay theo 2 Phần thi JLPT:' : '⏱️ Thi thử chuẩn phòng thi (2 Phần):'}</div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <button class="${mainBtnCls}" style="flex: 1; min-width: min(100%, 145px);" onclick="launchPastExam('${meta.exam_id}', 'shift1')">
-                    <i class="fa-solid ${modeIcon}"></i> ${isDrill ? 'Chữa Ca 1' : 'Ca 1'}: Từ vựng (${c.moji_goi}c${isDrill ? '' : ' • 30p'})
+                    <i class="fa-solid ${modeIcon}"></i> ${isDrill ? 'Chữa Phần 1' : 'Phần 1'}: Từ vựng (${c.moji_goi}c${isDrill ? '' : ' • 30p'})
                 </button>
                 <button class="${mainBtnCls}" style="flex: 1; min-width: min(100%, 165px);" onclick="launchPastExam('${meta.exam_id}', 'shift2')">
-                    <i class="fa-solid ${modeIcon}"></i> ${isDrill ? 'Chữa Ca 2' : 'Ca 2'}: NP + ĐH (${ca2Count}c${isDrill ? '' : ' • 70p'})
+                    <i class="fa-solid ${modeIcon}"></i> ${isDrill ? 'Chữa Phần 2' : 'Phần 2'}: NP + ĐH (${ca2Count}c${isDrill ? '' : ' • 70p'})
                 </button>
             </div>
             <div class="past-split-row">
@@ -1885,11 +1886,11 @@ function launchPastExam(examId, partType, overrideMode = null) {
         customSeconds = exam.custom_seconds || (20 * 60);
     } else if (partType === 'shift1' || partType === 'moji_goi') {
         pool = exam.questions.filter(q => q.section === 'moji_goi');
-        partTitle = partType === 'shift1' ? 'Ca 1: Từ vựng (30p)' : 'Tách lẻ: Từ vựng (30p)';
+        partTitle = partType === 'shift1' ? 'Phần 1: Từ vựng (30p)' : 'Tách lẻ: Từ vựng (30p)';
         customSeconds = 30 * 60;
     } else if (partType === 'shift2') {
         pool = exam.questions.filter(q => q.section === 'bunpou' || q.section === 'dokkai');
-        partTitle = 'Ca 2: Ngữ pháp + Đọc hiểu (70p)';
+        partTitle = 'Phần 2: Ngữ pháp + Đọc hiểu (70p)';
         customSeconds = 70 * 60;
     } else if (partType === 'bunpou') {
         pool = exam.questions.filter(q => q.section === 'bunpou');
@@ -2031,7 +2032,7 @@ function renderHistoryLog() {
     if (cntEl) cntEl.textContent = logs.length;
 
     if (logs.length === 0) {
-        container.innerHTML = `<div style="font-size: 13px; color: var(--hub-text-sub); padding: 12px; text-align: center; background: var(--hub-surface-2); border-radius: 10px;">Chưa có lịch sử bài nộp nào cho kho ${getBankCfg().name}. Hoàn thành Ca 1 để lưu cột mốc đầu tiên nhé!</div>`;
+        container.innerHTML = `<div style="font-size: 13px; color: var(--hub-text-sub); padding: 12px; text-align: center; background: var(--hub-surface-2); border-radius: 10px;">Chưa có lịch sử bài nộp nào cho kho ${getBankCfg().name}. Hoàn thành một bài luyện để lưu cột mốc đầu tiên nhé!</div>`;
         return;
     }
 
@@ -3320,7 +3321,7 @@ function finishExamSession(timedOut = false) {
     document.getElementById('res-headline').textContent = pct >= 85
         ? `🏆 Quá đỉnh! ${bankShort} đạt phong độ đỗ rất chắc!`
         : (pct >= 65 ? '🔥 Khá ổn! Vá kỹ các câu sai bên dưới là tăng vọt điểm ngay.' : '⚡ Đã bắt sống được nhiều lỗ hổng quan trọng — Chữa sâu & Phục thù ngay!');
-    document.getElementById('res-subtext').textContent = `Sai ${wrongCnt} câu • Gắn cờ đoán bừa ${flagCnt} câu (Tất cả đã lưu vào Kho Phục Thù [0/2] và đồng bộ sang Chiến Dịch N3).`;
+    document.getElementById('res-subtext').textContent = `Sai ${wrongCnt} câu • Gắn cờ đoán bừa ${flagCnt} câu (Tất cả đã lưu vào Kho Phục Thù [0/2] và đồng bộ sang Tổng Quan N3).`;
 
     document.getElementById('res-score-big').textContent = `${totalCorrect} / ${total}`;
     document.getElementById('res-pct-lbl').textContent = `${pct}% chính xác`;
@@ -3351,7 +3352,7 @@ function renderJlptScorePanel(est) {
     const langVal = est.langScore !== null ? `${est.langScore} / 60` : 'Chưa thi phần này';
     const langCls = est.langScore === null ? '' : (est.langCritical ? 'is-fail' : 'is-pass');
     const langSub = est.langScore === null
-        ? 'Hãy làm thêm Ca 1 Từ vựng / Ngữ pháp để ước lượng'
+        ? 'Hãy làm thêm Phần 1 Từ vựng / Ngữ pháp để ước lượng'
         : (est.langCritical
             ? '⚠️ CẢNH BÁO ĐIỂM LIỆT (<19/60)! Cần phục thù ngay.'
             : (est.isPartialLang ? '✅ Qua liệt ≥19 (Ước lượng theo phần lẻ)' : '✅ Vượt ngưỡng điểm liệt (≥19/60)'));
@@ -3359,7 +3360,7 @@ function renderJlptScorePanel(est) {
     const readVal = est.readScore !== null ? `${est.readScore} / 60` : 'Chưa thi phần này';
     const readCls = est.readScore === null ? '' : (est.readCritical ? 'is-fail' : 'is-pass');
     const readSub = est.readScore === null
-        ? 'Hãy làm thêm Ca 2 / Đọc hiểu để ước lượng'
+        ? 'Hãy làm thêm Phần 2 / Đọc hiểu để ước lượng'
         : (est.readCritical
             ? '⚠️ CẢNH BÁO ĐIỂM LIỆT (<19/60)! Cần đọc lại căn cứ Dokkai.'
             : '✅ Vượt ngưỡng điểm liệt (≥19/60 • Có trọng số M5–M6)');
@@ -3370,7 +3371,7 @@ function renderJlptScorePanel(est) {
         const agg = getExamAggregateScore(activeSession.pastExamId);
         if (agg && agg.total120 !== null) {
             aggTotal = agg.total120;
-            aggNote = `Tổng hợp Ca 1 + Ca 2 kỳ ${getPastExamShortLabel(activeSession.pastExamId)}`;
+            aggNote = `Tổng hợp Phần 1 + Phần 2 kỳ ${getPastExamShortLabel(activeSession.pastExamId)}`;
         }
     }
     const totCls = aggTotal === null ? '' : ((est.langCritical || est.readCritical) ? 'is-fail' : (aggTotal >= 70 ? 'is-pass' : ''));

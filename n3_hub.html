@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chiến Dịch JLPT N3 (46 Ngày) - Lấp Lỗ Hổng & Thực Chiến</title>
+    <title>Ôn Tập JLPT N3 — Ngữ Pháp, Đọc Hiểu & Sổ Tay Lỗ Hổng</title>
     
     <!-- Google Fonts: Outfit & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -631,8 +631,8 @@
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="logo">
-                    <i class="fa-solid fa-fire-flame-curved"></i>
-                    <span>Chiến Dịch N3</span>
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Ôn Tập N3</span>
                 </div>
                 <button class="sidebar-close-btn" id="sidebar-close-btn" title="Đóng menu">
                     <i class="fa-solid fa-xmark"></i>
@@ -641,7 +641,7 @@
 
             <!-- 4-Way Global Navigation -->
             <div class="nav-switcher">
-                <a href="n3_hub.html" class="active"><i class="fa-solid fa-bullseye"></i> Chiến Dịch</a>
+                <a href="n3_hub.html" class="active"><i class="fa-solid fa-compass"></i> Tổng Quan</a>
                 <a href="luyen_de.html"><i class="fa-solid fa-file-pen"></i> Luyện Đề</a>
                 <a href="index.html"><i class="fa-solid fa-language"></i> Hán Tự</a>
                 <a href="vocab.html"><i class="fa-solid fa-book"></i> Từ Vựng</a>
@@ -651,12 +651,12 @@
                 <!-- Search Grammar -->
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="grammar-search-input" placeholder="Tìm 100 ngữ pháp N3...">
+                    <input type="text" id="grammar-search-input" placeholder="Tìm 94 ngữ pháp N3...">
                 </div>
 
                 <!-- Grammar Mastery Filter -->
                 <div class="filter-section">
-                    <h3>Trạng thái 100 Ngữ pháp</h3>
+                    <h3>Trạng thái 94 Ngữ pháp N3</h3>
                     <div class="filter-options">
                         <button class="filter-btn active" data-gstatus="all">
                             <span class="dot all"></span>Tất cả (<span id="gcount-all">0</span>)
@@ -670,25 +670,6 @@
                         <button class="filter-btn" data-gstatus="mastered">
                             <span class="dot mastered"></span>Đã nắm chắc (<span id="gcount-mastered">0</span>)
                         </button>
-                    </div>
-                </div>
-
-                <!-- Phase Roadmap Summary -->
-                <div class="filter-section">
-                    <h3>Lộ trình 46 Ngày (Lấp Lỗ Hổng)</h3>
-                    <div style="font-size: 12.5px; color: var(--hub-text-body); display: flex; flex-direction: column; gap: 10px; line-height: 1.5;">
-                        <div style="padding: 10px 12px; border-radius: 10px; background: var(--hub-surface-2); border-left: 3px solid var(--primary);">
-                            <strong style="color: var(--hub-text);">GĐ 1 (21/10 - 04/11):</strong><br>
-                            Rà soát nhanh 100 Ngữ pháp + 880 Từ vựng, tách các mục quên vào SRS.
-                        </div>
-                        <div style="padding: 10px 12px; border-radius: 10px; background: var(--hub-surface-2); border-left: 3px solid #f59e0b;">
-                            <strong style="color: var(--hub-text);">GĐ 2 (05/11 - 22/11):</strong><br>
-                            Xử lý tử huyệt Dấu sao ★, Giải phẫu Dokkai & Phản xạ Choukai.
-                        </div>
-                        <div style="padding: 10px 12px; border-radius: 10px; background: var(--hub-surface-2); border-left: 3px solid #10b981;">
-                            <strong style="color: var(--hub-text);">GĐ 3 (23/11 - 05/12):</strong><br>
-                            Luyện đề bấm giờ & Xóa sạch Sổ tay Lỗ hổng SRS.
-                        </div>
                     </div>
                 </div>
 
@@ -710,7 +691,7 @@
                         <i class="fa-solid fa-bars"></i>
                     </button>
                     <div class="mobile-switch-links" style="font-size: 12px;">
-                        <a href="n3_hub.html" class="active">Chiến Dịch</a>
+                        <a href="n3_hub.html" class="active">Tổng Quan</a>
                         <a href="luyen_de.html">Luyện Đề</a>
                         <a href="index.html">Hán Tự</a>
                         <a href="vocab.html">Từ Vựng</a>
@@ -722,10 +703,10 @@
 
                 <div class="tab-selectors">
                     <button class="tab-btn active" data-tab="dashboard">
-                        <i class="fa-solid fa-compass"></i> Trạm 46 Ngày
+                        <i class="fa-solid fa-compass"></i> Tổng Quan
                     </button>
                     <button class="tab-btn" data-tab="grammar">
-                        <i class="fa-solid fa-puzzle-piece"></i> 100 Ngữ Pháp & Bẫy
+                        <i class="fa-solid fa-puzzle-piece"></i> 94 Ngữ Pháp & Bẫy
                     </button>
                     <button class="tab-btn" data-tab="dojo">
                         <i class="fa-solid fa-star"></i> Luyện Đề ★ & SRS
@@ -747,19 +728,15 @@
 
             <div class="content-container">
                 <!-- ==========================================
-                     TAB 1: DASHBOARD CHIẾN DỊCH 46 NGÀY
+                     TAB 1: TỔNG QUAN ÔN TẬP N3
                      ========================================== -->
                 <section class="tab-content active" id="tab-dashboard">
                     <div class="campaign-banner">
                         <div class="countdown-box">
-                            <div class="countdown-number">
-                                <div id="days-left-num">46</div>
-                                <span>Ngày tới JLPT</span>
-                            </div>
                             <div>
-                                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--primary);">Chiến dịch Lấp Lỗ Hổng N3 • Đích đến 06/12/2026</span>
-                                <h2 style="font-size: 22px; margin: 4px 0; color: var(--hub-text);">Hôm nay chúng ta săn và lấp lỗ hổng nào?</h2>
-                                <p style="font-size: 14px; color: var(--hub-text-body);">Chẩn đoán nhanh qua thẻ và câu hỏi bẫy — câu nào sai hoặc ngập ngừng sẽ tự động gom vào Sổ tay Lỗ hổng SRS.</p>
+                                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--primary);">Trung Tâm Ôn Tập JLPT N3 • Tự Do & Thực Chất</span>
+                                <h2 style="font-size: 22px; margin: 4px 0; color: var(--hub-text);">Hôm nay bạn muốn ôn tập phần nào?</h2>
+                                <p style="font-size: 14px; color: var(--hub-text-body);">Chọn bất kỳ kho kiến thức nào để rà soát — mọi câu sai hoặc ngập ngừng sẽ tự động gom vào Sổ tay Lỗ hổng SRS để ôn lại.</p>
                             </div>
                         </div>
 
@@ -781,33 +758,41 @@
                             <div class="stat-pill">
                                 <i class="fa-solid fa-chart-line" style="color: #10b981;"></i>
                                 <div>
-                                    <span class="stat-val" id="est-score">78 / 180</span>
-                                    <span class="stat-lbl">Điểm N3 dự kiến</span>
+                                    <span class="stat-val" id="est-score">0%</span>
+                                    <span class="stat-lbl">Tiến độ thực chất</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="dashboard-grid">
-                        <!-- Daily Quests -->
+                        <!-- Quick Study Shortcuts (Free-form, no forced daily schedule) -->
                         <div class="panel-card">
                             <h3>
-                                <span><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Nhiệm Vụ Hàng Ngày (Daily Quests)</span>
-                                <span style="font-size: 12.5px; color: var(--hub-text-sub); font-weight: 500;" id="today-date-label">Hôm nay</span>
+                                <span><i class="fa-solid fa-layer-group" style="color: var(--primary);"></i> Chọn Phần Ôn Tập Nhanh</span>
                             </h3>
-                            <div class="quest-list" id="daily-quest-list">
-                                <!-- Dynamic Quests -->
-                            </div>
-                            <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
-                                <button class="btn-pill" onclick="switchHubTab('dojo')">
-                                    <i class="fa-solid fa-star" style="color: #f59e0b;"></i> Giải 5 câu Dấu sao ★
+                            <p style="font-size: 13.5px; color: var(--hub-text-body); margin-bottom: 14px; line-height: 1.55;">
+                                Học theo đúng nhịp của bạn — không ép khung ngày hay thứ tự cố định. Chọn nhanh khu vực cần củng cố bên dưới:
+                            </p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+                                <button class="btn-pill" style="justify-content: flex-start; padding: 11px 14px;" onclick="switchHubTab('grammar')">
+                                    <i class="fa-solid fa-puzzle-piece" style="color: var(--primary);"></i> 94 Ngữ pháp & Cặp bẫy
                                 </button>
-                                <button class="btn-pill" onclick="switchHubTab('grammar')">
-                                    <i class="fa-solid fa-bolt" style="color: var(--primary);"></i> Quét 10 Ngữ pháp N3
+                                <button class="btn-pill" style="justify-content: flex-start; padding: 11px 14px;" onclick="switchHubTab('dojo')">
+                                    <i class="fa-solid fa-star" style="color: #f59e0b;"></i> Luyện Dấu sao ★ & SRS
                                 </button>
-                                <button class="btn-pill" onclick="switchHubTab('dokkai')">
-                                    <i class="fa-solid fa-magnifying-glass" style="color: #10b981;"></i> Giải phẫu 1 bài Dokkai
+                                <button class="btn-pill" style="justify-content: flex-start; padding: 11px 14px;" onclick="switchHubTab('dokkai')">
+                                    <i class="fa-solid fa-book-open-reader" style="color: #10b981;"></i> Giải phẫu Đọc hiểu & Nghe
                                 </button>
+                                <a class="btn-pill" style="justify-content: flex-start; padding: 11px 14px; text-decoration: none;" href="luyen_de.html">
+                                    <i class="fa-solid fa-file-pen" style="color: var(--primary);"></i> Kho Luyện Đề N3
+                                </a>
+                                <a class="btn-pill" style="justify-content: flex-start; padding: 11px 14px; text-decoration: none;" href="vocab.html">
+                                    <i class="fa-solid fa-book" style="color: #3b82f6;"></i> 880 Từ vựng Mimikara
+                                </a>
+                                <a class="btn-pill" style="justify-content: flex-start; padding: 11px 14px; text-decoration: none;" href="index.html">
+                                    <i class="fa-solid fa-language" style="color: #10b981;"></i> 1000 Hán tự
+                                </a>
                             </div>
                         </div>
 
@@ -818,8 +803,8 @@
                             </h3>
                             <div class="skill-bar-item">
                                 <div class="skill-bar-top">
-                                    <span>🧩 100 Ngữ pháp N3 trọng tâm</span>
-                                    <span id="mastery-grammar-txt">0 / 62 cụm</span>
+                                    <span>🧩 94 Ngữ pháp N3 trọng tâm</span>
+                                    <span id="mastery-grammar-txt">0 / 94 mẫu</span>
                                 </div>
                                 <div class="skill-track">
                                     <div class="skill-fill" id="mastery-grammar-bar" style="width: 0%; background: var(--primary);"></div>
@@ -885,12 +870,12 @@
                 </section>
 
                 <!-- ==========================================
-                     TAB 2: 100 NGỮ PHÁP N3 & CẶP DỄ NHẦM
+                     TAB 2: 94 NGỮ PHÁP N3 & CẶP DỄ NHẦM
                      ========================================== -->
                 <section class="tab-content" id="tab-grammar">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                         <div>
-                            <h2 style="color: var(--hub-text);">🧩 Kho Vũ Khí 100 Ngữ Pháp N3 & Phân Biệt Cặp Dễ Nhầm</h2>
+                            <h2 style="color: var(--hub-text);">🧩 Kho 94 Ngữ Pháp N3 & Phân Biệt Cặp Dễ Nhầm</h2>
                             <p style="font-size: 14px; color: var(--hub-text-sub);">Trích xuất trực tiếp từ giáo trình của bạn, bổ sung cấu trúc nối và mẹo tránh bẫy JLPT.</p>
                         </div>
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1094,18 +1079,31 @@
                         <!-- Right: Choukai Mondai 4 & 5 Reflex -->
                         <div class="panel-card">
                             <h3>
-                                <span><i class="fa-solid fa-headphones" style="color: #ec4899;"></i> Phản Xạ Nghe Tức Thì (Choukai Mondai 4 & 5)</span>
-                                <span id="choukai-idx-lbl" style="font-size: 13px; color: var(--hub-text-sub);">1/5</span>
+                                <span><i class="fa-solid fa-headphones" style="color: #ec4899;"></i> Phản Xạ Nghe Tức Thì (M4 & M5 Đề Thật)</span>
+                                <span id="choukai-idx-lbl" style="font-size: 13px; color: var(--hub-text-sub);">1/31</span>
                             </h3>
-                            <p style="font-size: 13.5px; color: var(--hub-text-sub); margin-bottom: 16px;">
-                                Luyện phản xạ tai nghe không nhìn chữ: Bấm <strong>Phát câu nói</strong>, chọn ngay câu đáp lại tự nhiên nhất trong 3 giây!
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;">
+                                <select id="choukai-filter-select" class="quiz-select" style="flex: 1; min-width: 170px; padding: 7px 11px; border-radius: 8px; background: var(--hub-surface-2); color: var(--hub-text); border: 1px solid var(--hub-border-strong); font-size: 13px;">
+                                    <option value="all">Tất cả (31 câu M4 & M5)</option>
+                                    <option value="m5">⚡ Chỉ Mondai 5 — Phản xạ nhanh (22 câu)</option>
+                                    <option value="m4">💬 Chỉ Mondai 4 — Phát ngôn tình huống (9 câu)</option>
+                                    <option value="2023_12">📜 Đề thật T12/2023 (13 câu)</option>
+                                    <option value="2026_07">📜 Đề thật T7/2026 (13 câu)</option>
+                                    <option value="trap">⚠️ Câu có Khẩu ngữ rút gọn / Bẫy</option>
+                                </select>
+                                <button class="btn-pill" id="choukai-random-btn" style="padding: 7px 12px; font-size: 12.5px;" title="Chọn ngẫu nhiên 1 câu nghe">
+                                    <i class="fa-solid fa-shuffle"></i> Ngẫu nhiên
+                                </button>
+                            </div>
+                            <p style="font-size: 13.5px; color: var(--hub-text-sub); margin-bottom: 14px;">
+                                Luyện phản xạ tai nghe không nhìn chữ: Bấm <strong>Phát câu nói</strong>, chọn ngay câu đáp lại tự nhiên nhất trong 3 giây! Câu sai tự đồng bộ vào <strong>Sổ tay SRS</strong>.
                             </p>
 
-                            <div style="padding: 20px; border-radius: 14px; background: var(--hub-surface-2); border: 1px solid var(--hub-border); text-align: center; margin-bottom: 18px;">
-                                <div id="choukai-situation" style="font-size: 14px; color: var(--primary); font-weight: 700; margin-bottom: 14px;"></div>
-                                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <div style="padding: 18px; border-radius: 14px; background: var(--hub-surface-2); border: 1px solid var(--hub-border); text-align: center; margin-bottom: 16px;">
+                                <div id="choukai-situation" style="font-size: 14px; color: var(--primary); font-weight: 700; margin-bottom: 12px;"></div>
+                                <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
                                     <button class="btn-pill primary" id="choukai-play-normal">
-                                        <i class="fa-solid fa-play"></i> Phát Tốc Độ Chuẩn (1.0x)
+                                        <i class="fa-solid fa-play"></i> Phát Chuẩn (1.0x)
                                     </button>
                                     <button class="btn-pill" id="choukai-play-slow">
                                         <i class="fa-solid fa-gauge-simple-low"></i> Nghe Chậm (0.8x)
@@ -1114,17 +1112,32 @@
                                         <i class="fa-solid fa-eye"></i> Mở Script
                                     </button>
                                 </div>
-                                <div id="choukai-script-box" style="display: none; margin-top: 14px; font-size: 18px; font-weight: 700; color: var(--hub-warn-text);"></div>
+                                <div id="choukai-trap-tag" style="display: none; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--hub-warn-text);"></div>
+                                <div id="choukai-script-box" style="display: none; margin-top: 12px; font-size: 17px; font-weight: 700; color: var(--hub-warn-text); line-height: 1.55;"></div>
                             </div>
 
                             <div id="choukai-options-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
-                            <div id="choukai-feedback-box" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--hub-ok-bg); border: 1px solid var(--hub-ok-border); font-size: 14px; color: var(--hub-text-body);"></div>
+                            <div id="choukai-feedback-box" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--hub-ok-bg); border: 1px solid var(--hub-ok-border); font-size: 14px; color: var(--hub-text-body); line-height: 1.6;"></div>
 
                             <div style="margin-top: 16px; display: flex; justify-content: space-between;">
                                 <button class="btn-pill" id="choukai-prev-btn"><i class="fa-solid fa-arrow-left"></i> Câu trước</button>
                                 <button class="btn-pill" id="choukai-next-btn">Câu nghe tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Spoken Contraction Decoder Panel (59-66 occurrences per JLPT N3 listening test) -->
+                    <div class="panel-card" style="margin-top: 20px;">
+                        <h3>
+                            <span><i class="fa-solid fa-ear-listen" style="color: #ec4899;"></i> Bảng Giải Mã 14 Khẩu Ngữ Rút Gọn Nghe Hiểu N3 (Xuất hiện 59–66 lần / đề)</span>
+                            <span style="font-size: 12px; color: var(--hub-text-sub); font-weight: 600;">Bấm nút loa 🔊 để tai quen âm nói thực tế</span>
+                        </h3>
+                        <p style="font-size: 13.5px; color: var(--hub-text-body); margin-bottom: 14px; line-height: 1.55;">
+                            Trong băng nghe JLPT N3, người Nhật hầu như <strong>không đọc đầy đủ dạng sách giáo khoa</strong>. Hãy nghe và nhại lại (Shadowing) từng cặp dưới đây để không bị "điếc tốc độ" ở M1, M2, M5:
+                        </p>
+                        <div id="contraction-decoder-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+                            <!-- Injected by JS -->
                         </div>
                     </div>
                 </section>
