@@ -129,48 +129,260 @@ const CRAM_N4_CORE_RULES = [
 ];
 
 const CRAM_VERB_CONJUGATION = [
-    { form: 'Thể ます', g1: 'Cột い + ます (書きます)', g2: 'Bỏ る + ます (食べます)', g3: 'します / 来(き)ます', use: 'Lịch sự; ghép +やすい / にくい / すぎる / 始める / 終わる / 続ける' },
-    { form: 'Thể て / た', g1: 'う・つ・る→って • む・ぶ・ぬ→んで • く→いて (行く→行って) • ぐ→いで • す→して', g2: 'Bỏ る + て/た (食べて)', g3: 'して / 来(き)て', use: 'Vておく・Vてみる・Vてしまう・Vてある・Vてくる・Vたばかり・Vたまま' },
-    { form: 'Thể ない', g1: 'Cột あ + ない (う→わない: 買わない)', g2: 'Bỏ る + ない (食べない)', g3: 'しない / 来(こ)ない', use: 'Vないで・Vずに (không làm mà)・Vなければならない・Vなくてもいい' },
-    { form: 'Thể Khả năng', g1: 'Cột え + る (書ける・行ける)', g2: 'Bỏ る + られる (食べられる)', g3: 'できる / 来(こ)られる', use: 'Có thể làm (trợ từ を → が). Hay dùng trong Vられるようになる' },
-    { form: 'Thể Điều kiện ば', g1: 'Cột え + ば (書けば)', g2: 'Bỏ る + れば (食べれば)', g3: 'すれば / 来(く)れば', use: 'Nếu... thì; cặp hô ứng VばVるほど (càng... càng...)' },
-    { form: 'Thể Bị động', g1: 'Cột あ + れる (書かれる)', g2: 'Bỏ る + られる (食べられる)', g3: 'される / 来(こ)られる', use: 'Bị/được ai làm ([Ai]にVられる). Ra liên tục M1 (建てられた / 続けられている)' },
-    { form: 'Thể Sai khiến', g1: 'Cột あ + せる (書かせる)', g2: 'Bỏ る + させる (食べさせる)', g3: 'させる / 来(こ)させる', use: 'Bắt / cho phép ai làm. Lịch sự xin phép: Vさせていただけませんか' },
-    { form: 'Sai khiến bị động', g1: 'Cột あ + される (待たされる) ※す→させられる', g2: 'Bỏ る + させられる (食べさせられる)', g3: 'させられる / 来(こ)させられる', use: 'BỊ BẮT phải làm (miễn cưỡng). VD: 30分以上待たされた (7/2026 Q9!)' }
+    {
+        id: 'v_dict',
+        form: '1. Thể từ điển (る)',
+        g1: 'Giữ nguyên đuôi cột う (書く・買う)',
+        g2: 'Giữ nguyên đuôi る (食べる・見る)',
+        g3: 'する / 来(く)る',
+        purpose: 'Dạng gốc tra từ điển; dùng để nói thân mật ở hiện tại/tương lai, bổ nghĩa trực tiếp cho danh từ (読む本 = sách sẽ đọc), và làm gốc nối cho hàng loạt mẫu N4–N3.',
+        patterns: ['Vる + ことができる', 'Vる + つもりだ', 'Vる + まえに', 'Vる + ことにする / ことになる', 'Vる + ようにする', 'Vる + たびに', 'Vる + うちに', 'Vる + ところだ (sắp sửa)', 'Vる + はずだ / わけだ'],
+        examples: [
+            { jp: 'この歌を聞くたびに、大学時代のことを思い出す。', vi: 'Cứ mỗi lần nghe bài hát này tôi lại nhớ thời đại học. (Đề 7/2024)' },
+            { jp: 'これから銀行に行くところなんです。', vi: 'Tôi sắp sửa đi đến ngân hàng đây ạ. (Đề 12/2024)' }
+        ],
+        trap: 'Nhóm I có nhiều động từ kết thúc bằng る (帰る・入る・走る・知る・切る・減る) — ĐỪNG nhầm sang Nhóm II khi chia các thể khác!',
+        sourceBank: 'gp_m1',
+        matchRe: /たびに|うちに|つもり|ことにする|ことになる|ようにする|ところだ/,
+        extraPastIds: ['2021_12_bd_5', '2022_07_bd_6', '2022_07_bd_8', '2022_07_bd_12', '2022_12_bd_8', '2023_07_bd_10', '2023_12_bd_18']
+    },
+    {
+        id: 'v_masu',
+        form: '2. Thể lịch sự (ます)',
+        g1: 'う → い + ます (書きます)',
+        g2: 'Bỏ る + ます (食べます)',
+        g3: 'します / 来(き)ます',
+        purpose: 'Dùng trong giao tiếp lịch sự hàng ngày. Trong đề JLPT N3, phần gốc Vます (bỏ ます đi) là "móc khóa" để ghép thành động từ kép, tính từ ghép và kính ngữ.',
+        patterns: ['Vます + やすい / にくい', 'Vます + すぎる', 'Vます + 始める / 終わる / 続ける', 'Vます + だす (chợt bật ra)', 'Vます + かける (đang dở)', 'Vます + そうだ (có vẻ sắp)', 'Vます + ながら', 'お + Vます + になる / する'],
+        examples: [
+            { jp: '急に雨が降りだしたので、近くの喫茶店に入った。', vi: 'Đột nhiên trời đổ mưa nên tôi vội vào quán cà phê gần đó. (Đề 7/2023)' },
+            { jp: '革の靴にこのクリームを塗ると、汚れがつきにくくなる。', vi: 'Bôi kem này lên giày da thì vết bẩn sẽ khó bám hơn. (Đề 7/2026)' }
+        ],
+        trap: 'Hậu tố ghép như すぎる / にくい / やすい / だす / 続ける / そうだ LUÔN nối trực tiếp vào gốc Vます (使い続ける ✓, KHÔNG dùng 使う続ける ✗).',
+        sourceBank: 'gp_m1',
+        matchRe: /続ける|だす|にくい|やすい|すぎる|かけ|終わる|始める|そうにない|落ちそう/,
+        extraPastIds: ['2021_12_bd_6', '2021_12_bd_10', '2021_12_bd_12', '2022_07_bd_10', '2023_07_bd_5', '2023_07_bd_11', '2023_12_bd_12']
+    },
+    {
+        id: 'v_nai',
+        form: '3. Thể phủ định (ない)',
+        g1: 'う → あ + ない ※う→わない',
+        g2: 'Bỏ る + ない (食べない)',
+        g3: 'しない / 来(こ)ない',
+        purpose: 'Phủ định thân mật ("không làm") và tạo toàn bộ nhóm mẫu nghĩa vụ (phải làm), miễn trừ (không cần làm), hoặc làm việc B mà không làm việc A.',
+        patterns: ['Vないでください', 'Vなければならない / ないと', 'Vなくてもいい', 'Vないほうがいい', 'Vないで / Vずに (không làm mà)', '少しも / 決して / 1ページも + Vない', 'しか + Vない'],
+        examples: [
+            { jp: '朝ごはんを食べずに、会社へ行ってしまった。', vi: 'Tôi đã đi làm luôn mà không ăn sáng.' },
+            { jp: '明日の授業までにテキストを読んでおかなければならない。', vi: 'Trước buổi học ngày mai tôi phải đọc sẵn giáo trình. (Đề 7/2023)' }
+        ],
+        trap: '2 ngoại lệ chết người: (1) Đuôi う đổi thành わ chứ KHÔNG phải あ (買う → 買わない, 言う → 言わない); (2) ある phủ định là ない (KHÔNG có あらない); (3) Vずに = Vないで, riêng する → せずに!',
+        sourceBank: 'gp_m1',
+        matchRe: /ずに|ないで|なければ|なくてもいい|ないほうがいい|しか/,
+        extraPastIds: ['2022_12_bd_7', '2023_07_bd_3', '2023_07_bd_8', '2023_12_bd_5', '2023_12_bd_10']
+    },
+    {
+        id: 'v_te',
+        form: '4. Thể て',
+        g1: 'う・つ・る→って / む・ぶ・ぬ→んで / く→いて / ぐ→いで / す→して',
+        g2: 'Bỏ る + て (食べて)',
+        g3: 'して / 来(き)て',
+        purpose: '"Keo dán đa năng" số 1 tiếng Nhật: nối chuỗi hành động, nêu nguyên nhân nhẹ, yêu cầu, và ghép toàn bộ hệ thống trợ động từ N4–N3 xuất hiện dày nhất trong đề.',
+        patterns: ['Vている (đang / trạng thái)', 'Vておく (làm sẵn — khẩu ngữ 〜とく)', 'Vてある (đã làm sẵn)', 'Vてみる (thử làm)', 'Vてしまう (lỡ mất / xong hết)', 'Vてくる / Vていく', 'Vてほしい', 'Vてあげる / くれる / もらう', 'Vてもいい / Vても (dù)'],
+        examples: [
+            { jp: 'この会議室、あとでまた使うので、エアコンはつけたままにしておいてください。', vi: 'Phòng họp này lát nữa dùng tiếp nên hãy cứ để điều hòa bật sẵn nhé. (Đề 7/2024)' },
+            { jp: '料理の楽しさを子どもたちに知ってほしいと思っている。', vi: 'Tôi muốn các em nhỏ biết được niềm vui của việc nấu ăn. (Đề 7/2026)' }
+        ],
+        trap: 'Ngoại lệ BẮT BUỘC thuộc: 行く → 行って (KHÔNG phải 行いて!). Khi đi với 来る đọc là きて (khác với こない / くる).',
+        sourceBank: 'gp_m1',
+        matchRe: /ておく|てお|てある|てみ|てしま|てくる|てきた|てほしい|ても/,
+        extraPastIds: ['2021_12_bd_7', '2021_12_bd_9', '2021_12_bd_13', '2022_07_bd_11', '2022_12_bd_13', '2023_07_bd_13', '2023_12_bd_6', '2023_12_bd_15', '2023_12_bd_17']
+    },
+    {
+        id: 'v_ta',
+        form: '5. Thể quá khứ (た)',
+        g1: 'Giống Thể て, đổi て→た / で→だ',
+        g2: 'Bỏ る + た (食べた)',
+        g3: 'した / 来(き)た',
+        purpose: 'Diễn tả hành động đã xảy ra (quá khứ thông thường), trải nghiệm, lời khuyên "nên làm", và các mốc trạng thái vừa mới xong / giữ nguyên.',
+        patterns: ['Vたほうがいい (nên làm)', 'Vたことがある (đã từng)', 'Vたり〜Vたりする', 'Vたら (nếu / sau khi)', 'Vたばかり (vừa mới xong)', 'Vたところ (vừa tức thì)', 'Vたまま (giữ nguyên trạng thái)', 'Vたとおり (đúng như)', 'Vたっきり'],
+        examples: [
+            { jp: '大事なレシートをズボンのポケットに入れたまま洗濯してしまった。', vi: 'Tôi để nguyên hóa đơn quan trọng trong túi quần rồi giặt mất. (Đề 12/2024)' },
+            { jp: '熱が下がっても、五日間薬を飲んだほうがいいでしょうか。', vi: 'Dù hạ sốt rồi tôi vẫn nên uống thuốc đủ 5 ngày phải không ạ? (Đề 7/2025)' }
+        ],
+        trap: 'Bẫy siêu hay sai ở M1: Khuyên NÊN làm BẮT BUỘC dùng Thể た (はいてみたほうがいい ✓, KHÔNG dùng Vるほうがいい trừ khi so sánh tổng quát). Khuyên KHÔNG NÊN mới dùng Thể ない!',
+        sourceBank: 'gp_m1',
+        matchRe: /たほうがいい|たばかり|たまま|たとおり|たところ|たら|たことがある/,
+        extraPastIds: ['2021_12_bd_18', '2022_12_bd_12', '2023_07_bd_7', '2023_07_bd_16', '2023_12_bd_13']
+    },
+    {
+        id: 'v_vol',
+        form: '6. Thể ý chí (よう)',
+        g1: 'う → お + う (書こう・待とう)',
+        g2: 'Bỏ る + よう (食べよう)',
+        g3: 'しよう / 来(こ)よう',
+        purpose: 'Rủ rê thân mật ("cùng làm nhé"), đề nghị làm giúp (〜あげようか), hoặc nói rõ ý định đang nung nấu và nỗ lực sắp sửa hành động.',
+        patterns: ['Vようか (tôi làm giúp nhé / cùng làm nhé?)', 'Vようと思う / 思っている (dự định)', 'Vようとする (cố gắng / sắp sửa thì...)', 'Vようとしない (không chịu làm)', 'Vようではないか (chúng ta hãy cùng...)'],
+        examples: [
+            { jp: '雨が降っているし、車で送ってあげようか。', vi: 'Trời đang mưa, để bố chở con bằng ô tô nhé? (Đề 12/2024)' },
+            { jp: '玄関の鍵を開けようとしたとき、鍵がないことに気づいた。', vi: 'Đúng lúc định mở khóa cửa ra vào thì tôi mới nhận ra không có chìa khóa.' }
+        ],
+        trap: 'Phân biệt Vようと思う (mới nảy ra ý định ngay lúc nói) vs Vようと思っている (đã dự định từ trước, dùng được cho cả ngôi thứ 3). Và nhớ 来る → こよう (đọc こ, không phải く)!',
+        sourceBank: 'gp_m1',
+        matchRe: /ようと思|ようとする|ようとした|ようとしない|ようか|あげよう|開こう|させよう/,
+        extraPastIds: ['2023_12_bd_13']
+    },
+    {
+        id: 'v_ba',
+        form: '7. Thể điều kiện (ば)',
+        g1: 'う → え + ば (書けば・急げば)',
+        g2: 'Bỏ る + れば (食べれば)',
+        g3: 'すれば / 来(く)れば',
+        purpose: 'Diễn tả điều kiện giả định "nếu A thì B" (nhấn vào điều kiện cần để đạt kết quả), lời hối tiếc "giá mà", và cấu trúc tỉ lệ thuận "càng... càng...".',
+        patterns: ['Vば + Vるほど (càng... càng...)', 'Vばよかった (giá mà đã...)', 'Vばいい / ばいいのに (chỉ cần... là được)', 'Vなければ〜ない', 'できれば (nếu có thể)'],
+        examples: [
+            { jp: 'ギターは弾けば弾くほど、上手に弾けるようになる。', vi: 'Đàn guitar càng đánh nhiều thì càng chơi giỏi hơn. (Đề 12/2025 ★)' },
+            { jp: 'できれば、もう少し駅から近いところがいいんですが。', vi: 'Nếu được thì tôi muốn chỗ gần ga hơn một chút ạ. (Đề 7/2023)' }
+        ],
+        trap: 'Bẫy Dấu sao ★ siêu tủ: Trong 「Vば Vるほど」, vế trước ば chia Thể điều kiện, vế trước ほど chia Thể từ điển của CÙNG một động từ (増えれば増えるほど). Tính từ い đổi い→ければ (安ければ安いほど).',
+        sourceBank: 'gp_m1',
+        matchRe: /ば.*ほど|ばよかった|ばいい|できれば|すれば|なければ/,
+        extraPastIds: ['2022_12_bd_16', '2023_07_bd_4']
+    },
+    {
+        id: 'v_imp',
+        form: '8. Thể mệnh lệnh',
+        g1: 'う → え (書け・急げ・頑張れ)',
+        g2: 'Bỏ る + ろ (食べろ・見ろ)',
+        g3: 'しろ (văn viết: せよ) / 来(こ)い',
+        purpose: 'Ra lệnh trực tiếp, cổ vũ thể thao (頑張れ!), đọc biển báo giao thông (止まれ), và cực hay gặp trong câu tường thuật gián tiếp ở Đọc hiểu & Nghe hiểu (「〜しろ」と言われた).',
+        patterns: ['V命令 + と言われた / 注意された', '頑張れ！(Cố lên!)', '止まれ！(Dừng lại!)', '逃げろ！(Chạy ngay!)', '早くしろ！(Làm nhanh lên!)'],
+        examples: [
+            { jp: '試合のとき、会場のみんなが「頑張れ！」と応援してくれた。', vi: 'Lúc thi đấu, mọi người ở khán đài đã cổ vũ "Cố lên!".' },
+            { jp: '父に「もっとしっかり勉強しろ」と叱られた。', vi: 'Tôi bị bố mắng bảo "Học hành cho tử tế vào!".' }
+        ],
+        trap: 'Nhóm III là 来(こ)い (đọc こい) và しろ (KHÔNG phải すれ!). Không dùng trực tiếp với người lớn/đồng nghiệp vì rất thô lỗ — nhưng bắt buộc nhận diện được trong trích dẫn 「〜」と言われた.',
+        sourceBank: 'gp_m1',
+        matchRe: /しろと|しなさい|やめなさい|やりなさい|読みなさい|着なさい|やってみなさい|頑張れ|止まれ|やめろ|食べろ/,
+        excludeRe: /なさいます|なさいま|おもしろ/
+    },
+    {
+        id: 'v_proh',
+        form: '9. Thể cấm chỉ (な)',
+        g1: 'Thể từ điển + な (入るな・触るな)',
+        g2: 'Thể từ điển + な (食べるな)',
+        g3: 'するな / 来(く)るな',
+        purpose: 'Cấm đoán mạnh "ĐỪNG làm!" trên biển báo cảnh báo nguy hiểm, khẩu lệnh, hoặc tường thuật lại lời cấm đoán (「忘れるな」と言われた).',
+        patterns: ['Vる + な (Đừng làm!)', 'Vる + なと言われた / 注意された', '入るな (Cấm vào)', '触るな (Cấm chạm)', '忘れるな (Đừng quên!)'],
+        examples: [
+            { jp: '「あぶない！機械が動いている間は絶対に触るな！」と注意された。', vi: 'Tôi bị nhắc nhở "Nguy hiểm! Tuyệt đối đừng chạm vào khi máy đang chạy!".' },
+            { jp: '大切な約束だから、絶対に忘れるなよ。', vi: 'Là lời hứa quan trọng đấy, tuyệt đối đừng quên nhé.' }
+        ],
+        trap: 'BẪY SỐ 1: Chia từ THỂ TỪ ĐIỂN + な (食べるな ✓, 来るな ✓), KHÔNG chia từ thể ない hay ます! Lưu ý: Vます + な (食べな = Ăn đi) là mệnh lệnh thân mật — nghĩa NGƯỢC HẲN với 食べるな (Đừng ăn)!',
+        sourceBank: 'gp_m1',
+        matchRe: /するな(?![いら])|入るな|触るな|忘れるな|行くな|食べるな|飲むな/
+    },
+    {
+        id: 'v_pot',
+        form: '10. Thể khả năng',
+        g1: 'う → え + る (書ける・行ける)',
+        g2: 'Bỏ る + られる (食べられる)',
+        g3: 'できる / 来(こ)られる',
+        purpose: 'Diễn tả năng lực bản thân hoặc điều kiện cho phép ("có thể làm được"). Rất hay kết hợp với ようになる (biến đổi sang làm được) và そうにない (có vẻ không thể).',
+        patterns: ['Nが + V可能 (đổi を → が)', 'V可能 + ようになる (trở nên làm được)', 'V可能(ます) + そうだ / そうにない', 'V可能 + ように (để có thể)'],
+        examples: [
+            { jp: '早く試合に出られるようになりたいんです。', vi: 'Em muốn sớm có thể ra sân thi đấu ạ. (Đề 12/2021)' },
+            { jp: '風邪がよくなってきたので、明日は授業に出られそうだ。', vi: 'Cảm đã đỡ rồi nên ngày mai có vẻ tôi có thể lên lớp. (Đề 12/2025)' }
+        ],
+        trap: '2 bẫy kinh điển: (1) Trong đề thi viết JLPT, Nhóm II phải chọn đủ られる (食べられる ✓), KHÔNG chọn khẩu ngữ 食べれる; (2) Nhớ đổi trợ từ を → が (漢字が読める).',
+        sourceBank: 'gp_m1',
+        matchRe: /られるよう|られそう|行けそう|眠れな|出られる|食べられる|話せる|踊れる|弾けない/,
+        extraPastIds: ['2021_12_bd_8', '2021_12_bd_14', '2023_07_bd_9', '2023_07_bd_15', '2023_12_bd_7', '2023_12_bd_9']
+    },
+    {
+        id: 'v_pass',
+        form: '11. Thể bị động',
+        g1: 'う → あ + れる ※う→われる',
+        g2: 'Bỏ る + られる (褒められる)',
+        g3: 'される / 来(こ)られる',
+        purpose: 'Diễn tả bị/được ai tác động (bị động trực tiếp & bị động phiền toái như bị mưa ướt), hoặc công trình/sự kiện được xây dựng, tổ chức, duy trì.',
+        patterns: ['[Nạn nhân] は [Ai] に Vられる', '[Công trình/Lễ hội] は [Ai] によって Vられる', 'Vられている (đang được duy trì)', '雨に降られた (bị mưa làm ướt)', '名前が呼ばれるまで'],
+        examples: [
+            { jp: 'お名前が呼ばれるまで、診察室の前でお待ちください。', vi: 'Xin vui lòng đợi trước phòng khám cho đến khi được gọi tên. (Đề 7/2023)' },
+            { jp: 'この夏祭りは、100年以上前から町の人々によって続けられている。', vi: 'Lễ hội mùa hè này đã được người dân thị trấn duy trì từ hơn 100 năm trước. (Đề 7/2024)' }
+        ],
+        trap: 'Nhìn kỹ CHỦ NGỮ câu: Nếu chủ ngữ là công trình/bức tranh/tên của bạn (không tự làm hành động được) hoặc bạn chịu phiền toái → BẮT BUỘC chia Bị động. Chú ý đuôi う → われる (言う → 言われる).',
+        sourceBank: 'gp_m1',
+        matchRe: /呼ばれる|書かれて|行われる|えらばれる|建てられ|続けられ|知られな|褒められ|叱られ|降られ|盗まれ|踏まれ|開かれ/,
+        extraPastIds: ['2022_07_bd_13', '2022_12_bd_14', '2023_07_bd_6', '2023_07_bd_20']
+    },
+    {
+        id: 'v_caus',
+        form: '12. Thể sai khiến',
+        g1: 'う → あ + せる ※う→わせる',
+        g2: 'Bỏ る + させる (食べさせる)',
+        g3: 'させる / 来(こ)させる',
+        purpose: 'Có 2 sắc thái quan trọng: (1) Bắt ép ai làm (sếp/bố mẹ) và (2) Cho phép ai làm — ĐẶC BIỆT tạo câu xin phép lịch sự bậc cao 「Vさせていただけませんか」.',
+        patterns: ['[Sếp/Mẹ] は [Ai] に [N] を Vさせる', 'Vさせてください (hãy cho phép tôi làm)', 'Vさせていただけませんか (xin phép cho tôi...)', 'Vさせていただく (xin phép được làm — Khiêm nhường)'],
+        examples: [
+            { jp: '体調が悪いので、今日は早めに帰らせていただけませんか。', vi: 'Vì không khỏe nên hôm nay cho phép tôi về sớm một chút được không ạ?' },
+            { jp: '母は毎日、弟に野菜を食べさせている。', vi: 'Mẹ tôi ngày nào cũng bắt em trai ăn rau.' }
+        ],
+        trap: 'TỬ HUYỆT HỘI THOẠI N3: Phân biệt 「Vていただけませんか」 (nhờ ĐỐI PHƯƠNG làm) ≠ 「Vさせていただけませんか」 (xin phép để TÔI tự làm)! Chỉ khác đúng chữ させ mà đổi ngược chủ ngữ!',
+        sourceBank: 'gp_m1',
+        matchRe: /させて(?!られ)|させよう|喜ばせ|習わせ/,
+        excludeRe: /させられ|せられ/,
+        extraPastIds: ['2023_12_bd_8']
+    },
+    {
+        id: 'v_caus_pass',
+        form: '13. Bị động sai khiến',
+        g1: 'う → あ + される ※đuôi す→させられる',
+        g2: 'Bỏ る + させられる (食べさせられる)',
+        g3: 'させられる / 来(こ)させられる',
+        purpose: 'Diễn tả cảm giác BỊ BẮT PHẢI LÀM một việc miễn cưỡng, không muốn nhưng không từ chối được (bị bắt đợi, bị phạt trả tiền, bị bắt uống/hát).',
+        patterns: ['[Tôi] は [Ai] に Vさせられる / Vされる', '待たされた (bị bắt đợi)', 'お金を払わされる (bị phạt phải trả tiền)', '歌わされた (bị ép hát)'],
+        examples: [
+            { jp: '予約した時間に着いたのに、30分以上待たされた。', vi: 'Đến đúng giờ hẹn mà vẫn bị bắt đợi hơn 30 phút. (Đề 7/2026)' },
+            { jp: '規則を守らなかった場合は、お金を払わされることもあるそうだ。', vi: 'Nghe nói nếu không tuân thủ quy định có trường hợp sẽ bị phạt phải nộp tiền. (Đề 12/2021)' }
+        ],
+        trap: 'NGOẠI LỆ CẤM RÚT GỌN: Nhóm I rút gọn được thành あ+される (待つ→待たされる, 払う→払わされる), NHƯNG động từ đuôi す (話す・出す) KHÔNG rút gọn → bắt buộc 話させられる (KHÔNG có 話さされる)!',
+        sourceBank: 'gp_m1',
+        matchRe: /させられ|かせられ|待たされ|払わされ|買わされ|飲まされ|歩かされ|食べさせられ/
+    }
 ];
 
 const CRAM_TRANS_INTRANS_PAIRS = [
-    ['開く (あく)', 'mở (tự mở)', '開ける (あける)', 'mở (cái gì)'],
-    ['閉まる (しまる)', 'đóng (tự đóng)', '閉める (しめる)', 'đóng (cái gì)'],
-    ['こぼれる', 'bị đổ/tràn ra', 'こぼす', 'làm đổ/tràn'],
-    ['割れる (われる)', 'bị vỡ', '割る (わる)', 'làm vỡ / chia'],
-    ['消える (きえる)', 'tắt / biến mất', '消す (けす)', 'tắt / xóa'],
-    ['集まる (あつまる)', 'tập trung lại', '集める (あつめる)', 'thu thập / gom'],
-    ['決まる (きまる)', 'được quyết định', '決める (きめる)', 'quyết định'],
-    ['変わる (かわる)', 'thay đổi (tự)', '変える (かえる)', 'làm thay đổi'],
-    ['見つかる', 'được tìm thấy', '見つける', 'tìm thấy'],
-    ['落ちる (おちる)', 'rơi / rớt', '落とす (おとす)', 'làm rơi'],
-    ['壊れる (こわれる)', 'bị hỏng', '壊す (こわす)', 'làm hỏng'],
-    ['倒れる (たおれる)', 'bị đổ / ngất', '倒す (たおす)', 'làm đổ / hạ gục'],
-    ['治る (なおる)', 'khỏi bệnh / sửa xong', '治す・直す (なおす)', 'chữa bệnh / sửa'],
-    ['止まる (とまる)', 'dừng lại (tự)', '止める (とめる)', 'dừng / đỗ xe'],
-    ['減る (へる)', 'giảm xuống (tự)', '減らす (へらす)', 'cắt giảm'],
-    ['増える (ふえる)', 'tăng lên (tự)', '増やす (ふやす)', 'làm tăng thêm'],
-    ['冷える (ひえる)', 'lạnh đi (tự)', '冷やす (ひやす)', 'làm lạnh'],
-    ['届く (とどく)', 'được giao tới', '届ける (とどける)', 'giao tới / nộp']
+    { intrans: '開く（あく）', intrans_vi: 'mở (tự mở)', trans: '開ける（あける）', trans_vi: 'mở (cái gì)', exIn: { jp: 'スーパーの自動ドアが開いた。', vi: 'Cửa tự động của siêu thị đã mở ra.' }, exTr: { jp: '暑いので、窓を開けてください。', vi: 'Trời nóng nên hãy mở cửa sổ ra nhé.' }, tip: 'Cửa/tiệm tự mở (trạng thái) dùng が開く; người tác động mở dùng を開ける. Chú ý: 窓が開けてある = ai đó đã mở sẵn cửa sổ (dùng tha động từ + てある).', terms: ['開く', '開ける'] },
+    { intrans: '閉まる（しまる）', intrans_vi: 'đóng (tự đóng)', trans: '閉める（しめる）', trans_vi: 'đóng (cái gì)', exIn: { jp: 'この店は夜8時に閉まる。', vi: 'Cửa hàng này đóng cửa lúc 8 giờ tối.' }, exTr: { jp: '部屋を出るとき、ドアを閉めてください。', vi: 'Khi ra khỏi phòng nhớ đóng cửa lại nhé.' }, tip: 'Mẹo đuôi 〜ある (閉まる・集まる・決まる・止まる) gần như 100% là TỰ ĐỘNG TỪ đi với が!', terms: ['閉まる', '閉める'] },
+    { intrans: 'こぼれる', intrans_vi: 'bị đổ / tràn ra', trans: 'こぼす', trans_vi: 'làm đổ / làm tràn', exIn: { jp: 'コップから水がこぼれた。', vi: 'Nước từ cốc bị tràn/đổ ra.' }, exTr: { jp: 'うっかりテーブルにコーヒーをこぼしてしまった。', vi: 'Tôi lỡ tay làm đổ cà phê lên bàn mất rồi.' }, tip: 'Mẹo đuôi 〜す (こぼす・消す・落とす・壊す・倒す・減らす・増やす・冷やす) 100% là THA ĐỘNG TỪ đi với を!', terms: ['こぼれる', 'こぼす'] },
+    { intrans: '割れる（われる）', intrans_vi: 'bị vỡ', trans: '割る（わる）', trans_vi: 'làm vỡ / chia', exIn: { jp: 'お皿が床に落ちて割れてしまった。', vi: 'Cái đĩa rơi xuống sàn vỡ mất rồi.' }, exTr: { jp: 'うっかり大切なお皿を割ってしまった。', vi: 'Tôi lỡ tay làm vỡ chiếc đĩa quý mất rồi. (Đề 7/2024 M1)' }, tip: 'Phân biệt trạng thái đĩa bị vỡ (お皿が割れる) với hành động người làm vỡ (お皿を割る). Ngoài ra 割る còn có nghĩa "chia" (10を2で割る).', terms: ['割れる', '割る'] },
+    { intrans: '消える（きえる）', intrans_vi: 'tắt / biến mất', trans: '消す（けす）', trans_vi: 'tắt / xóa', exIn: { jp: '停電で急に部屋の電気が消えた。', vi: 'Do mất điện nên đèn phòng đột ngột tắt phụt.' }, exTr: { jp: '玄関の電気を消すのを忘れて家を出てきてしまった。', vi: 'Tôi quên tắt đèn cửa ra vào rồi rời khỏi nhà mất. (Đề 12/2023 ★)' }, tip: '電気が消える (đèn tự tắt) ≠ 電気を消す (mình tắt đèn). Đuôi す luôn là tha động từ tác động trực tiếp.', terms: ['消える', '消す'] },
+    { intrans: '集まる（あつまる）', intrans_vi: 'tập trung lại', trans: '集める（あつめる）', trans_vi: 'thu thập / gom', exIn: { jp: '会場には若者を中心にたくさんの客が集まった。', vi: 'Rất nhiều khán giả chủ yếu là giới trẻ đã tập trung tại hội trường. (Đề 7/2026)' }, exTr: { jp: '趣味でいろいろな国の切手を集めている。', vi: 'Vì sở thích nên tôi đang sưu tầm tem của nhiều nước.' }, tip: 'Đừng nhầm 集める (gom đồ vật/sưu tầm) với 募集する (tuyển dụng/kêu gọi đăng ký) ở M5!', terms: ['集まる', '集める'] },
+    { intrans: '決まる（きまる）', intrans_vi: 'được quyết định', trans: '決める（きめる）', trans_vi: 'quyết định', exIn: { jp: '来月の旅行の日程がやっと決まった。', vi: 'Lịch trình chuyến du lịch tháng sau cuối cùng đã được chốt.' }, exTr: { jp: 'どれにするか、もう少し調べてから決めよう。', vi: 'Tìm hiểu thêm chút nữa rồi hãy quyết định chọn cái nào. (Đề 7/2022)' }, tip: 'Quy tắc vàng: 決まる (tự động từ — kết quả khách quan đã chốt) ≠ 決める (tha động từ — chủ thể tự đưa ra quyết định).', terms: ['決まる', '決める'] },
+    { intrans: '変わる（かわる）', intrans_vi: 'thay đổi (tự)', trans: '変える（かえる）', trans_vi: 'làm thay đổi', exIn: { jp: '傘だけで気持ちがこんなに変わることに驚いた。', vi: 'Tôi bất ngờ khi chỉ một chiếc ô mà tâm trạng thay đổi đến vậy. (Đề 12/2021)' }, exTr: { jp: '気分を変えるために、部屋の模様替えをした。', vi: 'Để thay đổi không khí, tôi đã sắp xếp lại đồ đạc trong phòng.' }, tip: 'Nhớ cặp đuôi 〜ある (tự) / 〜える (tha). Phân biệt chữ Hán: 変わる (thay đổi) ≠ 代わる (thay thế người, VD: 今、代わります).', terms: ['変わる', '変える'] },
+    { intrans: '見つかる', intrans_vi: 'được tìm thấy', trans: '見つける', trans_vi: 'tìm thấy', exIn: { jp: '探していた鍵がソファの下で見つかった。', vi: 'Chìa khóa đang tìm đã được thấy ở dưới ghế sofa.' }, exTr: { jp: 'インターネットでいいクリーニング店を見つけた。', vi: 'Tôi đã tìm thấy một tiệm giặt là tốt trên mạng. (Đề 12/2021)' }, tip: 'Phân biệt với 探す (đang đi tìm, chưa biết có thấy không) ≠ 見つける (đã tìm RA kết quả!).', terms: ['見つかる', '見つける'] },
+    { intrans: '落ちる（おちる）', intrans_vi: 'rơi / rớt (tự)', trans: '落とす（おとす）', trans_vi: 'làm rơi / tẩy sạch', exIn: { jp: '携帯電話がポケットから落ちそうですよ。', vi: 'Điện thoại sắp rơi ra khỏi túi rồi kìa! (Đề 12/2021)' }, exTr: { jp: 'インクの汚れは、近所の店では落とせないと断られた。', vi: 'Vết mực bị tiệm gần nhà từ chối vì không tẩy sạch được. (Đề 12/2021)' }, tip: 'BẪY M3/M5: 落とす ngoài nghĩa "làm rơi" còn có nghĩa cực hay ra là "tẩy sạch vết bẩn" (汚れを落とす) và "giảm tốc độ" (スピードを落とす)!', terms: ['落ちる', '落とす'] },
+    { intrans: '壊れる（こわれる）', intrans_vi: 'bị hỏng / vỡ', trans: '壊す（こわす）', trans_vi: 'làm hỏng / phá', exIn: { jp: 'オートバイの部品が壊れていたので、修理に出した。', vi: 'Vì linh kiện xe máy bị hỏng nên tôi mang đi sửa. (Đề 12/2023)' }, exTr: { jp: '無理をして働きすぎると、体を壊すよ。', vi: 'Làm việc quá sức sẽ làm hỏng sức khỏe đấy.' }, tip: 'Cụm collocation siêu tủ N3: お腹を壊す (đau bụng/hỏng bụng) • 体を壊す (suy sụp sức khỏe) — LUÔN dùng tha động từ 壊す!', terms: ['壊れる', '壊す'] },
+    { intrans: '倒れる（たおれる）', intrans_vi: 'bị đổ / ngất xỉu', trans: '倒す（たおす）', trans_vi: 'làm đổ / hạ gục', exIn: { jp: '強い風で庭の木が倒れてしまった。', vi: 'Cây trong vườn bị gió mạnh thổi đổ mất rồi.' }, exTr: { jp: '前の人が座席を後ろに倒した。', vi: 'Người ngồi trước đã ngả lưng ghế ra phía sau.' }, tip: 'M5 hay bẫy nghĩa bóng: 会社が倒れる (công ty phá sản), 暑さで倒れる (ngất xỉu vì nắng), 椅子を倒す (ngả ghế).', terms: ['倒れる', '倒す'] },
+    { intrans: '治る・直る（なおる）', intrans_vi: 'khỏi bệnh / sửa xong', trans: '治す・直す（なおす）', trans_vi: 'chữa bệnh / sửa lại', exIn: { jp: '骨折は3週間で治った。', vi: 'Vết gãy xương đã lành sau 3 tuần. (Đề 12/2021)' }, exTr: { jp: 'ポスターのデザインを少し直してから印刷します。', vi: 'Tôi sẽ sửa thiết kế poster một chút rồi mới in. (Đề 7/2026 Nghe)' }, tip: 'Phân biệt Kanji: 治る/治す (bệnh tật, vết thương) ≠ 直る/直す (đồ vật hỏng, lỗi sai, tư thế). Gắn sau Vます thành "làm lại" (書き直す = viết lại).', terms: ['治る', '治す', '直る', '直す'] },
+    { intrans: '止まる（とまる）', intrans_vi: 'dừng lại (tự)', trans: '止める（とめる）', trans_vi: 'dừng / đỗ xe', exIn: { jp: '大雪で朝から電車が止まっている。', vi: 'Vì tuyết lớn nên tàu điện đã ngừng chạy từ sáng.' }, exTr: { jp: 'ここに車を止めることは規則で禁止されています。', vi: 'Quy định cấm đỗ xe ở đây. (Đề 12/2024)' }, tip: 'Nhớ: Xe tự dừng / tàu ngừng chạy / đồng hồ chết = が止まる; Người đạp phanh / đỗ xe = を止める.', terms: ['止まる', '止める'] },
+    { intrans: '減る（へる）', intrans_vi: 'giảm xuống (tự)', trans: '減らす（へらす）', trans_vi: 'cắt giảm (chủ động)', exIn: { jp: '貯金が少し減りました。', vi: 'Tiền tiết kiệm giảm đi một chút rồi. (Đề 12/2025 M2)' }, exTr: { jp: '健康のために、塩分の量を減らすようにしている。', vi: 'Vì sức khỏe nên tôi cố gắng cắt giảm lượng muối.' }, tip: '減る là Nhóm I (減ります・減った — KHÔNG phải Nhóm II 減ます!). Hay ra cặp trái nghĩa với 増える/増やす.', terms: ['減る', '減らす'] },
+    { intrans: '増える（ふえる）', intrans_vi: 'tăng lên (tự)', trans: '増やす（ふやす）', trans_vi: 'làm tăng thêm', exIn: { jp: 'インターネットで買う人が増えてきている。', vi: 'Số người mua hàng trên mạng đang ngày càng tăng lên. (Đề 12/2023 ★)' }, exTr: { jp: 'もっと語彙を増やすために、毎日ニュースを読んでいる。', vi: 'Để tăng thêm vốn từ vựng, ngày nào tôi cũng đọc tin tức.' }, tip: 'Cực hay xuất hiện trong Đọc hiểu & Ngữ pháp M1/★ kèm 〜てきている (đang tăng dần lên đến hiện tại).', terms: ['増える', '増やす'] },
+    { intrans: '冷える（ひえる）', intrans_vi: 'lạnh đi (tự)', trans: '冷やす（ひやす）', trans_vi: 'làm lạnh / ướp lạnh', exIn: { jp: '体がすっかり冷えてしまいました。', vi: 'Cơ thể tôi bị lạnh cóng hoàn toàn mất rồi. (Đề 7/2022 M2)' }, exTr: { jp: 'スイカを冷蔵庫でよく冷やしてから食べよう。', vi: 'Ướp lạnh dưa hấu thật kỹ trong tủ lạnh rồi hãy ăn nhé.' }, tip: 'Phân biệt với 冷める/冷ます (nguội đi — dùng cho đồ ăn/trà nóng nguội về nhiệt độ thường; còn 冷える/冷やす là lạnh hẳn xuống dưới nhiệt độ thường!).', terms: ['冷える', '冷やす'] },
+    { intrans: '届く（とどく）', intrans_vi: 'được giao tới / vang tới', trans: '届ける（とどける）', trans_vi: 'giao tới / trình báo', exIn: { jp: 'インターネットで買ったセーターが届いた。', vi: 'Chiếc áo len mua trên mạng đã được giao tới. (Đề 7/2024)' }, exTr: { jp: '拾った財布を交番に届けた。', vi: 'Tôi đã mang chiếc ví nhặt được nộp lên đồn cảnh sát.' }, tip: 'Bẫy nghĩa mở rộng hay thi N3: 声が届く (giọng nói vang tới — đề 7/2026 Đọc hiểu!), 警察に届ける (trình báo cảnh sát).', terms: ['届く', '届ける'] }
 ];
 
 const CRAM_N4_VOCAB_TRAPS = [
-    { w: '列（れつ）', m: 'hàng, dãy (người/ghế)', ex: '列に並ぶ (xếp hàng) — ra 7/2025 M3 & 12/2026!' },
-    { w: '妻（つま）', m: 'vợ (của mình)', ex: '妻と相談する (bàn với vợ) — phân biệt 夫 (おっと = chồng).' },
-    { w: '後半（こうはん）', m: 'nửa sau (trận đấu/năm/tháng)', ex: '後半に点を入れる (ghi bàn ở hiệp 2) ↔ 前半 (ぜんはん).' },
-    { w: '主に（おもに）', m: 'chủ yếu là', ex: '主に週末に勉強する — cực hay ra cả M1 & Đọc hiểu!' },
-    { w: '石油（せきゆ）', m: 'dầu mỏ', ex: '石油を輸入する (nhập khẩu dầu mỏ) — ra 12/2024 M1.' },
-    { w: '父母（ふぼ）', m: 'cha mẹ (trang trọng)', ex: '父母の意見 — đọc âm On ふぼ (đừng nhầm ちちはは).' },
-    { w: '左右（さゆう）', m: 'trái phải', ex: 'ポケットが左右にある — ra 12/2024 M2 (chú ý thứ tự 左 trước 右 sau!).' },
-    { w: '普段（ふだん） vs 普通（ふつう）', m: 'thường ngày vs bình thường', ex: '普段は電車で行く (ngày thường) ≠ 普通のサイズ (cỡ thường).' },
-    { w: '確認（かくにん）', m: 'xác nhận, kiểm tra lại', ex: '間違いがないか確認する — gặp dày đặc ở Nghe M1–M2!' },
-    { w: '実物（じつぶつ）', m: 'vật thật (ngoài đời)', ex: '写真ではなく実物を見る — ra 7/2024 M5.' }
+    { w: '列（れつ）', m: 'hàng, dãy (người/ghế)', shortNote: 'Ra 7/2025 M3 & 12/2026', collocations: ['列に並ぶ（れつにならぶ）= xếp hàng', '長い列ができる = tạo thành hàng dài', '前の列 = hàng ghế trước'], examples: [{ jp: 'レジの前に長い列ができている。', vi: 'Trước quầy thu ngân đang có một hàng dài người xếp hàng.' }], trap: 'Đọc là れつ (âm ngắn, KHÔNG có trường âm). Hay bẫy nhầm với 例 (れい = ví dụ)!', terms: ['列'] },
+    { w: '妻（つま）', m: 'vợ (của mình)', shortNote: 'N4 cơ bản hay quên chữ Hán', collocations: ['妻と相談する = bàn với vợ', '妻と結婚して30年 = cưới vợ được 30 năm'], examples: [{ jp: '大切なことは、まず妻と相談してから決めます。', vi: 'Chuyện quan trọng thì tôi luôn bàn với vợ trước rồi mới quyết định.' }], trap: '妻 (つま) dùng khi nói về vợ MÌNH (ngang với 家内); vợ người khác phải gọi là 奥さん (おくさん). Cặp đối lập: 夫 (おっと = chồng mình).', terms: ['妻'] },
+    { w: '後半（こうはん）', m: 'nửa sau (hiệp 2 / cuối năm)', shortNote: 'Cặp đối lập 前半', collocations: ['試合の後半 = hiệp 2 trận đấu', '今年の後半 = nửa cuối năm nay', '後半に点を入れる = ghi bàn ở hiệp 2'], examples: [{ jp: 'サッカーの試合は、後半に逆転して勝った。', vi: 'Trận bóng đá đã lội ngược dòng thắng ở hiệp 2.' }], trap: 'Chú ý trường âm こう (後半 こうはん ↔ 前半 ぜんはん). Rất hay ra ở M1/M2 và Đọc hiểu!', terms: ['後半', '前半'] },
+    { w: '主に（おもに）', m: 'chủ yếu là', shortNote: 'Gặp dày ở M1 & Đọc hiểu', collocations: ['主に〜を使う = chủ yếu dùng...', '主に週末に〜する = chủ yếu vào cuối tuần'], examples: [{ jp: 'この図書館は、主に学生や近くの住民が利用している。', vi: 'Thư viện này chủ yếu do sinh viên và cư dân gần đó sử dụng.' }], trap: 'Đọc là おもに (KHÔNG phải しゅに!). Rất hay làm từ khóa bẫy phạm vi trong Đọc hiểu M4–M7 (chủ yếu ≠ tất cả!).', terms: ['主に', 'おもに'] },
+    { w: '石油（せきゆ）', m: 'dầu mỏ', shortNote: 'Ra 12/2024 M1', collocations: ['石油を輸入する = nhập khẩu dầu mỏ', '石油が不足する = thiếu hụt dầu mỏ'], examples: [{ jp: '日本は石油のほとんどを外国から輸入している。', vi: 'Nhật Bản nhập khẩu hầu hết dầu mỏ từ nước ngoài.' }], trap: 'Đọc âm On せきゆ (ngắn gọn, KHÔNG có trường âm ゆう!). Chú ý phân biệt với 油 đơn lẻ đọc là あぶら (đề 7/2026 M2!).', terms: ['石油', '油'] },
+    { w: '父母（ふぼ）', m: 'cha mẹ (trang trọng)', shortNote: 'Ra 12/2024 M1', collocations: ['父母の意見 = ý kiến cha mẹ', '父母に感謝する = cảm ơn cha mẹ'], examples: [{ jp: '私の父母も、昔この大学に通っていたそうだ。', vi: 'Nghe nói cha mẹ tôi ngày xưa cũng từng học ở trường đại học này. (Đề 12/2024)' }], trap: 'BẪY ÂM ĐỌC: Khi ghép đôi 父母 trong văn viết đọc âm On là ふぼ (đồng nghĩa với 両親 りょうしん), KHÔNG đọc là ちちはは!', terms: ['父母', '両親'] },
+    { w: '左右（さゆう）', m: 'trái phải', shortNote: 'Ra 12/2024 M2', collocations: ['左右を確認する = kiểm tra trái phải', 'ポケットが左右にある = túi ở cả 2 bên trái phải'], examples: [{ jp: '道を渡るときは、左右をよく確認してください。', vi: 'Khi sang đường hãy kiểm tra kỹ trái phải nhé.' }], trap: 'BẪY M2 KINH ĐIỂN: Trong tiếng Nhật luôn viết 左 TRƯỚC, 右 SAU (左右 さゆう — giống "tả hữu"), đề 12/2024 gài đáp án nhiễu 右左!', terms: ['左右'] },
+    { w: '普段（ふだん） vs 普通（ふつう）', m: 'thường ngày vs bình thường', shortNote: 'Siêu hay nhầm nghĩa & M3', collocations: ['普段は電車で行く = ngày thường đi tàu', '普段着 = quần áo mặc thường ngày', '普通のサイズ = cỡ bình thường'], examples: [{ jp: '普段は自転車で大学に行くが、今日は雨なのでバスに乗った。', vi: 'Ngày thường tôi đạp xe đi học, nhưng hôm nay trời mưa nên đi xe buýt. (Đề 12/2025)' }], trap: '普段 (ふだん) = thói quen ngày thường (tần suất/thời gian); 普通 (ふつう) = bình thường, phổ thông, không có gì đặc biệt (tính chất).', terms: ['普段', '普通'] },
+    { w: '確認（かくにん）', m: 'xác nhận, kiểm tra lại', shortNote: 'Tần suất cực cao ở Nghe M1–M2', collocations: ['間違いがないか確認する = kiểm tra xem có lỗi không', 'メールで確認する = xác nhận qua email'], examples: [{ jp: '他に間違いがないか、もう一回確認してから印刷してください。', vi: 'Hãy kiểm tra lại một lần nữa xem còn lỗi nào không rồi hãy in nhé. (Đề 7/2025 Nghe)' }], trap: 'Cực hay ra trong Nghe M1 khi nhân vật đổi thứ tự việc cần làm ("trước khi in hãy 確認 lại lần nữa"). Đọc đúng âm ngắn かくにん.', terms: ['確認'] },
+    { w: '実物（じつぶつ）', m: 'vật thật (ngoài đời)', shortNote: 'Ra 7/2024 M5', collocations: ['実物を見る = xem hàng thật ngoài đời', '写真と実物が違う = ảnh khác với hàng thật'], examples: [{ jp: '服はインターネットの写真だけではなく、実物を見てから買いたい。', vi: 'Quần áo tôi muốn xem hàng thật ngoài đời rồi mới mua chứ không chỉ xem ảnh mạng. (Đề 7/2024)' }], trap: 'Chỉ dùng cho ĐỒ VẬT thật hữu hình (so với ảnh/mô hình/trên mạng), KHÔNG dùng cho câu chuyện thật (実話) hay sự thật (事実)!', terms: ['実物'] }
 ];
 
 // ==========================================
@@ -777,6 +989,226 @@ function openCramRulePopup(ruleId, event) {
     lookupModalState.title = `#${rule.num} • ${rule.formula}`;
     lookupModalState.subtitle = `Dấu hiệu: ${rule.cue} — ${rule.meaning}`;
     lookupModalState.fallbackExampleHtml = `<div style="font-size:14px;"><strong>${rule.formula}</strong><div style="margin-top:6px;">${rule.meaning}</div></div>`;
+    lookupModalState.detailCardHtml = '';
+    lookupModalState.detailCollapsed = false;
+    lookupModalState.allMatches = matches;
+    lookupModalState.filterGroup = 'all';
+    lookupModalState.filteredMatches = matches;
+    lookupModalState.currentIndex = 0;
+    lookupModalState.attempts = {};
+    lookupModalState.preparedCache = {};
+    lookupModalState.passageExpanded = false;
+
+    const modal = document.getElementById('lookup-exam-modal');
+    if (modal) {
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+    }
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.style.overflow = 'hidden';
+    }
+    const revealChk = document.getElementById('lk-autoreveal-toggle');
+    if (revealChk) revealChk.checked = lookupModalState.autoReveal;
+
+    renderLookupModal();
+}
+
+function cramSafeAttr(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function cramFindTermMatchesAcrossBanks(terms, limit = 12) {
+    if (!Array.isArray(terms) || !terms.length || typeof getLookupIndexBundle !== 'function') return [];
+    const bundle = getLookupIndexBundle();
+    const seen = new Set();
+    const out = [];
+    const allVars = [];
+    terms.forEach(t => {
+        if (typeof lkBuildTermVariants === 'function') {
+            lkBuildTermVariants(t).forEach(v => { if (!allVars.includes(v)) allVars.push(v); });
+        } else if (t) {
+            allVars.push(t);
+        }
+    });
+    const records = bundle.records || [];
+    const safeHas = (text, v) => (typeof lkContainsSafeTerm === 'function') ? lkContainsSafeTerm(text, v) : text.includes(v);
+    records.forEach(rec => {
+        if (seen.has(rec.key)) return;
+        const ansTxt = rec.ansText || '';
+        const targetTxt = Array.isArray(rec.targetTerms) ? rec.targetTerms.join(' ') : '';
+        const sentTxt = rec.sentPlain || '';
+        const optsTxt = rec.optsPlain || '';
+        let score = 0;
+        let reason = '';
+        for (const v of allVars) {
+            if (!v) continue;
+            if (safeHas(targetTxt, v) || safeHas(ansTxt, v)) {
+                score = Math.max(score, rec.isPastReal ? 1150 : 980);
+                reason = `🎯 Hỏi trực tiếp "${v}"`;
+                break;
+            }
+            if ((v.length >= 2 || /[\u4E00-\u9FFF]/.test(v)) && (safeHas(sentTxt, v) || safeHas(optsTxt, v))) {
+                score = Math.max(score, rec.isPastReal ? 760 : 620);
+                reason = `📖 Xuất hiện trong câu "${v}"`;
+            }
+        }
+        if (score > 0) {
+            seen.add(rec.key);
+            out.push({
+                key: rec.key,
+                bankId: rec.bankId,
+                q: rec.q,
+                sourceGroup: rec.bankId === 'pastN3' ? 'past' : 'same',
+                sourceLabel: rec.sourceLabel,
+                matchReason: reason,
+                score,
+                isPastReal: !!rec.isPastReal
+            });
+        }
+    });
+    out.sort((a, b) => (b.score || 0) - (a.score || 0));
+    return out.slice(0, limit);
+}
+
+function openCramRefPopup(kind, idx) {
+    if (typeof lookupModalState === 'undefined' || typeof renderLookupModal !== 'function') return;
+    let title = '';
+    let subtitle = '';
+    let detailHtml = '';
+    let matches = [];
+    let bankId = 'gp_m1';
+
+    if (kind === 'verb') {
+        const v = CRAM_VERB_CONJUGATION[idx];
+        if (!v) return;
+        title = v.form;
+        subtitle = 'Giải phẫu chi tiết thể động từ • Quy tắc chia • Mẫu hay đi kèm & Đề thật';
+        matches = buildMatchesForCramRule(v);
+        detailHtml = `
+            <div>
+                <div class="lk-detail-sec-lbl">🎯 Dùng để làm gì?</div>
+                <div>${v.purpose}</div>
+            </div>
+            <div>
+                <div class="lk-detail-sec-lbl">📐 Quy tắc chia 3 nhóm động từ</div>
+                <div class="lk-detail-grid-3">
+                    <div class="lk-detail-mini-box"><strong style="color:var(--primary);">Nhóm I (う):</strong><br>${v.g1}</div>
+                    <div class="lk-detail-mini-box"><strong style="color:var(--hub-ok-text);">Nhóm II (る):</strong><br>${v.g2}</div>
+                    <div class="lk-detail-mini-box"><strong style="color:var(--hub-warn-text);">Nhóm III:</strong><br>${v.g3}</div>
+                </div>
+            </div>
+            <div>
+                <div class="lk-detail-sec-lbl">🔗 Mẫu ngữ pháp N4–N3 hay đi cùng nhất</div>
+                <div class="lk-detail-chips">
+                    ${v.patterns.map(p => `<span class="lk-detail-chip">${p}</span>`).join('')}
+                </div>
+            </div>
+            <div>
+                <div class="lk-detail-sec-lbl">💬 Ví dụ thực tế</div>
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                    ${v.examples.map(ex => `
+                        <div class="lk-detail-ex-row">
+                            <div>
+                                <div style="font-weight:700; color:var(--hub-text); font-size:13.5px;">${ex.jp}</div>
+                                <div style="font-size:12.5px; color:var(--hub-text-sub); margin-top:2px;">${ex.vi}</div>
+                            </div>
+                            <button type="button" class="btn-pill" style="padding:4px 9px; font-size:11.5px; flex-shrink:0;" onclick="if(typeof speakJapanese==='function') speakJapanese('${cramSafeAttr(ex.jp)}')">
+                                <i class="fa-solid fa-volume-high"></i> Nghe
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            <div class="lk-detail-trap"><strong>⚠️ Bẫy hay sai cần tránh:</strong> ${v.trap}</div>
+        `;
+    } else if (kind === 'pair') {
+        const p = CRAM_TRANS_INTRANS_PAIRS[idx];
+        if (!p) return;
+        bankId = 'm3_191';
+        title = `${p.intrans} ↔ ${p.trans}`;
+        subtitle = `Phân biệt Tự động từ (${p.intrans_vi}) & Tha động từ (${p.trans_vi})`;
+        matches = cramFindTermMatchesAcrossBanks(p.terms, 12);
+        detailHtml = `
+            <div class="lk-detail-grid-3">
+                <div class="lk-detail-mini-box" style="border-left:3px solid var(--hub-ok-text);">
+                    <div class="lk-detail-sec-lbl" style="color:var(--hub-ok-text);">Tự động từ (N が + V)</div>
+                    <div style="font-weight:800; font-size:15px; color:var(--hub-text);">${p.intrans}</div>
+                    <div style="color:var(--hub-text-sub); margin-top:2px;">${p.intrans_vi}</div>
+                </div>
+                <div class="lk-detail-mini-box" style="border-left:3px solid var(--hub-warn-text);">
+                    <div class="lk-detail-sec-lbl" style="color:var(--hub-warn-text);">Tha động từ (N を + V)</div>
+                    <div style="font-weight:800; font-size:15px; color:var(--hub-text);">${p.trans}</div>
+                    <div style="color:var(--hub-text-sub); margin-top:2px;">${p.trans_vi}</div>
+                </div>
+            </div>
+            <div>
+                <div class="lk-detail-sec-lbl">💬 So sánh 2 câu ví dụ đối chiếu</div>
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                    <div class="lk-detail-ex-row">
+                        <div>
+                            <div style="font-weight:700; color:var(--hub-ok-text); font-size:13.5px;">[Tự • が] ${p.exIn.jp}</div>
+                            <div style="font-size:12.5px; color:var(--hub-text-sub); margin-top:2px;">${p.exIn.vi}</div>
+                        </div>
+                        <button type="button" class="btn-pill" style="padding:4px 9px; font-size:11.5px; flex-shrink:0;" onclick="if(typeof speakJapanese==='function') speakJapanese('${cramSafeAttr(p.exIn.jp)}')">
+                            <i class="fa-solid fa-volume-high"></i> Nghe
+                        </button>
+                    </div>
+                    <div class="lk-detail-ex-row">
+                        <div>
+                            <div style="font-weight:700; color:var(--hub-warn-text); font-size:13.5px;">[Tha • を] ${p.exTr.jp}</div>
+                            <div style="font-size:12.5px; color:var(--hub-text-sub); margin-top:2px;">${p.exTr.vi}</div>
+                        </div>
+                        <button type="button" class="btn-pill" style="padding:4px 9px; font-size:11.5px; flex-shrink:0;" onclick="if(typeof speakJapanese==='function') speakJapanese('${cramSafeAttr(p.exTr.jp)}')">
+                            <i class="fa-solid fa-volume-high"></i> Nghe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="lk-detail-trap"><strong>💡 Mẹo phân biệt & Bẫy JLPT:</strong> ${p.tip}</div>
+        `;
+    } else if (kind === 'n4word') {
+        const t = CRAM_N4_VOCAB_TRAPS[idx];
+        if (!t) return;
+        bankId = 'kanji240';
+        title = `${t.w} — ${t.m}`;
+        subtitle = `Từ N4–đời sống hay rớt điểm (${t.shortNote}) • Collocation & Đề thật`;
+        matches = cramFindTermMatchesAcrossBanks(t.terms, 12);
+        detailHtml = `
+            <div>
+                <div class="lk-detail-sec-lbl">🔗 Cụm kết hợp (Collocation 連) bắt buộc thuộc</div>
+                <div class="lk-detail-chips">
+                    ${t.collocations.map(c => `<span class="lk-detail-chip">${c}</span>`).join('')}
+                </div>
+            </div>
+            <div>
+                <div class="lk-detail-sec-lbl">💬 Ví dụ thực tế</div>
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                    ${t.examples.map(ex => `
+                        <div class="lk-detail-ex-row">
+                            <div>
+                                <div style="font-weight:700; color:var(--hub-text); font-size:13.5px;">${ex.jp}</div>
+                                <div style="font-size:12.5px; color:var(--hub-text-sub); margin-top:2px;">${ex.vi}</div>
+                            </div>
+                            <button type="button" class="btn-pill" style="padding:4px 9px; font-size:11.5px; flex-shrink:0;" onclick="if(typeof speakJapanese==='function') speakJapanese('${cramSafeAttr(ex.jp)}')">
+                                <i class="fa-solid fa-volume-high"></i> Nghe
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            <div class="lk-detail-trap"><strong>⚠️ Bẫy dễ nhầm:</strong> ${t.trap}</div>
+        `;
+    } else {
+        return;
+    }
+
+    lookupModalState.isOpen = true;
+    lookupModalState.bankId = bankId;
+    lookupModalState.title = title;
+    lookupModalState.subtitle = subtitle;
+    lookupModalState.fallbackExampleHtml = detailHtml;
+    lookupModalState.detailCardHtml = detailHtml;
+    lookupModalState.detailCollapsed = false;
     lookupModalState.allMatches = matches;
     lookupModalState.filterGroup = 'all';
     lookupModalState.filteredMatches = matches;
@@ -1049,30 +1481,31 @@ function renderGrammarCramView() {
             </div>
 
             <details open style="margin-bottom:14px; background:var(--hub-surface-2); border:1px solid var(--hub-border-strong); border-radius:12px; padding:12px 14px;">
-                <summary style="cursor:pointer; font-weight:800; font-size:14px; color:var(--hub-text);">📐 Bảng Chia Thể Động Từ Cốt Lõi (Nhóm I / II / III — Bấm để thu gọn/mở rộng)</summary>
+                <summary style="cursor:pointer; font-weight:800; font-size:14px; color:var(--hub-text);">📐 Bảng Chia Đầy Đủ 13 Thể Động Từ <span style="font-weight:500; font-size:12px; color:var(--hub-text-sub);">(Nhấn vào từng dòng để mở popup chi tiết & đề thật)</span></summary>
                 <div style="overflow-x:auto; margin-top:10px;">
-                    <table style="width:100%; border-collapse:collapse; font-size:12.5px; color:var(--hub-text-body); min-width:580px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12.5px; color:var(--hub-text-body); min-width:500px;">
                         <thead>
                             <tr style="background:var(--hub-banner-bg); color:var(--hub-text); text-align:left;">
                                 <th style="padding:8px; border:1px solid var(--hub-border);">Thể</th>
                                 <th style="padding:8px; border:1px solid var(--hub-border);">Nhóm I (う)</th>
                                 <th style="padding:8px; border:1px solid var(--hub-border);">Nhóm II (る)</th>
                                 <th style="padding:8px; border:1px solid var(--hub-border);">Nhóm III (する・来る)</th>
-                                <th style="padding:8px; border:1px solid var(--hub-border);">Ứng dụng hay thi N3</th>
                             </tr>
                         </thead>
                         <tbody>
-                            ${CRAM_VERB_CONJUGATION.map(row => `
-                                <tr>
-                                    <td style="padding:7px 8px; border:1px solid var(--hub-border); font-weight:700; color:var(--primary); white-space:nowrap;">${row.form}</td>
-                                    <td style="padding:7px 8px; border:1px solid var(--hub-border);">${row.g1}</td>
-                                    <td style="padding:7px 8px; border:1px solid var(--hub-border);">${row.g2}</td>
-                                    <td style="padding:7px 8px; border:1px solid var(--hub-border);">${row.g3}</td>
-                                    <td style="padding:7px 8px; border:1px solid var(--hub-border);">${row.use}</td>
+                            ${CRAM_VERB_CONJUGATION.map((row, idx) => `
+                                <tr class="cram-click-row" onclick="openCramRefPopup('verb', ${idx})" title="Nhấn để xem mục đích, mẫu ngữ pháp đi kèm, ví dụ & câu đề thật">
+                                    <td style="padding:8px; border:1px solid var(--hub-border); font-weight:700; color:var(--primary); white-space:nowrap;">${row.form}<i class="fa-solid fa-up-right-from-square cram-row-hint"></i></td>
+                                    <td style="padding:8px; border:1px solid var(--hub-border);">${row.g1}</td>
+                                    <td style="padding:8px; border:1px solid var(--hub-border);">${row.g2}</td>
+                                    <td style="padding:8px; border:1px solid var(--hub-border); white-space:nowrap;">${row.g3}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
                     </table>
+                </div>
+                <div style="margin-top:8px; font-size:12px; color:var(--hub-text-sub); line-height:1.5;">
+                    💡 <strong>Mẹo nhớ 5 cột Nhóm I:</strong> <code>あ</code> (ない・れる・せる・される) • <code>い</code> (ます) • <code>う</code> (Từ điển・Cấm chỉ な) • <code>え</code> (Mệnh lệnh・Khả năng る・Điều kiện ば) • <code>お</code> (Ý chí う).
                 </div>
             </details>
 
@@ -1081,9 +1514,9 @@ function renderGrammarCramView() {
             </div>
 
             <details style="margin-bottom:10px; background:var(--hub-surface-2); border:1px solid var(--hub-border-strong); border-radius:12px; padding:12px 14px;">
-                <summary style="cursor:pointer; font-weight:800; font-size:14px; color:var(--hub-text);">🔁 18 Cặp Tự Động Từ (が) ↔ Tha Động Từ (を) N4–N3 Hay Bẫy</summary>
+                <summary style="cursor:pointer; font-weight:800; font-size:14px; color:var(--hub-text);">🔁 18 Cặp Tự Động Từ (が) ↔ Tha Động Từ (を) N4–N3 Hay Bẫy <span style="font-weight:500; font-size:12px; color:var(--hub-text-sub);">(Nhấn vào từng cặp để xem ví dụ & đề thật)</span></summary>
                 <div style="overflow-x:auto; margin-top:10px;">
-                    <table style="width:100%; border-collapse:collapse; font-size:12.5px; color:var(--hub-text-body); min-width:500px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12.5px; color:var(--hub-text-body); min-width:480px;">
                         <thead>
                             <tr style="background:var(--hub-banner-bg); color:var(--hub-text); text-align:left;">
                                 <th style="padding:7px 8px; border:1px solid var(--hub-border);">Tự động từ (Nが + V)</th>
@@ -1093,12 +1526,12 @@ function renderGrammarCramView() {
                             </tr>
                         </thead>
                         <tbody>
-                            ${CRAM_TRANS_INTRANS_PAIRS.map(p => `
-                                <tr>
-                                    <td style="padding:6px 8px; border:1px solid var(--hub-border); font-weight:700; color:var(--hub-ok-text);">${p[0]}</td>
-                                    <td style="padding:6px 8px; border:1px solid var(--hub-border);">${p[1]}</td>
-                                    <td style="padding:6px 8px; border:1px solid var(--hub-border); font-weight:700; color:var(--hub-warn-text);">${p[2]}</td>
-                                    <td style="padding:6px 8px; border:1px solid var(--hub-border);">${p[3]}</td>
+                            ${CRAM_TRANS_INTRANS_PAIRS.map((p, idx) => `
+                                <tr class="cram-click-row" onclick="openCramRefPopup('pair', ${idx})" title="Nhấn để so sánh ví dụ Tự–Tha động từ & xem câu đề thật">
+                                    <td style="padding:7px 8px; border:1px solid var(--hub-border); font-weight:700; color:var(--hub-ok-text);">${p.intrans}<i class="fa-solid fa-up-right-from-square cram-row-hint"></i></td>
+                                    <td style="padding:7px 8px; border:1px solid var(--hub-border);">${p.intrans_vi}</td>
+                                    <td style="padding:7px 8px; border:1px solid var(--hub-border); font-weight:700; color:var(--hub-warn-text);">${p.trans}</td>
+                                    <td style="padding:7px 8px; border:1px solid var(--hub-border);">${p.trans_vi}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -1107,12 +1540,16 @@ function renderGrammarCramView() {
             </details>
 
             <details style="background:var(--hub-surface-2); border:1px solid var(--hub-border-strong); border-radius:12px; padding:12px 14px;">
-                <summary style="cursor:pointer; font-weight:800; font-size:14px; color:var(--hub-text);">⚠️ 10 Từ N4–Đời Sống Hay Rớt Điểm Trong Đề N3 (2024–2026)</summary>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px; margin-top:10px;">
-                    ${CRAM_N4_VOCAB_TRAPS.map(t => `
-                        <div style="padding:8px 10px; border-radius:9px; background:var(--hub-surface); border:1px solid var(--hub-border); font-size:12.5px;">
-                            <div style="font-weight:800; color:var(--primary);">${t.w} <span style="font-weight:600; color:var(--hub-text);">— ${t.m}</span></div>
-                            <div style="color:var(--hub-text-sub); margin-top:3px;">${t.ex}</div>
+                <summary style="cursor:pointer; font-weight:800; font-size:14px; color:var(--hub-text);">⚠️ 10 Từ N4–Đời Sống Hay Rớt Điểm Trong Đề N3 <span style="font-weight:500; font-size:12px; color:var(--hub-text-sub);">(Nhấn từng thẻ để xem Collocation, ví dụ & đề thật)</span></summary>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(235px, 1fr)); gap:8px; margin-top:10px;">
+                    ${CRAM_N4_VOCAB_TRAPS.map((t, idx) => `
+                        <div class="cram-click-card" onclick="openCramRefPopup('n4word', ${idx})" style="padding:9px 11px; border-radius:9px; background:var(--hub-surface); border:1px solid var(--hub-border); font-size:12.5px;" title="Nhấn để xem chi tiết & đề thật">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                                <span style="font-weight:800; color:var(--primary);">${t.w}</span>
+                                <i class="fa-solid fa-up-right-from-square" style="font-size:10.5px; color:var(--hub-text-sub); opacity:0.65;"></i>
+                            </div>
+                            <div style="font-weight:600; color:var(--hub-text); margin-top:2px;">${t.m}</div>
+                            <div style="font-size:11.5px; color:var(--hub-text-sub); margin-top:2px;">${t.shortNote}</div>
                         </div>
                     `).join('')}
                 </div>

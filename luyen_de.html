@@ -2457,6 +2457,125 @@
                 width: 100%;
             }
         }
+        /* Clickable Reference Rows & 2-Tier Detail Card inside #lookup-exam-modal */
+        .cram-click-row {
+            cursor: pointer;
+            transition: background 0.16s ease;
+        }
+        .cram-click-row:hover {
+            background: var(--bg-btn-active);
+        }
+        .cram-click-row td:first-child {
+            position: relative;
+        }
+        .cram-row-hint {
+            opacity: 0.48;
+            font-size: 11px;
+            margin-left: 5px;
+            transition: opacity 0.16s ease;
+        }
+        .cram-click-row:hover .cram-row-hint {
+            opacity: 1;
+            color: var(--primary);
+        }
+        .cram-click-card {
+            cursor: pointer;
+            transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+        }
+        .cram-click-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.14);
+        }
+        .lk-detail-card {
+            background: var(--hub-surface-2);
+            border: 1px solid var(--hub-border-strong);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+        .lk-detail-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 13.5px;
+            color: var(--hub-text);
+        }
+        .lk-detail-body {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--hub-text-body);
+            line-height: 1.55;
+        }
+        .lk-detail-sec-lbl {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--hub-text-sub);
+            margin-bottom: 4px;
+        }
+        .lk-detail-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 7px;
+        }
+        .lk-detail-mini-box {
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border);
+        }
+        .lk-detail-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .lk-detail-chip {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border-strong);
+            color: var(--hub-text);
+        }
+        .lk-detail-ex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: var(--hub-surface);
+            border: 1px solid var(--hub-border);
+        }
+        .lk-detail-trap {
+            padding: 8px 11px;
+            border-radius: 9px;
+            background: var(--hub-warn-bg);
+            border: 1px solid var(--hub-warn-border);
+            color: var(--hub-text-body);
+            font-size: 12.5px;
+        }
+        .lk-detail-divider {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 8px 0;
+            padding-top: 10px;
+            border-top: 1px dashed var(--hub-border-strong);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--hub-text);
+        }
     </style>
 </head>
 <body>

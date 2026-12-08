@@ -18,6 +18,8 @@ const lookupModalState = {
     title: '',
     subtitle: '',
     fallbackExampleHtml: '',
+    detailCardHtml: '',
+    detailCollapsed: false,
     allMatches: [],
     filterGroup: 'all',
     filteredMatches: [],
@@ -1009,6 +1011,8 @@ function openLookupModalByStt(bankId, stt, options = {}) {
     lookupModalState.title = meta.title;
     lookupModalState.subtitle = meta.subtitle;
     lookupModalState.fallbackExampleHtml = meta.fallbackHtml;
+    lookupModalState.detailCardHtml = '';
+    lookupModalState.detailCollapsed = false;
     lookupModalState.allMatches = matches;
     lookupModalState.filterGroup = 'all';
     lookupModalState.filteredMatches = matches;
@@ -1166,6 +1170,11 @@ function speakCurrentLookupModal() {
     }
 }
 
+function toggleLookupDetailCard() {
+    lookupModalState.detailCollapsed = !lookupModalState.detailCollapsed;
+    renderLookupModal();
+}
+
 function toggleLookupPassageExpand() {
     lookupModalState.passageExpanded = !lookupModalState.passageExpanded;
     const box = document.getElementById('lk-passage-body');
@@ -1248,21 +1257,42 @@ function renderLookupModal() {
         }
     }
 
+    const detailHtml = lookupModalState.detailCardHtml ? `
+        <div class="lk-detail-card ${lookupModalState.detailCollapsed ? 'collapsed' : ''}">
+            <div class="lk-detail-head">
+                <span><i class="fa-solid fa-book-open" style="color: var(--primary);"></i> Giải Phẫu Chi Tiết & Ví Dụ Thực Tế</span>
+                <button type="button" class="btn-pill" style="padding: 3px 9px; font-size: 11.5px;" onclick="toggleLookupDetailCard()">
+                    <i class="fa-solid fa-chevron-${lookupModalState.detailCollapsed ? 'down' : 'up'}"></i> ${lookupModalState.detailCollapsed ? 'Mở chi tiết' : 'Thu gọn'}
+                </button>
+            </div>
+            ${lookupModalState.detailCollapsed ? '' : `<div class="lk-detail-body">${lookupModalState.detailCardHtml}</div>`}
+        </div>
+    ` : '';
+
     if (total === 0) {
-        if (counterEl) counterEl.textContent = '0 câu đề';
+        if (counterEl) counterEl.textContent = lookupModalState.detailCardHtml ? 'Chi tiết' : '0 câu đề';
         if (footerCounter) footerCounter.textContent = '0 / 0';
         if (prevBtn) prevBtn.disabled = true;
         if (nextBtn) nextBtn.disabled = true;
-        stageEl.innerHTML = `
-            <div class="lk-empty-box">
-                <i class="fa-solid fa-book-open" style="font-size: 32px; color: var(--primary); margin-bottom: 10px;"></i>
-                <h4 style="margin: 0 0 6px 0; color: var(--hub-text);">Thẻ này chưa có câu hỏi trực tiếp trong kho đề hiện tại</h4>
-                <p style="font-size: 13px; color: var(--hub-text-sub); margin-bottom: 14px;">Bạn có thể ôn nhanh ví dụ & mẹo cốt lõi ngay dưới đây:</p>
-                <div style="text-align: left; padding: 14px; border-radius: 12px; background: var(--hub-surface); border: 1px solid var(--hub-border);">
-                    ${lookupModalState.fallbackExampleHtml}
+        if (lookupModalState.detailCardHtml) {
+            stageEl.innerHTML = `
+                ${detailHtml}
+                <div style="text-align: center; padding: 12px 14px; border-radius: 10px; background: var(--hub-surface-2); border: 1px dashed var(--hub-border-strong); font-size: 12.5px; color: var(--hub-text-sub); margin-top: 10px;">
+                    <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Chưa có câu trắc nghiệm trùng khớp trực tiếp trong kho đề hiện tại — hãy ôn kỹ ví dụ & bẫy ở khung trên nhé.
                 </div>
-            </div>
-        `;
+            `;
+        } else {
+            stageEl.innerHTML = `
+                <div class="lk-empty-box">
+                    <i class="fa-solid fa-book-open" style="font-size: 32px; color: var(--primary); margin-bottom: 10px;"></i>
+                    <h4 style="margin: 0 0 6px 0; color: var(--hub-text);">Thẻ này chưa có câu hỏi trực tiếp trong kho đề hiện tại</h4>
+                    <p style="font-size: 13px; color: var(--hub-text-sub); margin-bottom: 14px;">Bạn có thể ôn nhanh ví dụ & mẹo cốt lõi ngay dưới đây:</p>
+                    <div style="text-align: left; padding: 14px; border-radius: 12px; background: var(--hub-surface); border: 1px solid var(--hub-border);">
+                        ${lookupModalState.fallbackExampleHtml}
+                    </div>
+                </div>
+            `;
+        }
         return;
     }
 
@@ -1345,7 +1375,15 @@ function renderLookupModal() {
     const bankTargetName = (typeof BANK_CONFIGS !== 'undefined' && BANK_CONFIGS[match.bankId]) ? BANK_CONFIGS[match.bankId].name : match.bankId;
     const originPillCls = match.sourceGroup === 'origin' ? 'core' : (match.sourceGroup === 'past' ? 'pred' : 'full');
 
+    const detailExamDivider = lookupModalState.detailCardHtml ? `
+        <div class="lk-detail-divider">
+            <span><i class="fa-solid fa-scroll" style="color: var(--primary);"></i> Câu hỏi đề thi thật minh họa (${total} câu — bấm thử hoặc lướt ← →)</span>
+        </div>
+    ` : '';
+
     stageEl.innerHTML = `
+        ${detailHtml}
+        ${detailExamDivider}
         <div class="lk-q-meta-bar">
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span class="tier-pill ${originPillCls}">${lkEscapeHtml(match.sourceLabel)}</span>
